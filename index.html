@@ -50,24 +50,36 @@
           <label class="f"><span>Tipo de renda</span>
             <select id="c_vinc" required>
               <option value="">Escolha</option>
-              <option>CLT (carteira assinada)</option>
-              <option>Servidor público</option>
-              <option>Aposentado ou pensionista</option>
-              <option>Autônomo</option>
-              <option>Outro</option>
+              <option value="clt">Carteira assinada (CLT)</option>
+              <option value="servidor">Servidor público</option>
+              <option value="aposentado">Aposentado ou pensionista</option>
+              <option value="mei">MEI / tenho CNPJ</option>
+              <option value="autonomo">Autônomo</option>
+              <option value="informal">Faço bico / renda informal</option>
+              <option value="outro">Outro</option>
             </select></label>
           <div class="row2">
             <label class="f"><span>Onde trabalha</span><input id="c_emp" type="text" placeholder="Empresa" required></label>
             <label class="f"><span>Cargo</span><input id="c_cargo" type="text" placeholder="Função"></label>
           </div>
-          <label class="f"><span>Tempo no emprego atual</span>
-            <select id="c_tempo" required>
-              <option value="">Escolha</option>
-              <option>Menos de 6 meses</option>
-              <option>6 meses a 1 ano</option>
-              <option>1 a 2 anos</option>
-              <option>Mais de 2 anos</option>
-            </select></label>
+          <div class="row2">
+            <label class="f"><span>Tempo no trabalho</span>
+              <select id="c_tempo" required>
+                <option value="">Escolha</option>
+                <option value="&lt;6m">Menos de 6 meses</option>
+                <option value="6-12m">6 meses a 1 ano</option>
+                <option value="1-2a">1 a 2 anos</option>
+                <option value="&gt;2a">Mais de 2 anos</option>
+              </select></label>
+            <label class="f"><span>Sua moradia</span>
+              <select id="c_moradia" required>
+                <option value="">Escolha</option>
+                <option value="propria">Casa própria</option>
+                <option value="&gt;3a">Alugada, mais de 3 anos</option>
+                <option value="1-3a">Alugada, 1 a 3 anos</option>
+                <option value="&lt;1a">Mudei faz menos de 1 ano</option>
+              </select></label>
+          </div>
           <div class="row2">
             <label class="f"><span>Renda mensal</span><div class="money-wrap"><span class="cur">R$</span><input id="c_renda" type="text" class="money" inputmode="numeric" placeholder="0,00" required></div></label>
             <label class="f"><span>Já paga parcelas <em>(total/mês)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_outras" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
@@ -87,9 +99,9 @@
           <label class="f"><span>Já comprou na Tecno Cell?</span>
             <select id="c_hist" required>
               <option value="">Escolha</option>
-              <option>Não, é a primeira vez</option>
-              <option>Sim, à vista ou no cartão</option>
-              <option>Sim, no boleto ou crediário</option>
+              <option value="novo">Não, é a primeira vez</option>
+              <option value="cartao">Sim, à vista ou no cartão</option>
+              <option value="ja_crediario">Sim, no boleto ou crediário</option>
             </select></label>
         </div>
       </section>
@@ -204,7 +216,8 @@ function dados() {
     nascimento: $("c_nasc").value, telefone: C.digitos($("c_fone").value),
     endereco: $("c_end").value.trim(), mae: $("c_mae").value.trim(),
     vinculo: $("c_vinc").value, empresa: $("c_emp").value.trim(), cargo: $("c_cargo").value.trim(),
-    tempo_emprego: $("c_tempo").value, renda: C.valorDe("c_renda"), outras_parcelas: C.valorDe("c_outras"),
+    tempo_emprego: $("c_tempo").value, moradia: $("c_moradia").value,
+    renda: C.valorDe("c_renda"), outras_parcelas: C.valorDe("c_outras"),
     produto: $("c_prod").value.trim(), valor: C.valorDe("c_valor"), entrada: C.valorDe("c_entrada"),
     parcelas: parcSel, historico_loja: $("c_hist").value,
     ref1_nome: $("c_r1n").value.trim(), ref1_fone: $("c_r1f").value,
@@ -215,17 +228,19 @@ function dados() {
   };
 }
 
+function texto(id) { var e = $(id); return e.options ? (e.options[e.selectedIndex] || {}).text || "" : e.value; }
 function textoFicha(d, proto) {
   var L = ["📝 *FICHA DE CREDIÁRIO – TECNO CELL*", "*Protocolo:* " + proto, "",
     "👤 *DADOS*", "*Nome:* " + d.nome, "*CPF:* " + C.mascCpf(d.cpf), "*Nascimento:* " + d.nascimento,
     "*WhatsApp:* " + C.foneBonito(d.telefone), "*Endereço:* " + d.endereco, "*Mãe:* " + d.mae, "",
-    "💼 *TRABALHO E RENDA*", "*Tipo de renda:* " + d.vinculo, "*Empresa:* " + d.empresa];
+    "💼 *TRABALHO E RENDA*", "*Tipo de renda:* " + texto("c_vinc"), "*Empresa:* " + d.empresa];
   if (d.cargo) L.push("*Cargo:* " + d.cargo);
-  L.push("*Tempo no emprego:* " + d.tempo_emprego, "*Renda mensal:* " + C.brl(d.renda),
+  L.push("*Tempo no emprego:* " + texto("c_tempo"), "*Moradia:* " + texto("c_moradia"),
+    "*Renda mensal:* " + C.brl(d.renda),
     "*Outras parcelas:* " + C.brl(d.outras_parcelas), "",
     "📱 *COMPRA*", "*Aparelho:* " + d.produto, "*Valor aproximado:* " + C.brl(d.valor),
     "*Entrada:* " + C.brl(d.entrada), "*Parcelas:* " + d.parcelas + "x",
-    "*Já comprou na loja:* " + d.historico_loja, "",
+    "*Já comprou na loja:* " + texto("c_hist"), "",
     "👥 *REFERÊNCIAS*", "*Referência 1:* " + d.ref1_nome + " – " + d.ref1_fone);
   if (d.ref2_nome) L.push("*Referência 2:* " + d.ref2_nome + " – " + d.ref2_fone);
   L.push("", "✅ Autorizo a consulta do meu CPF no SPC/Serasa.", "📎 Vou enviar meus documentos em seguida.");
@@ -244,7 +259,7 @@ $("form").addEventListener("submit", function (e) {
   e.preventDefault();
   if (enviando) return;
   var req = ["c_nome", "c_cpf", "c_nasc", "c_fone", "c_end", "c_mae", "c_vinc", "c_emp",
-             "c_tempo", "c_renda", "c_prod", "c_valor", "c_hist", "c_r1n", "c_r1f"];
+             "c_tempo", "c_moradia", "c_renda", "c_prod", "c_valor", "c_hist", "c_r1n", "c_r1f"];
   var ruim = [], err = $("formErr");
   req.forEach(function (id) {
     var el = $(id);

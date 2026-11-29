@@ -11,21 +11,31 @@ Sistema de crediário próprio da loja: o cliente preenche a ficha por um link a
 | Arquivo | O que é |
 |---|---|
 | `index.html` | Ficha do cliente. É o link que vai no Stories. |
-| `painel.html` | Painel da loja: fila de fichas, análise, aprovação, histórico e ajustes. |
+| `vendedora.html` | Ficha no balcão: a vendedora preenche com o cliente na frente e a análise sai na hora. |
+| `painel.html` | Painel do dono: fila de fichas, veredito da política, aprovação, histórico e ajustes. |
+| `manual.html` | Manual do crediário: a política de crédito escrita, para a equipe toda. |
 | `config.js` | **O único arquivo que você edita**: WhatsApp da loja e chaves do Supabase. |
-| `banco/banco.sql` | O banco de dados inteiro: tabelas, segurança, notificação e envio de WhatsApp. |
-| `assets/` | Visual, ícones, programação do site e a biblioteca do Supabase. |
+| `assets/politica.js` | O motor da análise: nota de 0 a 1000, faixa, limite, entrada mínima e contraproposta. |
+| `assets/conferencia.js` | As perguntas de conferência, iguais no balcão e no painel. |
+| `banco/banco.sql` | Banco de dados: tabelas, segurança, notificação e envio de WhatsApp. |
+| `banco/02-politica.sql` | Atualização que guarda a análise e o histórico do CPF. |
+| `assets/` | Visual, ícones, dados e a biblioteca do Supabase. |
 | `manifest.webmanifest`, `sw.js` | Fazem o painel virar aplicativo no celular. |
 
 ## Como funciona
 
-1. O cliente abre o link e preenche a ficha (CPF conferido, sem cadastro, sem login).
-2. A ficha entra no banco por uma única porta (`enviar_ficha`), que valida tudo e
-   trava repetição e abuso.
+1. A ficha entra por dois caminhos: o **link do Stories** (o cliente preenche sozinho) ou a
+   **ficha de balcão** (a vendedora preenche com o cliente na frente, já conferindo documento
+   e SPC).
+2. Tudo entra no banco por uma única porta (`enviar_ficha`), que valida CPF, renda e
+   autorização, e trava repetição e abuso. O link público nunca consegue gravar conferência,
+   nota ou origem — isso é só da equipe logada.
 3. O banco avisa na hora: Telegram e/ou WhatsApp do dono.
-4. O painel mostra a ficha na fila (com som e aviso na tela), calcula a parcela,
-   o comprometimento da renda e um score de 0 a 100 conforme as regras da loja.
-5. Ao aprovar, recusar ou fazer contraproposta, a mensagem do cliente sai pronta —
-   automática, se houver API de WhatsApp configurada.
+4. A **política** (`assets/politica.js`) analisa: 7 portões que reprovam na hora, nota de 0 a
+   1000 em 6 blocos, faixa A–E, limite pelo menor entre renda / perfil / teto da 1ª compra,
+   entrada mínima e contraproposta pronta.
+5. O dono aprova, recusa ou faz contraproposta ajustando valor, entrada e prazo — a mensagem
+   do cliente se refaz sozinha e sai automática se houver API de WhatsApp.
 
 Quem aprova é só o administrador. As vendedoras veem, conferem e anotam.
+As regras estão escritas no **manual**, dentro do sistema.

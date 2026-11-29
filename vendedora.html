@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E10">
+<meta name="robots" content="noindex">
+<title>Ficha no balcão · Tecno Cell</title>
+<link rel="icon" href="assets/icone-192.png">
+<link rel="apple-touch-icon" href="assets/icone-apple.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<div class="wrap com-veredito" id="tudo">
+  <header class="brand">
+    <div class="logo"><img alt="Tecno Cell" src="assets/logo.png"></div>
+    <div><b>FICHA NO BALCÃO</b><small id="quemSou">—</small></div>
+    <div class="dir"><a class="btn btn-ghost" style="width:auto;padding:8px 12px" href="painel.html">Painel</a></div>
+  </header>
+
+  <div class="passos" id="passos"><i data-on="1"></i><i></i><i></i><i></i><i></i></div>
+  <p class="passo-nome" id="passoNome">Passo 1 de 5 · Quem é o cliente</p>
+
+  <!-- 1. CLIENTE -->
+  <section class="card" id="p1">
+    <h2>Quem é o cliente<small>Com o documento na mão, conferindo nome e CPF</small></h2>
+    <div class="fields">
+      <label class="f"><span>CPF</span><input id="f_cpf" type="tel" class="num" inputmode="numeric" placeholder="000.000.000-00"></label>
+      <div class="achado" id="achadoCpf" hidden></div>
+      <label class="f"><span>Nome completo</span><input id="f_nome" type="text" autocomplete="off" placeholder="Como está no documento"></label>
+      <div class="row2">
+        <label class="f"><span>Nascimento</span><input id="f_nasc" type="tel" class="num" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+        <label class="f"><span>WhatsApp</span><input id="f_fone" type="tel" class="num" inputmode="numeric" placeholder="(37) 99999-9999"></label>
+      </div>
+      <label class="f"><span>Endereço</span><input id="f_end" type="text" placeholder="Rua, número, bairro e cidade"></label>
+      <label class="f"><span>Nome da mãe</span><input id="f_mae" type="text" placeholder="Nome completo"></label>
+      <label class="f"><span>Moradia</span><select id="f_moradia"></select></label>
+    </div>
+    <p class="err" id="e1" hidden></p>
+    <div class="nav"><span></span><button type="button" class="btn btn-main" data-vai="2">Continuar</button></div>
+  </section>
+
+  <!-- 2. RENDA -->
+  <section class="card" id="p2" hidden>
+    <h2>De onde vem o dinheiro<small>É aqui que se decide se a parcela cabe</small></h2>
+    <div class="fields">
+      <label class="f"><span>Tipo de renda</span><select id="f_vinc"></select></label>
+      <div class="row2">
+        <label class="f"><span>Onde trabalha</span><input id="f_emp" type="text" placeholder="Empresa"></label>
+        <label class="f"><span>Cargo</span><input id="f_cargo" type="text" placeholder="Função"></label>
+      </div>
+      <label class="f"><span>Tempo no trabalho</span><select id="f_tempo"></select></label>
+      <div class="row2">
+        <label class="f"><span>Renda mensal</span><div class="money-wrap"><span class="cur">R$</span><input id="f_renda" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+        <label class="f"><span>Já paga por mês <em>(outras parcelas)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="f_outras" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+      </div>
+      <label class="f"><span>Comprovante de renda que ele trouxe</span><select id="f_compr"></select></label>
+    </div>
+    <p class="err" id="e2" hidden></p>
+    <div class="nav"><button type="button" class="btn btn-ghost" data-vai="1">Voltar</button><button type="button" class="btn btn-main" data-vai="3">Continuar</button></div>
+  </section>
+
+  <!-- 3. COMPRA -->
+  <section class="card" id="p3" hidden>
+    <h2>O que ele quer levar</h2>
+    <div class="fields">
+      <label class="f"><span>Aparelho</span><input id="f_prod" type="text" placeholder="Ex.: iPhone 15 128GB"></label>
+      <div class="row2">
+        <label class="f"><span>Valor da venda</span><div class="money-wrap"><span class="cur">R$</span><input id="f_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+        <label class="f"><span>Entrada</span><div class="money-wrap"><span class="cur">R$</span><input id="f_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+      </div>
+      <label class="f"><span>Em quantas vezes</span><div class="chips" id="f_parc"></div></label>
+      <div class="achado" id="achadoCompra" hidden></div>
+    </div>
+    <p class="err" id="e3" hidden></p>
+    <div class="nav"><button type="button" class="btn btn-ghost" data-vai="2">Voltar</button><button type="button" class="btn btn-main" data-vai="4">Continuar</button></div>
+  </section>
+
+  <!-- 4. CONFERENCIA -->
+  <section class="card" id="p4" hidden>
+    <h2>Conferência<small>Esta parte é o que separa venda boa de prejuízo</small></h2>
+    <div id="conf"></div>
+    <p class="err" id="e4" hidden></p>
+    <div class="nav"><button type="button" class="btn btn-ghost" data-vai="3">Voltar</button><button type="button" class="btn btn-main" data-vai="5">Ver a análise</button></div>
+  </section>
+
+  <!-- 5. RESULTADO -->
+  <section id="p5" hidden>
+    <section class="card">
+      <div class="score-box">
+        <div class="score-num" id="rScore">0<small>/100</small></div>
+        <div><span class="pill p-idle" id="rPill">—</span>
+          <p class="note" id="rFaixa" style="margin-top:6px"></p></div>
+      </div>
+      <div class="summary" id="rNumeros" style="margin-top:14px"></div>
+      <div class="proposta" id="rProposta" hidden>
+        <h3>O que dá para fechar agora</h3>
+        <p id="rPropostaTxt"></p>
+        <div class="ou" id="rPropostaOu"></div>
+      </div>
+    </section>
+
+    <section class="card" id="cBloqueios" hidden>
+      <h2>Não dá para aprovar assim</h2>
+      <ul class="lista ruim" id="rBloqueios"></ul>
+    </section>
+    <section class="card" id="cAlertas" hidden>
+      <h2>Atenção</h2>
+      <ul class="lista atencao" id="rAlertas"></ul>
+    </section>
+    <section class="card" id="cDicas" hidden>
+      <h2>Como melhorar essa venda</h2>
+      <ul class="lista dica" id="rDicas"></ul>
+    </section>
+
+    <section class="card">
+      <h2>De onde veio a nota</h2>
+      <div class="pontos" id="rPontos"></div>
+    </section>
+
+    <section class="card">
+      <h2>Mandar para o Alerson</h2>
+      <div class="fields">
+        <label class="f"><span>Recado para ele <em>(opcional)</em></span><textarea id="f_obs" placeholder="Ex.: cliente é sobrinho do Zé da padaria, trabalha com ele há 3 anos" style="min-height:90px"></textarea></label>
+        <p class="err" id="e5" hidden></p>
+        <button type="button" class="btn btn-main" id="btnEnviar">Enviar para aprovação</button>
+        <button type="button" class="btn btn-ghost" data-vai="4">Voltar e corrigir</button>
+      </div>
+    </section>
+  </section>
+
+  <section class="card done" id="enviado" hidden>
+    <div class="tick">✓</div>
+    <h2>Ficha enviada</h2>
+    <p>O Alerson recebeu agora e vai aprovar ou não. O cliente recebe a resposta no WhatsApp.</p>
+    <div class="proto" id="protoTxt">TC-0000</div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-main" id="btnOutra">Fazer outra ficha</button>
+      <a class="btn btn-ghost" href="painel.html">Ir para o painel</a>
+    </div>
+  </section>
+
+  <footer><b style="letter-spacing:.06em">TECNO CELL</b> · ficha de balcão</footer>
+</div>
+
+<div class="veredito" id="veredito" hidden>
+  <div class="linha">
+    <div class="n" id="vScore">—<small>/1000</small></div>
+    <div class="d"><b id="vDec">Preenchendo…</b><span id="vSub">a análise aparece conforme você preenche</span></div>
+    <span class="pill sm p-idle" id="vFaixa">—</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="assets/comum.js"></script>
+<script src="assets/supabase.js"></script>
+<script src="assets/politica.js"></script>
+<script src="assets/conferencia.js"></script>
+<script src="assets/loja.js"></script>
+<script src="assets/vendedora.js"></script>
+</body>
+</html>

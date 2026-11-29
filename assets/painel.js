@@ -4,184 +4,13 @@
 (function () {
 "use strict";
 var C = window.CRED, $ = C.$, CFG = C.CFG;
-var DOMINIO = CFG.dominioLogin || "tecnocell.app";
-var EQUIPE = CFG.equipe || [{ usuario: "alerson", nome: "Alerson" }];
+var EQUIPE = window.LOJA.EQUIPE;
 
-/* =====================================================================
-   1. GUARDA DOS DADOS: nuvem (Supabase) ou local (so neste aparelho)
-   ===================================================================== */
-function numero(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
-function normalizar(f) {
-  if (!f) return f;
-  ["renda", "outras_parcelas", "valor", "entrada", "parcela_calc", "comprometimento"]
-    .forEach(function (k) { f[k] = numero(f[k]); });
-  f.parcelas = parseInt(f.parcelas, 10) || 12;
-  f.score = f.score == null ? null : (parseInt(f.score, 10) || 0);
-  if (!f.conferencia || typeof f.conferencia !== "object") f.conferencia = {};
-  return f;
-}
+/* dados: assets/loja.js */
+var L = window.LOJA, Loja = L.Loja, numero = L.numero, normalizar = L.normalizar,
+    erroSupabase = L.erroSupabase, LOCAL = L.LOCAL;
 
-var sb = null;
-function cliente() {
-  if (sb) return sb;
-  if (!C.Nuvem.ativa || !window.supabase || !window.supabase.createClient) return null;
-  sb = window.supabase.createClient(C.Nuvem.url, C.Nuvem.chave, {
-    auth: { persistSession: true, autoRefreshToken: true, storageKey: "crediario-login" }
-  });
-  return sb;
-}
-function erroSupabase(e) {
-  var m = (e && (e.message || e.error_description)) || "";
-  if (/Invalid login credentials/i.test(m)) return "Usuário ou senha errados.";
-  if (/Email not confirmed/i.test(m)) return "Esse acesso ainda não foi confirmado no Supabase.";
-  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return "Sem internet agora.";
-  return m || "Não consegui falar com o servidor.";
-}
-
-var NUVEM = {
-  tipo: "nuvem",
-  entrar: function (usuario, senha) {
-    var s = cliente();
-    if (!s) return Promise.reject(new Error("Biblioteca do Supabase não carregou. Confira a internet."));
-    return s.auth.signInWithPassword({ email: usuario + "@" + DOMINIO, password: senha })
-      .then(function (r) { if (r.error) throw r.error; return NUVEM.perfil(); });
-  },
-  perfil: function () {
-    var s = cliente(); if (!s) return Promise.resolve(null);
-    return s.auth.getUser().then(function (u) {
-      if (!u || !u.data || !u.data.user) return null;
-      return s.from("perfis").select("*").eq("id", u.data.user.id).maybeSingle()
-        .then(function (r) {
-          if (r.error) throw r.error;
-          if (!r.data) throw new Error("Seu login existe, mas ainda não foi liberado no banco. " +
-            "Rode as 3 últimas linhas do arquivo banco.sql.");
-          return r.data;
-        });
-    });
-  },
-  sair: function () { var s = cliente(); return s ? s.auth.signOut() : Promise.resolve(); },
-  fichas: function (limite) {
-    var s = cliente();
-    return s.from("fichas").select("*").order("criado_em", { ascending: false })
-      .limit(limite || 300)
-      .then(function (r) { if (r.error) throw r.error; return (r.data || []).map(normalizar); });
-  },
-  salvar: function (id, patch) {
-    var s = cliente();
-    return s.from("fichas").update(patch).eq("id", id).select().maybeSingle()
-      .then(function (r) { if (r.error) throw r.error; return normalizar(r.data); });
-  },
-  aoVivo: function (cb) {
-    var s = cliente(); if (!s) return;
-    s.channel("fichas-ao-vivo")
-      .on("postgres_changes", { event: "*", schema: "public", table: "fichas" }, function (p) {
-        cb(p.eventType, normalizar(p.new || p.old));
-      }).subscribe();
-  },
-  regras: function () {
-    var s = cliente();
-    return s.from("regras").select("*").eq("id", 1).maybeSingle()
-      .then(function (r) { if (r.error) throw r.error; return r.data || {}; });
-  },
-  salvarRegras: function (v) {
-    var s = cliente();
-    return s.from("regras").update(v).eq("id", 1).then(function (r) { if (r.error) throw r.error; });
-  },
-  integracoes: function () {
-    var s = cliente();
-    return s.from("integracoes").select("*").eq("id", 1).maybeSingle()
-      .then(function (r) { if (r.error) throw r.error; return r.data || {}; });
-  },
-  salvarIntegracoes: function (v) {
-    var s = cliente();
-    return s.from("integracoes").update(v).eq("id", 1).then(function (r) { if (r.error) throw r.error; });
-  },
-  envioAutomatico: function () {
-    var s = cliente();
-    return s.rpc("whatsapp_automatico").then(function (r) { return !r.error && r.data === true; })
-      .catch(function () { return false; });
-  },
-  testarAviso: function () {
-    var s = cliente();
-    return s.rpc("testar_aviso").then(function (r) {
-      if (r.error) throw r.error; return r.data || "Aviso enviado.";
-    });
-  }
-};
-
-/* ---------- modo local: tudo guardado no proprio aparelho ---------- */
-var CHAVE = "crediario.local.v1";
-function lerLocal() {
-  try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; }
-}
-function gravarLocal(d) {
-  try { localStorage.setItem(CHAVE, JSON.stringify(d)); } catch (e) { C.toast("Sem espaço para salvar aqui"); }
-}
-var LOCAL = {
-  tipo: "local",
-  entrar: function (usuario) {
-    var p = EQUIPE.filter(function (x) { return x.usuario === usuario; })[0] || EQUIPE[0];
-    var perfil = { id: usuario, nome: p.nome, usuario: usuario, papel: usuario === "alerson" ? "admin" : "vendedor",
-                   pode_decidir: usuario === "alerson" };
-    var d = lerLocal(); d.perfil = perfil; gravarLocal(d);
-    return Promise.resolve(perfil);
-  },
-  perfil: function () { return Promise.resolve(lerLocal().perfil || null); },
-  sair: function () { var d = lerLocal(); delete d.perfil; gravarLocal(d); return Promise.resolve(); },
-  fichas: function () {
-    var d = lerLocal();
-    return Promise.resolve((d.fichas || []).map(normalizar).sort(function (a, b) {
-      return (b.criado_em || "").localeCompare(a.criado_em || "");
-    }));
-  },
-  salvar: function (id, patch) {
-    var d = lerLocal(), achou = null;
-    d.fichas = (d.fichas || []).map(function (f) {
-      if (f.id !== id) return f;
-      Object.keys(patch).forEach(function (k) { f[k] = patch[k]; });
-      if (patch.status && ["aprovado", "contraproposta", "recusado"].indexOf(patch.status) > -1) {
-        f.decidido_em = new Date().toISOString();
-        f.decidido_por = (d.perfil && d.perfil.nome) || "";
-      }
-      achou = f; return f;
-    });
-    gravarLocal(d);
-    return Promise.resolve(normalizar(achou));
-  },
-  aoVivo: function () { },
-  regras: function () { return Promise.resolve(lerLocal().regras || {}); },
-  salvarRegras: function (v) {
-    var d = lerLocal(); d.regras = Object.assign({}, d.regras, v); gravarLocal(d); return Promise.resolve();
-  },
-  integracoes: function () { return Promise.resolve(lerLocal().integracoes || {}); },
-  salvarIntegracoes: function (v) {
-    var d = lerLocal(); d.integracoes = Object.assign({}, d.integracoes, v); gravarLocal(d); return Promise.resolve();
-  },
-  envioAutomatico: function () { return Promise.resolve(false); },
-  testarAviso: function () { return Promise.reject(new Error("No modo local não há envio automático.")); },
-  exemplo: function () {
-    var d = lerLocal(); d.fichas = d.fichas || [];
-    var nomes = ["Maria Aparecida da Silva", "José Carlos Pereira", "Luciana Souza Lima"];
-    var prods = ["iPhone 15 128GB", "Galaxy A55 256GB", "iPhone 13 128GB"];
-    var i = d.fichas.length % 3;
-    d.fichas.unshift(normalizar({
-      id: "local-" + Date.now(), protocolo: "TC-EX-" + String(1000 + d.fichas.length),
-      criado_em: new Date().toISOString(), nome: nomes[i], cpf: "52998224725",
-      nascimento: "10/05/1990", telefone: "5537991234567",
-      endereco: "Rua das Flores, 100, Centro, Luz", mae: "Joana da Silva",
-      vinculo: "CLT (carteira assinada)", empresa: "Supermercado Luz", cargo: "Caixa",
-      tempo_emprego: "1 a 2 anos", renda: 2800 + i * 600, outras_parcelas: 300,
-      produto: prods[i], valor: 4500 - i * 800, entrada: 500, parcelas: 12,
-      historico_loja: "Não, é a primeira vez", ref1_nome: "Ana Paula", ref1_fone: "(37) 99999-0000",
-      autorizou_consulta: true, origem: "link", status: "novo", visto: false, conferencia: {}
-    }));
-    gravarLocal(d);
-    return Promise.resolve();
-  }
-};
-
-var Loja = C.Nuvem.ativa ? NUVEM : LOCAL;
-var EU = null, FICHAS = [], REGRAS = { score_min: 70, teto_pct: 30, juros_mes: 0, loja_whats: CFG.whatsLoja || "" };
+var EU = null, FICHAS = [], REGRAS = { teto_pct: 30, juros_mes: 0, loja_whats: CFG.whatsLoja || "", politica: {} };
 var AUTO_WA = false, atual = null, conf = {}, ultimo = null;
 
 /* =====================================================================
@@ -306,13 +135,15 @@ function iniciarApp() {
   if (window.Notification && Notification.permission === "default") pedirNotificacao();
 
   Loja.regras().then(function (r) {
+    r = r || {};
     REGRAS = {
-      score_min: parseInt(r.score_min, 10) || 70,
       teto_pct: parseInt(r.teto_pct, 10) || 30,
       juros_mes: numero(r.juros_mes),
       loja_whats: r.loja_whats || CFG.whatsLoja || "",
-      painel_url: r.painel_url || location.href
+      painel_url: r.painel_url || location.href,
+      politica: r.politica || {}
     };
+    CFG_POL = L.politicaDe(r || {});
     mostrarRegras();
   }).catch(function () {});
 
@@ -425,102 +256,120 @@ function desenharHistorico() {
 }
 
 /* =====================================================================
-   6. CONFERENCIA E SCORE
+   6. A POLITICA ANALISA A FICHA
    ===================================================================== */
-var ITENS = [
-  { k: "spc",  t: "SPC/Serasa limpo", s: "Você consultou o CPF", opts: [["sim", "LIMPO", "ok"], ["nao", "RESTRIÇÃO", "bad"]] },
-  { k: "cart", t: "Carteira ou renda fixa 6+ meses", s: "Pelo que veio na ficha e no holerite", opts: [["sim", "SIM", "ok"], ["nao", "NÃO", "warn"]] },
-  { k: "ext",  t: "Extrato bancário", s: "Movimentação dos últimos 3 meses", opts: [["nao", "NÃO ENVIOU", "bad"], ["fraco", "FRACO", "warn"], ["bom", "BOM", "ok"]] },
-  { k: "loja", t: "Histórico na Tecno Cell", s: "Já comprou no seu crediário", opts: [["nunca", "NUNCA", "flat"], ["atrasou", "ATRASOU", "bad"], ["pagou", "PAGOU OK", "ok"]] },
-  { k: "ref",  t: "Referências confirmadas", s: "Ligou e confirmou", opts: [["sim", "SIM", "ok"], ["nao", "NÃO", "warn"]] }
-];
-(function montarChecks() {
-  ITENS.forEach(function (it) {
-    var row = document.createElement("div");
-    row.className = "check"; row.id = "chk_" + it.k;
-    row.innerHTML = '<div class="t"><b></b><small></small></div><div class="seg"></div>';
-    row.querySelector("b").textContent = it.t;
-    row.querySelector("small").textContent = it.s;
-    it.opts.forEach(function (o) {
-      var b = document.createElement("button");
-      b.type = "button"; b.textContent = o[1]; b.dataset.v = o[0]; b.dataset.tone = o[2];
-      b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", function () {
-        conf[it.k] = conf[it.k] === o[0] ? undefined : o[0];
-        sincronizar(); calcular(); salvarConferencia();
-      });
-      row.querySelector(".seg").appendChild(b);
-    });
-    $("checks").appendChild(row);
-  });
-})();
-function sincronizar() {
-  ITENS.forEach(function (it) {
-    var row = $("chk_" + it.k), tom = "";
-    Array.prototype.forEach.call(row.querySelectorAll("button"), function (b) {
-      var on = b.dataset.v === conf[it.k];
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      if (on) tom = b.dataset.tone;
-    });
-    row.dataset.tone = tom;
+var P = window.POLITICA, CFG_POL = P.PADRAO, conf = null, ultimo = null;
+
+function dadosDoMotor() {
+  if (!atual) return {};
+  var c = conf ? conf.ler() : (atual.conferencia || {});
+  return Object.assign({
+    renda: atual.renda, outras_parcelas: atual.outras_parcelas,
+    valor: atual.valor, entrada: atual.entrada, parcelas: atual.parcelas,
+    tipo_renda: atual.vinculo, tempo_emprego: atual.tempo_emprego,
+    moradia: atual.moradia,
+    historico_loja: (c.historico_loja || atual.historico_loja || "novo")
+  }, c);
+}
+function analisar(salvar) {
+  if (!atual) return null;
+  ultimo = P.avaliar(dadosDoMotor(), CFG_POL);
+  desenharVeredito(ultimo);
+  if (salvar !== false) salvarConferencia();
+  return ultimo;
+}
+
+function listar(cardId, listaId, itens) {
+  $(cardId).hidden = !itens.length;
+  var ul = $(listaId); ul.innerHTML = "";
+  itens.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+}
+function resumoEm(dl, linhas) {
+  dl.innerHTML = "";
+  linhas.forEach(function (x) {
+    if (!x[1]) return;
+    var d = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = x[0];
+    if (x[2]) { var a = document.createElement("a"); a.href = x[2]; a.target = "_blank"; a.rel = "noopener";
+                a.textContent = x[1]; dd.appendChild(a); } else dd.textContent = x[1];
+    d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
   });
 }
+
+function desenharVeredito(r) {
+  $("aScore").innerHTML = r.score + "<small>/1000</small>";
+  $("aPill").className = "pill p-" + r.cor;
+  $("aPill").textContent = r.rotulo;
+  $("aFaixa").textContent = "Faixa " + r.faixa + " · " + r.faixa_rotulo +
+    (r.cliente_novo ? " · primeira compra" : "");
+
+  resumoEm($("aNumeros"), [
+    ["Quer levar", (atual.produto || "—") + " · " + C.brl(atual.valor) +
+      (atual.entrada ? " · entrada " + C.brl(atual.entrada) : " · sem entrada")],
+    ["Fica em", atual.parcelas + "x de " + C.brl(r.parcela)],
+    ["Crediário liberado", C.brl(r.limite) + " — mandou " + r.limite_motivo],
+    ["Entrada mínima", r.entrada_minima > 0 ? C.brl(r.entrada_minima) : "não precisa"],
+    ["Prazo máximo", r.prazo_max + "x"]
+  ]);
+
+  var pct = r.comprometimento;
+  var cor = pct == null ? "var(--rule)" : pct <= CFG_POL.teto_renda_conforto_pct ? "var(--ok)"
+          : pct <= CFG_POL.teto_renda_pct ? "var(--warn)" : "var(--bad)";
+  $("aPct").textContent = pct == null ? "—" : C.pctTxt(pct);
+  $("aPct").style.color = cor;
+  $("aFill").style.width = (pct == null ? 0 : Math.min(100, pct / 50 * 100)) + "%";
+  $("aFill").style.background = cor;
+  $("aPctNote").textContent = pct == null ? "" :
+    "Parcela máxima dentro do teto de " + CFG_POL.teto_renda_pct + "%: " + C.brl(r.parcela_max) +
+    (atual.outras_parcelas ? " (já descontando as outras parcelas dele)." : ".");
+
+  var cp = r.contraproposta;
+  $("aProposta").hidden = !cp;
+  if (cp) {
+    $("aPropostaTxt").innerHTML = "Entrada de <b>" + C.brl(cp.entrada) + "</b> e o resto em <b>" +
+      cp.prazo + "x de " + C.brl(cp.parcela) + "</b>.";
+    $("aPropostaOu").textContent = "Ou levar um aparelho de até " + C.brl(cp.alternativa_valor) +
+      " sem entrada, em " + cp.prazo + "x de " + C.brl(cp.alternativa_parcela) + ".";
+  }
+
+  listar("cBloqueios", "aBloqueios", r.bloqueios);
+  listar("cAlertas", "aAlertas", r.alertas.concat(r.recomendacoes));
+
+  var box = $("aPontos"); box.innerHTML = "";
+  r.blocos.forEach(function (b) {
+    var d = document.createElement("div"); d.className = "pb";
+    d.innerHTML = '<b></b><span></span><div class="tr"><i></i></div><small></small>';
+    d.querySelector("b").textContent = b.nome;
+    d.querySelector("span").textContent = b.pontos + "/" + b.max;
+    var i = d.querySelector("i"), q = b.pontos / b.max;
+    i.style.width = Math.round(q * 100) + "%";
+    i.style.background = q >= 0.66 ? "var(--ok)" : q >= 0.33 ? "var(--warn)" : "var(--bad)";
+    d.querySelector("small").textContent = b.detalhe;
+    box.appendChild(d);
+  });
+}
+
 var tSalvar;
 function salvarConferencia() {
-  if (!atual) return;
+  if (!atual || !ultimo) return;
   clearTimeout(tSalvar);
   tSalvar = setTimeout(function () {
-    var patch = { conferencia: conf, score: ultimo ? ultimo.score : null };
+    var patch = {
+      conferencia: conf ? conf.ler() : atual.conferencia,
+      score: ultimo.score, faixa: ultimo.faixa, decisao_sugerida: ultimo.decisao,
+      limite_sugerido: ultimo.limite, entrada_exigida: ultimo.entrada_minima,
+      parcela_calc: Math.round(ultimo.parcela * 100) / 100,
+      comprometimento: ultimo.comprometimento, politica_versao: ultimo.versao
+    };
     if (atual.status === "novo") patch.status = "analisando";
     Loja.salvar(atual.id, patch).then(function (f) {
       if (f) { atual = f; atualizarNaLista(f); }
     }).catch(function (e) { C.toast("Não salvou a conferência: " + erroSupabase(e)); });
-  }, 700);
+  }, 800);
 }
 function atualizarNaLista(f) {
   FICHAS = FICHAS.map(function (x) { return x.id === f.id ? f : x; });
   desenhar();
-}
-
-function calcular() {
-  if (!atual) return;
-  var parc = C.valorDe("a_parcela"), sal = atual.renda;
-  var carga = parc + atual.outras_parcelas, pct = sal > 0 ? carga / sal * 100 : null;
-  var pCom = 0;
-  if (pct !== null) { if (pct <= 20) pCom = 15; else if (pct <= 25) pCom = 11; else if (pct <= REGRAS.teto_pct) pCom = 6; }
-  var extBom = conf.ext === "bom";
-  var score = (conf.spc === "sim" ? 25 : 0) + (conf.cart === "sim" ? 20 : (extBom ? 14 : 0)) +
-              (extBom ? 15 : conf.ext === "fraco" ? 7 : 0) + (conf.loja === "pagou" ? 15 : 0) +
-              (conf.ref === "sim" ? 10 : 0) + pCom;
-  var falta = ITENS.filter(function (it) { return !conf[it.k]; }).map(function (it) { return it.t; });
-  var v, cls, why;
-  if (conf.spc === "nao") { v = "Recusar"; cls = "p-bad"; why = "Restrição no SPC/Serasa."; }
-  else if (pct !== null && pct > REGRAS.teto_pct) {
-    v = "Recusar ou contraproposta"; cls = "p-bad";
-    why = "A parcela compromete " + C.pctTxt(pct) + " da renda, acima do teto de " + REGRAS.teto_pct + "%.";
-  } else if (conf.cart === "nao" && conf.ext && !extBom) {
-    v = "Recusar"; cls = "p-bad"; why = "Sem renda formal e o extrato não comprova renda.";
-  } else if (falta.length) { v = "Falta conferir"; cls = "p-idle"; why = "Falta: " + falta.join(", ") + "."; }
-  else if (score >= REGRAS.score_min) {
-    v = "Pode aprovar"; cls = "p-ok"; why = "Dentro da sua política. Parcela em " + C.pctTxt(pct) + " da renda.";
-  } else if (score >= REGRAS.score_min - 15) {
-    v = "Sua decisão"; cls = "p-warn";
-    why = "Score " + score + ", perto do mínimo de " + REGRAS.score_min + ". Uma entrada maior resolve.";
-  } else { v = "Recusar"; cls = "p-bad"; why = "Score " + score + ", bem abaixo do mínimo de " + REGRAS.score_min + "."; }
-  if (conf.loja === "atrasou") why += " Já atrasou no seu crediário.";
-
-  $("aScore").innerHTML = score + "<small>/100</small>";
-  $("aPill").className = "pill " + cls; $("aPill").textContent = v;
-  $("aReason").textContent = why;
-  var cor = pct === null ? "var(--rule)" : pct <= 25 ? "var(--ok)" : pct <= REGRAS.teto_pct ? "var(--warn)" : "var(--bad)";
-  $("aPct").textContent = pct === null ? "—" : C.pctTxt(pct); $("aPct").style.color = cor;
-  $("aFill").style.width = (pct === null ? 0 : Math.min(100, pct / 50 * 100)) + "%";
-  $("aFill").style.background = cor;
-  var teto = sal * REGRAS.teto_pct / 100 - atual.outras_parcelas;
-  $("aPctNote").textContent = pct === null ? "" : "Parcela máxima dentro do teto: " +
-    C.brl(Math.max(0, teto)) + (atual.outras_parcelas ? " (já descontando o que ele paga hoje)." : ".");
-  ultimo = { score: score, pct: pct === null ? null : Math.round(pct * 10) / 10, parc: parc,
-             sugestao: v, tetoParc: Math.max(0, teto) };
 }
 
 /* =====================================================================
@@ -529,39 +378,31 @@ function calcular() {
 function abrirFicha(id) {
   var f = FICHAS.filter(function (x) { return x.id === id; })[0];
   if (!f) return;
-  atual = f; conf = Object.assign({}, f.conferencia || {});
+  atual = f;
   ver("ficha");
   $("aNome").textContent = f.nome;
   $("aProto").textContent = f.protocolo + " · chegou " + C.quando(f.criado_em) +
-    (f.origem === "vendedor" && f.vendedor ? " · preenchida por " + f.vendedor : " · pelo link");
+    (f.origem === "vendedor" && f.vendedor ? " · balcão, com " + f.vendedor : " · pelo link do cliente");
   var st = $("aStatus"); st.className = "pill sm " + classe(f.status); st.textContent = rotulo(f.status);
 
-  var linhas = [
+  resumoEm($("aResumo"), [
     ["CPF", C.mascCpf(f.cpf)], ["Nascimento", f.nascimento],
     ["WhatsApp", C.foneBonito(f.telefone), C.waHref(f.telefone, "Olá, " + C.primeiro(f.nome) + "! Sou da Tecno Cell.")],
-    ["Endereço", f.endereco], ["Mãe", f.mae],
-    ["Renda", [f.vinculo, f.empresa, f.cargo ? "(" + f.cargo + ")" : ""].filter(Boolean).join(" · ")],
-    ["Tempo", f.tempo_emprego],
+    ["Endereço", f.endereco], ["Moradia", P.rotulo("moradia", f.moradia)], ["Mãe", f.mae],
+    ["Renda", [P.rotulo("tipo_renda", f.vinculo), f.empresa, f.cargo ? "(" + f.cargo + ")" : ""].filter(Boolean).join(" · ")],
+    ["Tempo", P.rotulo("tempo_emprego", f.tempo_emprego)],
     ["Renda mensal", C.brl(f.renda) + (f.outras_parcelas ? " · já paga " + C.brl(f.outras_parcelas) : "")],
-    ["Quer", (f.produto || "") + " · " + C.brl(f.valor) + (f.entrada ? " · entrada " + C.brl(f.entrada) : "")],
-    ["Na loja", f.historico_loja],
+    ["Diz que", P.rotulo("historico_loja", f.historico_loja)],
     ["Referências", [f.ref1_nome ? f.ref1_nome + " – " + f.ref1_fone : "",
-                     f.ref2_nome ? f.ref2_nome + " – " + f.ref2_fone : ""].filter(Boolean).join("\n")]
-  ];
-  var dl = $("aResumo"); dl.innerHTML = "";
-  linhas.forEach(function (r) {
-    if (!r[1]) return;
-    var d = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
-    dt.textContent = r[0];
-    if (r[2]) { var a = document.createElement("a"); a.href = r[2]; a.target = "_blank"; a.rel = "noopener";
-                a.textContent = r[1]; dd.appendChild(a); }
-    else dd.textContent = r[1];
-    d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
-  });
+                     f.ref2_nome ? f.ref2_nome + " – " + f.ref2_fone : ""].filter(Boolean).join("\n")],
+    ["Recado da vendedora", f.origem === "vendedor" ? f.observacao : ""]
+  ]);
 
-  $("a_n").value = f.parcelas;
-  C.porDinheiro("a_parcela", f.parcela_calc > 0 ? f.parcela_calc :
-    Math.round(C.parcelaDe(Math.max(0, f.valor - f.entrada), f.parcelas, REGRAS.juros_mes) * 100) / 100);
+  var cf = f.conferencia || {};
+  conf = window.CONFERENCIA.montar($("conf"), cf, function () { analisar(); });
+  $("confQuem").textContent = cf.conferido_por
+    ? "Conferido por " + cf.conferido_por + (cf.conferido_em ? " em " + C.dataHora(cf.conferido_em) : "")
+    : "Fica salva para a equipe toda ver";
   $("aObs").value = f.observacao || "";
 
   var decidida = ["aprovado", "contraproposta", "recusado"].indexOf(f.status) > -1;
@@ -572,9 +413,10 @@ function abrirFicha(id) {
   $("jaDecidido").hidden = !decidida;
   if (decidida) {
     $("jaDecidido").textContent = rotulo(f.status) + " por " + (f.decidido_por || "—") + " em " +
-      C.dataHora(f.decidido_em || f.criado_em) + ".";
+      C.dataHora(f.decidido_em || f.criado_em) +
+      (f.limite_aprovado ? " · aprovado " + C.brl(f.limite_aprovado) : "") + ".";
   }
-  sincronizar(); calcular();
+  analisar(false);
 
   if (!f.visto) {
     Loja.salvar(f.id, { visto: true }).then(function (x) { if (x) { atual = x; atualizarNaLista(x); } })
@@ -585,36 +427,60 @@ function abrirFicha(id) {
 /* =====================================================================
    8. DECISAO E MENSAGEM PARA O CLIENTE
    ===================================================================== */
+var decisaoEscolhida = null;
+
+function condicoes() {
+  var valor = C.valorDe("d_valor"), entrada = C.valorDe("d_entrada");
+  var prazo = Math.max(1, parseInt(C.digitos($("d_prazo").value), 10) || 1);
+  var parcela = P.parcelaPrice(Math.max(0, valor - entrada), prazo, CFG_POL.juros_mes);
+  return { valor: valor, entrada: entrada, prazo: prazo, parcela: parcela };
+}
+function pintarParcela() {
+  var c = condicoes();
+  $("d_parcela").value = c.prazo + "x de " + C.brl(c.parcela);
+  return c;
+}
 var MSG = {
-  aprovado: function (f, l) {
+  aprovado: function (f, c) {
     return "Olá, " + C.primeiro(f.nome) + "! 😊\n\nSua ficha de crediário na *" + (CFG.loja || "loja") +
       "* foi *APROVADA* ✅\n\n📱 *" + (f.produto || "Aparelho") + "*\n" +
-      (f.entrada > 0 ? "Entrada: " + C.brl(f.entrada) + "\n" : "") +
-      f.parcelas + "x de *" + C.brl(l.parc) + "* no boleto\n\n" +
-      "Para retirar seu aparelho, venha até a loja com seu documento original. " +
+      (c.entrada > 0 ? "Entrada: " + C.brl(c.entrada) + "\n" : "") +
+      c.prazo + "x de *" + C.brl(c.parcela) + "* no boleto\n\n" +
+      "Para retirar, venha até a loja *com seu documento original*. A retirada é só pelo titular. " +
       "Qual o melhor dia e horário pra você?";
   },
-  contraproposta: function (f, l) {
-    var maxValor = f.entrada + l.tetoParc * f.parcelas;
+  contraproposta: function (f, c) {
     return "Olá, " + C.primeiro(f.nome) + "! 😊\n\nAnalisamos sua ficha na *" + (CFG.loja || "loja") +
-      "*. Do jeito que veio não conseguimos aprovar, mas temos uma condição pra você:\n\n" +
-      "✅ Aprovamos até *" + C.brl(Math.floor(maxValor)) + "* em " + f.parcelas +
-      "x (parcela de até " + C.brl(l.tetoParc) + ")\nou\n✅ O " + (f.produto || "aparelho") +
-      " com uma entrada maior.\n\nQuer que eu te mostre as opções que cabem nesse valor?";
+      "*. Do jeito que veio não deu para aprovar, mas consegui uma condição pra você:\n\n" +
+      "📱 *" + (f.produto || "Aparelho") + "*\n" +
+      "✅ Entrada de *" + C.brl(c.entrada) + "* e o restante em *" + c.prazo + "x de " + C.brl(c.parcela) + "*\n\n" +
+      "Na primeira compra o limite é menor mesmo. Pagando esse, o seu limite sobe para a próxima. " +
+      "Posso separar o aparelho pra você?";
   },
   recusado: function (f) {
     return "Olá, " + C.primeiro(f.nome) + "!\n\nObrigado pelo interesse na *" + (CFG.loja || "loja") +
       "*. Analisamos sua ficha e, neste momento, não conseguimos aprovar a compra no boleto.\n\n" +
-      "Você ainda pode comprar à vista com desconto ou parcelar no cartão. " +
+      "Você pode comprar à vista com desconto, no cartão, ou voltar a falar com a gente com uma entrada maior. " +
       "Quer que eu te mande as condições?";
   }
 };
-var decisaoEscolhida = null;
 function decidir(tipo) {
   if (!atual || !ultimo) return;
   decisaoEscolhida = tipo;
+  var r = ultimo, cp = r.contraproposta;
+  $("condicoes").hidden = tipo === "recusado";
+  if (tipo === "aprovado") {
+    C.porDinheiro("d_valor", atual.valor);
+    C.porDinheiro("d_entrada", Math.max(atual.entrada, r.entrada_minima));
+    $("d_prazo").value = Math.min(atual.parcelas, r.prazo_max);
+  } else if (tipo === "contraproposta") {
+    C.porDinheiro("d_valor", cp ? cp.valor : atual.valor);
+    C.porDinheiro("d_entrada", cp ? cp.entrada : r.entrada_minima);
+    $("d_prazo").value = cp ? cp.prazo : r.prazo_max;
+  }
+  var c = pintarParcela();
   $("replyLab").textContent = "Mensagem para o cliente · " + rotulo(tipo);
-  $("replyTxt").value = MSG[tipo](atual, ultimo);
+  $("replyTxt").value = MSG[tipo](atual, c);
   $("reply").hidden = false;
   $("replyNota").textContent = AUTO_WA
     ? "Ao confirmar, esta mensagem sai sozinha no WhatsApp do cliente."
@@ -625,6 +491,12 @@ function decidir(tipo) {
   atualizarWa();
   $("reply").scrollIntoView({ behavior: "smooth", block: "center" });
 }
+function refazerMensagem() {
+  if (!decisaoEscolhida || decisaoEscolhida === "recusado") return;
+  var c = pintarParcela();
+  $("replyTxt").value = MSG[decisaoEscolhida](atual, c);
+  atualizarWa();
+}
 function atualizarWa() {
   $("btnWa").href = C.waHref(atual && atual.telefone, $("replyTxt").value);
 }
@@ -632,11 +504,21 @@ function confirmar() {
   if (!atual || !decisaoEscolhida) return;
   var b = $("btnConfirmar");
   b.disabled = true; b.textContent = "Salvando...";
+  var c = condicoes();
   var patch = {
     status: decisaoEscolhida, mensagem_enviada: $("replyTxt").value,
-    conferencia: conf, score: ultimo.score, parcela_calc: ultimo.parc,
-    comprometimento: ultimo.pct, visto: true, observacao: $("aObs").value || null
+    conferencia: conf ? conf.ler() : atual.conferencia,
+    score: ultimo.score, faixa: ultimo.faixa, decisao_sugerida: ultimo.decisao,
+    limite_sugerido: ultimo.limite, politica_versao: ultimo.versao,
+    comprometimento: ultimo.comprometimento,
+    visto: true, observacao: $("aObs").value || null
   };
+  if (decisaoEscolhida !== "recusado") {
+    patch.limite_aprovado = c.valor - c.entrada;
+    patch.entrada_exigida = c.entrada;
+    patch.prazo_aprovado = c.prazo;
+    patch.parcela_calc = Math.round(c.parcela * 100) / 100;
+  }
   Loja.salvar(atual.id, patch).then(function (f) {
     atual = f || atual; atualizarNaLista(atual);
     $("reply").hidden = true; $("decide").hidden = true;
@@ -658,21 +540,33 @@ function confirmar() {
    9. AJUSTES
    ===================================================================== */
 function mostrarRegras() {
-  $("s_min").value = REGRAS.score_min;
-  $("s_teto").value = REGRAS.teto_pct;
-  $("s_juros").value = REGRAS.juros_mes ? String(REGRAS.juros_mes).replace(".", ",") : "";
+  $("s_teto").value = CFG_POL.teto_renda_pct;
+  $("s_juros").value = CFG_POL.juros_mes ? String(CFG_POL.juros_mes).replace(".", ",") : "";
+  C.porDinheiro("s_1a", CFG_POL.primeira_compra_teto);
+  C.porDinheiro("s_teto_abs", CFG_POL.teto_absoluto);
+  $("s_prazo").value = CFG_POL.prazo_max;
   $("s_whats").value = REGRAS.loja_whats || "";
 }
 function salvarRegras() {
-  var v = {
-    score_min: parseInt(C.digitos($("s_min").value), 10) || 70,
-    teto_pct: parseInt(C.digitos($("s_teto").value), 10) || 30,
+  var politica = Object.assign({}, CFG_POL, {
+    teto_renda_pct: parseInt(C.digitos($("s_teto").value), 10) || 30,
     juros_mes: C.dinheiro($("s_juros").value) || 0,
+    primeira_compra_teto: C.valorDe("s_1a") || CFG_POL.primeira_compra_teto,
+    teto_absoluto: C.valorDe("s_teto_abs") || CFG_POL.teto_absoluto,
+    prazo_max: parseInt(C.digitos($("s_prazo").value), 10) || 12
+  });
+  var v = {
+    teto_pct: politica.teto_renda_pct,
+    juros_mes: politica.juros_mes,
     loja_whats: C.digitos($("s_whats").value),
-    painel_url: location.href.split("#")[0]
+    painel_url: location.href.split("#")[0],
+    politica: politica
   };
+  CFG_POL = politica;
   Loja.salvarRegras(v).then(function () {
-    REGRAS = Object.assign(REGRAS, v); mostrarRegras(); calcular(); C.toast("Regras salvas");
+    REGRAS = Object.assign(REGRAS, v); CFG_POL = L.politicaDe(REGRAS); mostrarRegras();
+    if (atual) analisar(false);
+    C.toast("Regras salvas");
   }).catch(function (e) { C.toast("Não salvou: " + erroSupabase(e)); });
 }
 function mostrarIntegracoes(i) {
@@ -707,15 +601,11 @@ function salvarIntegracoes() {
 /* =====================================================================
    10. LIGACAO DOS BOTOES
    ===================================================================== */
-C.ligarDinheiro($("a_parcela"));
-$("a_parcela").onmoney = function () { calcular(); salvarConferencia(); };
-$("a_n").addEventListener("input", function () {
-  if (!atual) return;
-  var n = parseInt(C.digitos(this.value), 10) || 0;
-  atual.parcelas = n;
-  C.porDinheiro("a_parcela", Math.round(C.parcelaDe(Math.max(0, atual.valor - atual.entrada), n, REGRAS.juros_mes) * 100) / 100);
-  calcular();
+["d_valor", "d_entrada"].forEach(function (id) {
+  C.ligarDinheiro($(id));
+  $(id).onmoney = refazerMensagem;
 });
+$("d_prazo").addEventListener("input", refazerMensagem);
 $("replyTxt").addEventListener("input", atualizarWa);
 $("dAprova").addEventListener("click", function () { decidir("aprovado"); });
 $("dContra").addEventListener("click", function () { decidir("contraproposta"); });

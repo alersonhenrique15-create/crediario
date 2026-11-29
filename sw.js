@@ -1,9 +1,10 @@
 /* Service worker: deixa o painel abrir como aplicativo e funcionar sem internet.
    Estrategia: busca na internet primeiro (para sempre pegar a versao nova)
    e usa o cache apenas quando a rede falha. */
-var CACHE = "crediario-v1";
-var BASICO = ["./", "index.html", "painel.html", "config.js",
+var CACHE = "crediario-v2";
+var BASICO = ["./", "index.html", "painel.html", "vendedora.html", "manual.html", "config.js",
               "assets/estilo.css", "assets/comum.js", "assets/painel.js", "assets/supabase.js",
+              "assets/politica.js", "assets/loja.js", "assets/conferencia.js", "assets/vendedora.js",
               "assets/logo.png", "assets/icone-192.png", "assets/icone-512.png",
               "manifest.webmanifest"];
 

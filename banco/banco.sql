@@ -286,13 +286,13 @@ begin
     raise exception 'Escreva seu nome completo.' using errcode = 'P0001';
   end if;
   if not public.cpf_valido(v_cpf) then
-    raise exception 'CPF invalido. Confira os numeros.' using errcode = 'P0001';
+    raise exception 'CPF inválido. Confira os números.' using errcode = 'P0001';
   end if;
   if length(v_fone) < 12 then
-    raise exception 'WhatsApp invalido. Use DDD + numero.' using errcode = 'P0001';
+    raise exception 'WhatsApp inválido. Use DDD + número.' using errcode = 'P0001';
   end if;
   if coalesce((p->>'autorizou_consulta')::boolean, false) is not true then
-    raise exception 'E preciso autorizar a consulta do CPF.' using errcode = 'P0001';
+    raise exception 'É preciso autorizar a consulta do CPF.' using errcode = 'P0001';
   end if;
   if v_renda <= 0 or v_valor <= 0 then
     raise exception 'Informe a renda e o valor da compra.' using errcode = 'P0001';
@@ -310,7 +310,7 @@ begin
   -- freio contra abuso do link publico
   if (select count(*) from public.fichas
         where cpf = v_cpf and criado_em > now() - interval '24 hours') >= 5 then
-    raise exception 'Voce ja mandou varias fichas hoje. Fale com a loja no WhatsApp.'
+    raise exception 'Você já mandou várias fichas hoje. Fale com a loja no WhatsApp.'
       using errcode = 'P0001';
   end if;
   if (select count(*) from public.fichas

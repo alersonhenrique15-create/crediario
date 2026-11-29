@@ -40,6 +40,8 @@ Menu **Authentication → Users → Add user → Create new user**. Marque
 1. Menu **SQL Editor → New query**.
 2. Abra o arquivo **`banco/banco.sql`** deste projeto, copie **tudo** e cole lá.
 3. Clique em **Run**.
+4. Abra uma **New query** de novo, cole o arquivo **`banco/02-politica.sql`** inteiro e rode também.
+   (É o que guarda a análise de crédito: nota, faixa, limite e conferência.)
 
 No fim deve aparecer `OK: Alerson (admin)`, `OK: Camila (vendedor)` e `OK: Andreia (vendedor)`.
 Se aparecer *"NAO ENCONTREI"*, é porque faltou criar alguém no Passo 3: crie e rode de novo.
@@ -69,8 +71,12 @@ Em 1 minuto o site fica no ar em:
 
 - Ficha do cliente (**este é o link do Stories**):
   `https://alersonhenrique15-create.github.io/crediario/`
-- Painel da loja:
+- Painel da loja (seu):
   `https://alersonhenrique15-create.github.io/crediario/painel.html`
+- Ficha no balcão (das vendedoras):
+  `https://alersonhenrique15-create.github.io/crediario/vendedora.html`
+- Manual do crediário (a política escrita):
+  `https://alersonhenrique15-create.github.io/crediario/manual.html`
 
 Para saber quem trouxe o cliente, use o link com o nome da vendedora no fim:
 `.../crediario/?v=camila`
@@ -131,6 +137,10 @@ Depois acrescente o nome na lista `equipe` do `config.js`.
 
 **Quem pode aprovar:** só quem é `admin` (hoje, Alerson). As vendedoras veem a ficha, fazem a
 conferência e anotam, mas o botão de aprovar/recusar não aparece para elas.
+
+**Mudar as regras da análise:** painel → Ajustes → Regras da análise (teto da renda, juros, teto da
+primeira compra, teto da loja e prazo máximo). Tudo o que a política decide está explicado no
+**manual**, dentro do próprio sistema.
 
 **Não chegou notificação:** confira se mandou "oi" para o seu bot e se o `pg_net` está ligado
 (Passo 2). Teste pelo botão *Mandar aviso de teste agora*.

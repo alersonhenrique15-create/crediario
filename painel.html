@@ -59,6 +59,7 @@
       <h2>Fichas para analisar<small id="subFila">Chega aqui na hora que o cliente envia</small></h2>
       <div class="fila" id="fila"><p class="empty" id="filaVazia">Nenhuma ficha esperando. Quando um cliente preencher o link, ela aparece aqui.</p></div>
       <div class="btn-row">
+        <a class="btn btn-main" href="vendedora.html">Preencher ficha no balcão</a>
         <a class="btn btn-ghost" id="btnLink" href="index.html" target="_blank" rel="noopener">Abrir a ficha como o cliente vê</a>
         <button type="button" class="btn btn-ghost" id="btnCopiarLink">Copiar o link do Stories</button>
         <button type="button" class="btn btn-ghost" id="btnExemplo" hidden>Criar ficha de exemplo</button>
@@ -69,6 +70,7 @@
   <!-- ---------- ANALISE DE UMA FICHA ---------- -->
   <main id="vficha" hidden>
     <button type="button" class="voltar" id="btnVoltar">← Voltar para as fichas</button>
+
     <section class="card">
       <div style="display:flex;align-items:flex-start;gap:10px">
         <h2 id="aNome" style="flex:1">Cliente</h2>
@@ -76,28 +78,49 @@
       </div>
       <p class="note mono" id="aProto" style="margin:0 0 12px"></p>
       <dl class="summary" id="aResumo"></dl>
-      <div class="meter">
-        <div class="row2">
-          <label class="f"><span>Parcela real</span><div class="money-wrap"><span class="cur">R$</span><input id="a_parcela" type="text" class="money" inputmode="numeric"></div></label>
-          <label class="f"><span>Parcelas</span><input id="a_n" type="tel" class="num" inputmode="numeric"></label>
-        </div>
-        <div class="mline" style="margin-top:12px"><span class="lab">Comprometimento da renda</span><span class="val" id="aPct">—</span></div>
+    </section>
+
+    <!-- veredito da politica -->
+    <section class="card">
+      <div class="score-box">
+        <div class="score-num" id="aScore">0<small>/1000</small></div>
+        <div><span class="pill p-idle" id="aPill">Aguardando</span>
+          <p class="note" id="aFaixa" style="margin-top:6px"></p></div>
+      </div>
+      <dl class="summary" id="aNumeros" style="margin-top:14px"></dl>
+      <div class="meter" style="margin-top:12px">
+        <div class="mline"><span class="lab">Comprometimento da renda</span><span class="val" id="aPct">—</span></div>
         <div class="track"><div class="fill" id="aFill"></div></div>
         <p class="note" id="aPctNote" style="margin-top:8px"></p>
       </div>
-    </section>
-
-    <section class="card">
-      <h2>Sua conferência<small>Fica salva para a equipe toda ver</small></h2>
-      <div class="checks" id="checks"></div>
-    </section>
-
-    <section class="card">
-      <div class="score-box">
-        <div class="score-num" id="aScore">0<small>/100</small></div>
-        <div><span class="pill p-idle" id="aPill">Aguardando</span></div>
+      <div class="proposta" id="aProposta" hidden>
+        <h3>O que dá para fechar</h3>
+        <p id="aPropostaTxt"></p>
+        <div class="ou" id="aPropostaOu"></div>
       </div>
-      <p class="reason" id="aReason"></p>
+    </section>
+
+    <section class="card" id="cBloqueios" hidden>
+      <h2>Não dá para aprovar assim</h2>
+      <ul class="lista ruim" id="aBloqueios"></ul>
+    </section>
+    <section class="card" id="cAlertas" hidden>
+      <h2>Atenção</h2>
+      <ul class="lista atencao" id="aAlertas"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Conferência<small id="confQuem">Fica salva para a equipe toda ver</small></h2>
+      <div id="conf"></div>
+    </section>
+
+    <section class="card">
+      <h2>De onde veio a nota</h2>
+      <div class="pontos" id="aPontos"></div>
+    </section>
+
+    <section class="card">
+      <h2>Decisão</h2>
       <div class="decide" id="decide">
         <button type="button" class="d-ok"   id="dAprova">Aprovar</button>
         <button type="button" class="d-warn" id="dContra">Contraproposta</button>
@@ -106,7 +129,17 @@
       <p class="note" id="semPermissao" hidden style="margin-top:14px">Só o administrador aprova ou recusa. Faça a conferência e avise o Alerson.</p>
 
       <div class="reply" id="reply" hidden>
-        <label class="f"><span id="replyLab">Mensagem para o cliente</span><textarea id="replyTxt"></textarea></label>
+        <div class="fields" id="condicoes">
+          <div class="row2">
+            <label class="f"><span>Valor aprovado</span><div class="money-wrap"><span class="cur">R$</span><input id="d_valor" type="text" class="money" inputmode="numeric"></div></label>
+            <label class="f"><span>Entrada exigida</span><div class="money-wrap"><span class="cur">R$</span><input id="d_entrada" type="text" class="money" inputmode="numeric"></div></label>
+          </div>
+          <div class="row2">
+            <label class="f"><span>Parcelas</span><input id="d_prazo" type="tel" class="num" inputmode="numeric"></label>
+            <label class="f"><span>Fica em</span><input id="d_parcela" type="text" class="num" readonly></label>
+          </div>
+        </div>
+        <label class="f" style="margin-top:12px"><span id="replyLab">Mensagem para o cliente</span><textarea id="replyTxt"></textarea></label>
         <div class="btn-row">
           <button type="button" class="btn btn-ok" id="btnConfirmar">Confirmar e avisar o cliente</button>
           <a class="btn btn-wa" id="btnWa" href="#" target="_blank" rel="noopener">Abrir no WhatsApp e mandar eu mesmo</a>
@@ -146,15 +179,23 @@
     </section>
 
     <section class="card" id="cardRegras">
-      <h2>Regras da análise</h2>
+      <h2>Regras da análise<small>Mexer aqui muda a decisão de todas as fichas</small></h2>
       <div class="fields">
         <div class="row2">
-          <label class="f"><span>Score mínimo</span><input id="s_min" type="tel" class="num" inputmode="numeric"></label>
-          <label class="f"><span>Teto da renda %</span><input id="s_teto" type="tel" class="num" inputmode="numeric"></label>
+          <label class="f"><span>Teto da renda <em>(%)</em></span><input id="s_teto" type="tel" class="num" inputmode="numeric"></label>
+          <label class="f"><span>Juros ao mês <em>(%)</em></span><input id="s_juros" type="text" class="num" inputmode="decimal" placeholder="0 = só divide"></label>
         </div>
-        <label class="f"><span>Juros do crediário <em>(% ao mês)</em></span><input id="s_juros" type="text" class="num" inputmode="decimal" placeholder="0 = só divide o valor"></label>
-        <label class="f"><span>WhatsApp da loja</span><input id="s_whats" type="tel" class="num" inputmode="numeric" placeholder="5537999999999"></label>
-        <p class="note">Reprova direto: restrição no SPC, parcela acima do teto, ou sem carteira e sem extrato bom. Pontos: SPC limpo 25, carteira 6+ meses 20 (ou 14 pelo extrato), extrato bom 15 (fraco 7), já pagou na loja 15, referências confirmadas 10, parcela até 20% da renda 15.</p>
+        <div class="row2">
+          <label class="f"><span>Teto da 1ª compra</span><div class="money-wrap"><span class="cur">R$</span><input id="s_1a" type="text" class="money" inputmode="numeric"></div></label>
+          <label class="f"><span>Teto da loja</span><div class="money-wrap"><span class="cur">R$</span><input id="s_teto_abs" type="text" class="money" inputmode="numeric"></div></label>
+        </div>
+        <div class="row2">
+          <label class="f"><span>Prazo máximo <em>(x)</em></span><input id="s_prazo" type="tel" class="num" inputmode="numeric"></label>
+          <label class="f"><span>WhatsApp da loja</span><input id="s_whats" type="tel" class="num" inputmode="numeric" placeholder="5537999999999"></label>
+        </div>
+        <p class="note">O limite de cada cliente é o <b>menor</b> entre: o que cabe na renda (teto acima),
+          o perfil de risco dele e, na primeira compra, o teto acima. Quem nunca comprou aqui começa pequeno
+          e sobe sozinho depois de pagar. Os detalhes estão no <a href="manual.html">manual</a>.</p>
         <button type="button" class="btn btn-ghost" id="btnRegras">Salvar regras</button>
       </div>
     </section>
@@ -204,6 +245,12 @@
     </section>
 
     <section class="card">
+      <h2>Manual do crediário</h2>
+      <p class="note">A política de crédito escrita: como analisar, quanto liberar, o que reprova na hora, como cobrar e o que medir todo mês.</p>
+      <div class="btn-row"><a class="btn btn-ghost" href="manual.html">Abrir o manual</a></div>
+    </section>
+
+    <section class="card">
       <div class="btn-row"><button type="button" class="btn btn-ghost" id="btnSair">Sair do painel</button></div>
     </section>
   </main>
@@ -216,6 +263,9 @@
 <script src="config.js"></script>
 <script src="assets/comum.js"></script>
 <script src="assets/supabase.js"></script>
+<script src="assets/politica.js"></script>
+<script src="assets/conferencia.js"></script>
+<script src="assets/loja.js"></script>
 <script src="assets/painel.js"></script>
 </body>
 </html>

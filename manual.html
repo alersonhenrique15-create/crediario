@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E10">
+<title>Manual do Crediário · Tecno Cell</title>
+<link rel="icon" href="assets/icone-192.png">
+<link rel="apple-touch-icon" href="assets/icone-apple.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+.man h2{font-size:19px;margin-bottom:10px}
+.man h3{font-size:15px;margin:18px 0 6px}
+.man p{margin:0 0 11px;color:var(--ink-2);font-size:15px;line-height:1.6}
+.man p strong,.man li strong{color:var(--ink);font-weight:700}
+.man ul,.man ol{margin:0 0 11px;padding-left:20px;color:var(--ink-2);font-size:15px;line-height:1.6}
+.man li{margin-bottom:6px}
+.man li::marker{color:var(--ink-3)}
+.toc{display:grid;gap:2px}
+.toc a{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:var(--field);
+  border:1px solid var(--rule-2);text-decoration:none;font-size:14.5px;font-weight:600;color:var(--ink)}
+.toc a i{font-style:normal;font-family:var(--f-mono);color:var(--ink-3)}
+.tab{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px;display:block;overflow-x:auto}
+.tab th,.tab td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.tab th{background:var(--field);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2)}
+.tab td b{font-family:var(--f-mono)}
+.destaque{padding:14px 16px;border-radius:14px;background:var(--metal);color:#FFF;margin:14px 0;
+  border:1px solid rgba(255,255,255,.12)}
+.destaque p{color:rgba(255,255,255,.88);margin:0}
+.destaque p + p{margin-top:9px}
+.destaque strong{color:#FFF}
+.regra{padding:12px 14px;border-left:3px solid var(--bad);background:var(--bad-soft);border-radius:0 10px 10px 0;margin:10px 0}
+.regra p{margin:0;color:var(--bad);font-weight:600;font-size:14.5px}
+.fonte{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.fonte a{color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="wrap man">
+  <header class="brand">
+    <div class="logo"><img alt="Tecno Cell" src="assets/logo.png"></div>
+    <div><b>MANUAL DO CREDIÁRIO</b><small>Política de crédito · versão 1.0</small></div>
+    <div class="dir"><a class="btn btn-ghost" style="width:auto;padding:8px 12px" href="painel.html">Painel</a></div>
+  </header>
+
+  <section class="hero hero--metal">
+    <div class="eyebrow">Tecno Cell · crediário próprio</div>
+    <h1>Vender no boleto sem levar prejuízo</h1>
+    <p>As regras que o sistema usa para analisar, de onde elas vieram e o que cada pessoa da loja precisa fazer.</p>
+  </section>
+
+  <section class="card">
+    <h2>O que tem aqui</h2>
+    <nav class="toc">
+      <a href="#conta"><i>1</i>A conta que manda no crediário</a>
+      <a href="#celular"><i>2</i>Por que celular não é sofá</a>
+      <a href="#mercado"><i>3</i>O que as boas operações fazem</a>
+      <a href="#portoes"><i>4</i>Os 7 portões: o que reprova na hora</a>
+      <a href="#nota"><i>5</i>A nota de 0 a 1000</a>
+      <a href="#faixas"><i>6</i>As faixas A a E</a>
+      <a href="#limite"><i>7</i>Quanto liberar: a escada do limite</a>
+      <a href="#balcao"><i>8</i>O que a vendedora faz no balcão</a>
+      <a href="#fraude"><i>9</i>Fraude: os sinais e as regras de retirada</a>
+      <a href="#preco"><i>10</i>Juros, multa e o que a lei deixa</a>
+      <a href="#cobranca"><i>11</i>Cobrança: a régua</a>
+      <a href="#medir"><i>12</i>O que olhar todo mês</a>
+      <a href="#spc"><i>13</i>Como contratar SPC/Serasa</a>
+      <a href="#falta"><i>14</i>O que ainda é manual</a>
+    </nav>
+  </section>
+
+  <!-- 1 -->
+  <section class="card" id="conta">
+    <h2>1. A conta que manda no crediário</h2>
+    <p>Crediário não é venda, é empréstimo. Quem decide se dá lucro não é a margem: é a <strong>perda</strong>.</p>
+    <p>Um aparelho de <b>R$ 4.500</b> que te custou <b>R$ 3.600</b> deixa <b>R$ 900</b> de margem. Se um cliente some com o aparelho e você não recebe nada, o buraco não é de R$ 900: é dos <b>R$ 3.600</b> que saíram do seu bolso.</p>
+    <table class="tab">
+      <tr><th>Situação</th><th>Conta</th></tr>
+      <tr><td>Margem por venda</td><td><b>R$ 900</b></td></tr>
+      <tr><td>Prejuízo de 1 aparelho perdido</td><td><b>R$ 3.600</b></td></tr>
+      <tr><td>Vendas boas para cobrir 1 perda</td><td><b>4 vendas</b></td></tr>
+      <tr><td>Com 10% de inadimplência</td><td>a cada 10 vendas, 1 perda: a margem <b>some inteira</b></td></tr>
+      <tr><td>Com 5% de inadimplência</td><td>a cada 20 vendas, 1 perda: sobra <b>metade</b> da margem</td></tr>
+    </table>
+    <div class="destaque">
+      <p><strong>Por isso o sistema é duro na primeira compra.</strong> Não é desconfiança do cliente: é que uma perda apaga quatro vendas boas.</p>
+      <p>Referência de mercado: a Casas Bahia estimava <strong>13% de perda</strong> na carteira do crediário em 2026, com prazo médio de 14 meses. Eles aguentam porque vendem milhões em volume. Uma loja de bairro não aguenta.</p>
+    </div>
+    <p class="note">Ajuste os números acima no seu caso: se sua margem é maior, você suporta mais risco; se é menor, precisa ser ainda mais seletivo.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card" id="celular">
+    <h2>2. Por que celular não é sofá</h2>
+    <p>As grandes redes de crediário vendem sofá, geladeira e roupa. Ninguém monta um golpe para levar um sofá: é difícil de carregar e de revender.</p>
+    <p><strong>Celular é quase dinheiro.</strong> Um iPhone sai da sua loja e no mesmo dia vira R$ 2.500 no vizinho. Isso muda três coisas:</p>
+    <ul>
+      <li>Você atrai um tipo de fraude que a loja de móveis não vê: documento de terceiro, "laranja", cliente que some na primeira parcela.</li>
+      <li>A perda é mais rápida: quem some, some logo no começo, antes de pagar qualquer coisa.</li>
+      <li>A entrada vale mais do que juros: dinheiro na mão diminui o que você arrisca <em>e</em> filtra quem não veio para pagar.</li>
+    </ul>
+    <div class="regra"><p>Regra da casa: cliente novo + aparelho caro + sem entrada = o perfil que mais dá prejuízo. O sistema avisa isso na tela.</p></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card" id="mercado">
+    <h2>3. O que as boas operações fazem</h2>
+    <p>O que se repete em quem vive de crediário próprio e sobrevive:</p>
+    <ul>
+      <li><strong>Limite por CPF, não por venda.</strong> A pessoa tem um limite na loja. Cada compra desconta dele.</li>
+      <li><strong>Começa pequeno e sobe.</strong> Primeira compra com teto baixo; o limite aumenta sozinho conforme a pessoa paga em dia. É o jeito mais barato de conhecer um cliente.</li>
+      <li><strong>Política por faixa, não por achismo.</strong> Cada faixa de risco tem limite, entrada e prazo definidos antes, no papel. O vendedor não negocia regra, negocia produto.</li>
+      <li><strong>O melhor dado é o seu.</strong> Como o cliente pagou <em>na sua loja</em> prevê mais que qualquer score comprado.</li>
+      <li><strong>Consulta antes, sempre.</strong> SPC/Serasa antes da primeira venda a prazo, sem exceção.</li>
+      <li><strong>Comprometimento de renda com teto.</strong> O padrão do varejo é não deixar o total de parcelas passar de <b>30%</b> da renda.</li>
+      <li><strong>Cobrança começa antes do vencimento.</strong> Lembrete alguns dias antes custa quase nada e evita a maior parte dos atrasos.</li>
+    </ul>
+    <p>O que <strong>não</strong> copiar das gigantes: aprovar no volume e absorver 12% a 13% de perda. Isso é modelo de banco, não de loja.</p>
+  </section>
+
+  <!-- 4 -->
+  <section class="card" id="portoes">
+    <h2>4. Os 7 portões: o que reprova na hora</h2>
+    <p>Não importa a nota. Bateu em um destes, não passa — e o sistema não deixa passar:</p>
+    <ol>
+      <li><strong>Negativado</strong> no SPC/Serasa (restrição ativa).</li>
+      <li><strong>Documento com foto não conferido</strong> pessoalmente, no original.</li>
+      <li><strong>A compra é para outra pessoa.</strong> Quem assina tem que ser quem leva.</li>
+      <li><strong>Parcela acima de 30% da renda</strong> (somando o que ele já paga).</li>
+      <li><strong>Já atrasou feio aqui</strong> e não resolveu.</li>
+      <li><strong>CPF irregular</strong> na Receita Federal.</li>
+      <li><strong>Sem renda informada</strong> ou sem como estimar.</li>
+    </ol>
+    <div class="regra"><p>Portão não se negocia no balcão. Se o cliente insistir, a resposta é: "levo para o dono olhar" — e o dono vê o bloqueio na tela dele.</p></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="card" id="nota">
+    <h2>5. A nota de 0 a 1000</h2>
+    <p>Passou dos portões, o sistema soma seis blocos. Cada um responde uma pergunta:</p>
+    <table class="tab">
+      <tr><th>Bloco</th><th>Vale</th><th>Pergunta que responde</th></tr>
+      <tr><td>SPC / Serasa</td><td><b>320</b></td><td>O que o mercado já sabe desse CPF?</td></tr>
+      <tr><td>Cabe no bolso</td><td><b>250</b></td><td>A parcela cabe na renda dele?</td></tr>
+      <tr><td>Estabilidade</td><td><b>180</b></td><td>Essa renda para de pé? Ele mora onde há quanto tempo?</td></tr>
+      <tr><td>Histórico na loja</td><td><b>130</b></td><td>Como ele já pagou <em>aqui</em>?</td></tr>
+      <tr><td>Conferência</td><td><b>70</b></td><td>Documento, selfie, comprovantes, referências.</td></tr>
+      <tr><td>Entrada</td><td><b>50</b></td><td>Quanto do próprio bolso ele põe?</td></tr>
+    </table>
+    <p>Sem consulta ao SPC o bloco maior fica numa nota neutra baixa — por isso quase toda ficha sem consulta cai para a faixa D. <strong>Consultar é o que mais muda a nota.</strong></p>
+  </section>
+
+  <!-- 6 -->
+  <section class="card" id="faixas">
+    <h2>6. As faixas A a E</h2>
+    <table class="tab">
+      <tr><th>Faixa</th><th>Nota</th><th>Entrada mínima</th><th>Prazo</th><th>O que fazer</th></tr>
+      <tr><td><b>A</b></td><td>800+</td><td>0%</td><td>12x</td><td>Aprovar</td></tr>
+      <tr><td><b>B</b></td><td>650–799</td><td>10%</td><td>12x</td><td>Aprovar</td></tr>
+      <tr><td><b>C</b></td><td>500–649</td><td>20%</td><td>10x</td><td>Decisão do dono</td></tr>
+      <tr><td><b>D</b></td><td>350–499</td><td>40%</td><td>6x</td><td>Só com condição forte</td></tr>
+      <tr><td><b>E</b></td><td>abaixo de 350</td><td>60%</td><td>4x</td><td>À vista, cartão ou entrada alta</td></tr>
+    </table>
+    <p>Hoje <strong>tudo passa pela sua aprovação</strong>, inclusive A e B. Quando você confiar na régua, dá para ligar a aprovação automática das faixas A e B nos Ajustes e só olhar as outras.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="card" id="limite">
+    <h2>7. Quanto liberar: a escada do limite</h2>
+    <p>O limite de cada cliente é o <strong>menor</strong> entre três contas:</p>
+    <ol>
+      <li><strong>O que cabe na renda:</strong> (30% da renda − outras parcelas) × prazo.</li>
+      <li><strong>O perfil de risco:</strong> renda × múltiplo do relacionamento × fator da faixa.</li>
+      <li><strong>O teto da primeira compra</strong> (padrão R$ 2.500), para quem nunca comprou aqui.</li>
+    </ol>
+    <h3>A escada</h3>
+    <table class="tab">
+      <tr><th>Momento</th><th>Até</th></tr>
+      <tr><td>1ª compra (cliente novo)</td><td>1× a renda, limitado ao teto da primeira compra</td></tr>
+      <tr><td>Depois de quitar 1 crediário em dia</td><td>1,5× a renda</td></tr>
+      <tr><td>A partir de 2 crediários quitados</td><td>2× a renda, até o teto da loja</td></tr>
+    </table>
+    <p>É isso que transforma crediário em <strong>fidelidade</strong>: o cliente que pagou volta porque o limite dele aqui é maior do que em qualquer outro lugar. E o risco cresce só em cima de quem já provou que paga.</p>
+    <div class="destaque">
+      <p><strong>O cliente quer um aparelho acima do limite?</strong> Não é "não". O sistema já calcula a contraproposta: quanto de entrada resolve, ou qual aparelho cabe sem entrada. A vendedora fecha a venda com isso na tela.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="card" id="balcao">
+    <h2>8. O que a vendedora faz no balcão</h2>
+    <p>Com o cliente na frente dela, na tela <b>Ficha no balcão</b>:</p>
+    <ol>
+      <li>Digita o <strong>CPF</strong> — o sistema avisa na hora se esse CPF já comprou aqui.</li>
+      <li>Preenche os dados <strong>copiando do documento original</strong>, não do que o cliente fala.</li>
+      <li>Renda, tempo de trabalho e moradia. Pergunta quanto ele já paga de outras parcelas.</li>
+      <li>Aparelho, valor e entrada — a parcela e o % da renda aparecem na hora.</li>
+      <li><strong>Conferência:</strong> documento, selfie com o documento, comprovante de endereço, referências e a consulta ao SPC.</li>
+      <li>Toca em <strong>Ver a análise</strong> e lê o resultado com o cliente. Se precisar de entrada, já oferece a contraproposta.</li>
+      <li><strong>Envia para aprovação.</strong> Chega no seu celular na hora.</li>
+    </ol>
+    <h3>Documentos que têm que estar na ficha</h3>
+    <ul>
+      <li>RG ou CNH original (foto da frente e do verso).</li>
+      <li>Selfie do cliente segurando o documento.</li>
+      <li>Comprovante de endereço dos últimos 60 dias.</li>
+      <li>Comprovante de renda: holerite, extrato de 3 meses ou, para autônomo, extrato bancário.</li>
+      <li>Duas referências com telefone — e <strong>ligar</strong> para elas.</li>
+    </ul>
+  </section>
+
+  <!-- 9 -->
+  <section class="card" id="fraude">
+    <h2>9. Fraude: os sinais e as regras de retirada</h2>
+    <h3>Sinais de alerta</h3>
+    <ul>
+      <li>Pressa. "Pode ser rápido que eu tô com o carro na rua."</li>
+      <li>Não quer dar entrada nenhuma, mas aceita qualquer parcela.</li>
+      <li>Quer o aparelho mais caro, com renda baixa.</li>
+      <li>Documento gasto, foto que não parece a pessoa, ou só foto no celular.</li>
+      <li>Alguém de fora acompanhando e falando por ele.</li>
+      <li>"Minha irmã vem buscar depois." Ou já chega dizendo que é para outra pessoa.</li>
+      <li>Telefone que não atende na hora da confirmação.</li>
+      <li>Endereço de outra cidade, sem vínculo aqui.</li>
+    </ul>
+    <h3>Regras que não mudam</h3>
+    <ol>
+      <li><strong>Só o titular retira</strong>, com documento original na mão.</li>
+      <li><strong>Liga para o telefone dele</strong> ali na loja, antes de liberar.</li>
+      <li>Aparelho só sai depois da entrada <strong>compensada</strong> (PIX caiu, dinheiro na mão).</li>
+      <li>Guarde a selfie com o documento junto da ficha.</li>
+      <li>Anote o <strong>IMEI</strong> do aparelho no contrato.</li>
+    </ol>
+    <div class="destaque">
+      <p><strong>Bloqueio remoto do aparelho (tipo PayJoy):</strong> existe no Brasil e derruba a inadimplência, mas hoje é terreno jurídico contestado — há decisões considerando abusivo o bloqueio sem aviso prévio, e ações de Procon e Ministério Público contra lojas que usam. Se for usar um dia, tem que estar claro no contrato, com aviso antes, e vale conversar com um advogado primeiro.</p>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="card" id="preco">
+    <h2>10. Juros, multa e o que a lei deixa</h2>
+    <p>O crediário próprio não tem teto de juros como o cheque especial, mas tem regras:</p>
+    <ul>
+      <li><strong>Multa por atraso: no máximo 2%</strong> da parcela (CDC, art. 52, §1º).</li>
+      <li><strong>Juros de mora: 1% ao mês</strong> é o usual no varejo.</li>
+      <li>O cliente tem que saber, <strong>antes de assinar</strong>, o valor total a prazo, a taxa e o valor de cada parcela.</li>
+      <li>Cobrança não pode expor o cliente a vergonha nem ameaça (CDC, art. 42).</li>
+    </ul>
+    <h3>Como escolher sua taxa</h3>
+    <p>A taxa precisa pagar três coisas: <strong>o dinheiro parado</strong> (você comprou o aparelho hoje e recebe em 12 meses), <strong>a perda esperada</strong> e <strong>o trabalho de cobrar</strong>. Se você trabalha hoje com juro zero e "só divide", está pagando essas três coisas com a sua margem.</p>
+    <p class="note">Ponha a taxa em Ajustes → Regras (campo "Juros ao mês"). O sistema passa a calcular pela Tabela Price e mostra a parcela certa para o cliente. Confirme com seu contador como isso aparece na nota.</p>
+  </section>
+
+  <!-- 11 -->
+  <section class="card" id="cobranca">
+    <h2>11. Cobrança: a régua</h2>
+    <p>Quem cobra só depois de vencer já perdeu metade. A régua que funciona:</p>
+    <table class="tab">
+      <tr><th>Quando</th><th>O que fazer</th></tr>
+      <tr><td><b>3 dias antes</b></td><td>WhatsApp lembrando o vencimento e o valor</td></tr>
+      <tr><td><b>No dia</b></td><td>Mensagem com o código do boleto / PIX</td></tr>
+      <tr><td><b>3 dias depois</b></td><td>Mensagem educada: "não identifiquei seu pagamento"</td></tr>
+      <tr><td><b>7 dias</b></td><td>Ligação. Entender o motivo e propor data</td></tr>
+      <tr><td><b>15 dias</b></td><td>Proposta de acordo. Limite fica bloqueado</td></tr>
+      <tr><td><b>30 dias</b></td><td>Aviso formal de negativação, com prazo</td></tr>
+      <tr><td><b>Após o prazo</b></td><td>Negativação no SPC pela CDL</td></tr>
+    </table>
+    <p>Cliente que atrasou e quitou não vira inimigo: vira cliente de faixa mais baixa. Quem atrasou feio e não resolveu, o sistema bloqueia sozinho na próxima ficha.</p>
+  </section>
+
+  <!-- 12 -->
+  <section class="card" id="medir">
+    <h2>12. O que olhar todo mês</h2>
+    <table class="tab">
+      <tr><th>Número</th><th>Como calcular</th><th>Onde você quer estar</th></tr>
+      <tr><td>Inadimplência 30+</td><td>valor vencido há mais de 30 dias ÷ total a receber</td><td>abaixo de 8%</td></tr>
+      <tr><td>Inadimplência 90+</td><td>o mesmo, com 90 dias (isso vira perda)</td><td>abaixo de 4%</td></tr>
+      <tr><td>Taxa de aprovação</td><td>fichas aprovadas ÷ fichas recebidas</td><td>acompanhar, não perseguir</td></tr>
+      <tr><td>Ticket médio no crediário</td><td>total vendido a prazo ÷ nº de vendas</td><td>subindo com o limite dos bons</td></tr>
+      <tr><td>% da venda no boleto</td><td>venda no crediário ÷ venda total</td><td>sua meta de migração</td></tr>
+      <tr><td>Recompra</td><td>clientes que voltaram ÷ clientes que quitaram</td><td>quanto maior, melhor</td></tr>
+    </table>
+    <p>O painel já mostra fichas do dia, aprovadas e taxa de aprovação do mês. A inadimplência depende de registrar os pagamentos — é o próximo pedaço a construir.</p>
+  </section>
+
+  <!-- 13 -->
+  <section class="card" id="spc">
+    <h2>13. Como contratar SPC/Serasa</h2>
+    <p>Sem consulta, a análise fica no escuro e a nota do cliente cai. Os caminhos:</p>
+    <ul>
+      <li><strong>CDL da sua região</strong> — o jeito clássico do lojista: você se associa e passa a consultar o SPC, além de poder negativar quem não paga. Preço e plano são definidos por cada CDL, então ligue e pergunte.</li>
+      <li><strong>Serasa Experian</strong> — vende consulta avulsa e pacotes. Os relatórios mais completos trazem <strong>score, restrições, renda presumida e limite sugerido</strong>, que é exatamente o que alimenta a análise daqui.</li>
+      <li><strong>Boa Vista (SCPC)</strong> — alternativa também usada pelo varejo.</li>
+    </ul>
+    <p class="note">Peça os preços atualizados antes de assinar: os valores variam bastante entre pacote, avulso e revenda. O que você precisa é o básico com <strong>score e restrições</strong>; renda presumida ajuda, mas não é obrigatório.</p>
+    <p>Depois de consultar, a vendedora põe o <strong>score</strong> e a <strong>situação</strong> na conferência. É só isso que o sistema precisa.</p>
+  </section>
+
+  <!-- 14 -->
+  <section class="card" id="falta">
+    <h2>14. O que ainda é manual</h2>
+    <p>Para ninguém se enganar com o que o sistema faz hoje:</p>
+    <ul>
+      <li><strong>A consulta ao SPC/Serasa</strong> é feita por fora e digitada aqui. Integração automática só com contrato de API do bureau.</li>
+      <li><strong>Os carnês e os boletos</strong> não são emitidos aqui. O controle das parcelas continua onde você já faz.</li>
+      <li><strong>A inadimplência</strong> não é calculada sozinha, porque o sistema ainda não sabe quem pagou.</li>
+      <li><strong>O limite não desconta sozinho</strong> compras em aberto: o histórico aparece, mas a soma é sua.</li>
+      <li><strong>Fotos de documentos</strong> ainda não sobem pelo sistema — hoje vão pelo WhatsApp.</li>
+    </ul>
+    <p>Esses são os próximos pedaços naturais, em ordem de valor: registrar pagamento → limite por CPF descontando o que está aberto → fotos na ficha → integração com bureau.</p>
+  </section>
+
+  <section class="card">
+    <h2>De onde vieram estas regras</h2>
+    <p class="fonte">
+      Pesquisa de mercado, novembro de 2026:
+      <a href="https://exame.com/invest/mercados/o-carne-das-casas-bahia-como-o-credito-que-fidelizou-clientes-virou-peca-de-uma-crise/" target="_blank" rel="noopener">Exame — o carnê da Casas Bahia e os 13% de perda</a> ·
+      <a href="https://meucrediario.com.br/blog/risco-de-credito-no-varejo-crediario-proprio/" target="_blank" rel="noopener">Meu Crediário — risco de crédito no crediário próprio</a> ·
+      <a href="https://meucrediario.com.br/blog/limite-pre-aprovado-e-limite-por-proposta-como-usa-los-para-vender-melhor-no-crediario/" target="_blank" rel="noopener">Meu Crediário — limite pré-aprovado por faixa</a> ·
+      <a href="https://fidexa.com.br/blog/como-funciona-crediario-proprio-ciclo-completo" target="_blank" rel="noopener">Fidexa — ciclo do crediário e limite por CPF</a> ·
+      <a href="https://multcardcartao.com.br/2026/09/02/politica-de-credito/" target="_blank" rel="noopener">Multcard — política de crédito no varejo</a> ·
+      <a href="https://www.cobrancaautomatizada.com.br/base-conhecimento/inadimplencia-varejo-prevenir-recuperar/" target="_blank" rel="noopener">Cobrança Automatizada — inadimplência no varejo</a> ·
+      <a href="https://meirelesefreitas.com.br/blog/solucoes-em-cobranca/cobranca-para-empresas-de-varejo-estrategias-essenciais/" target="_blank" rel="noopener">Meireles e Freitas — limites legais da cobrança (CDC)</a> ·
+      <a href="https://empresas.serasaexperian.com.br/relatorio-serasa" target="_blank" rel="noopener">Serasa Experian — relatórios com score e limite sugerido</a> ·
+      <a href="https://www.serasa.com.br/score/faq/" target="_blank" rel="noopener">Serasa — faixas do score</a> ·
+      <a href="https://www.acipcdl.com.br/wp-content/uploads/2024/05/Regulamento_Operacional_Nacional_de_SPC_12_04_2017.pdf" target="_blank" rel="noopener">Regulamento Nacional do SPC (CDL)</a> ·
+      <a href="https://www.mobiletime.com.br/noticias/07/02/2020/payjoy-solucao-que-bloqueia-smartphone-e-reduz-inadimplencia-chega-ao-brasil/" target="_blank" rel="noopener">Mobile Time — bloqueio remoto de aparelho</a>
+    </p>
+    <p class="note" style="margin-top:12px">Valores de preço e regras legais mudam. Confirme taxas com seu contador e o contrato com um advogado antes de mudar sua política.</p>
+  </section>
+
+  <footer><b style="letter-spacing:.06em">TECNO CELL</b> · manual do crediário · versão 1.0</footer>
+</div>
+</body>
+</html>
