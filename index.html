@@ -321,7 +321,7 @@ footer{margin-top:22px;text-align:center;font-size:12px;color:var(--ink-3)}
       </div>
       <div class="btn-row"><button type="button" class="btn btn-ghost" id="btnEdit">Corrigir algum dado</button></div>
     </section>
-    <footer><b style="letter-spacing:.06em">TECNO CELL</b> · Luz, MG · Sujeito a análise de crédito</footer>
+    <footer><a href="vitrine.html" style="color:inherit;font-weight:700">Ver a vitrine de aparelhos</a><br><b style="letter-spacing:.06em">TECNO CELL</b> · Luz, MG · Sujeito a análise de crédito</footer>
   </main>
 
   <!-- ================= PAINEL DO DONO ================= -->
@@ -447,6 +447,15 @@ var PARC=[3,4,5,6,8,10,12,15,18,24], parcSel=12;
 PARC.forEach(function(n){ var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=n+"x"; b.setAttribute("aria-pressed",n===parcSel?"true":"false");
   b.addEventListener("click",function(){ parcSel=n; Array.prototype.forEach.call($("c_parc").children,function(c){c.setAttribute("aria-pressed",c===b?"true":"false");}); });
   $("c_parc").appendChild(b); });
+
+/* ---------- veio da vitrine: já chega preenchido ---------- */
+(function(){
+  try{
+    var qs=new URLSearchParams(location.search), prod=qs.get("prod"), valor=parseFloat(qs.get("valor"));
+    if(prod) $("c_prod").value=prod.slice(0,80);
+    if(isFinite(valor)&&valor>0) setMoney("c_valor",valor);
+  }catch(e){}
+})();
 
 /* ---------- ficha -> mensagem ---------- */
 function protocolo(){ var d=new Date(); return "TC-"+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(Math.floor(1000+Math.random()*9000)); }

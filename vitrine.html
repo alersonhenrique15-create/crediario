@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E10">
+<meta name="description" content="Vitrine da Tecno Cell: iPhone, Xiaomi, Samsung, Motorola, iPad e Apple Watch com preço à vista, parcelado e crediário próprio. Luz, MG.">
+<title>Vitrine · Tecno Cell</title>
+<style>
+:root{
+  --bg:#F2F3F4; --card:#FFFFFF; --field:#F4F5F6; --ink:#0A0C0D; --ink-2:#474B4E; --ink-3:#7C8084;
+  --rule:#DFE1E3; --rule-2:#E9EBEC;
+  --accent:#1B1F21; --accent-ink:#FFFFFF; --accent-soft:#E4E6E8; --accent-line:#B7BCBF;
+  --ok:#2E7D52; --ok-soft:#E2EFE8; --ok-line:#9CCBB0;
+  --warn:#96681A; --warn-soft:#F6ECD9; --warn-line:#E2C690;
+  --bad:#A83E2B; --bad-soft:#F8E6E1; --bad-line:#E6B3A7;
+  --wa:#25D366; --wa-ink:#062512;
+  --metal:linear-gradient(168deg,#2A3135 0%,#141A1D 46%,#0B0E10 100%);
+  --metal-edge:rgba(255,255,255,.14);
+  --glass:rgba(255,255,255,.88);
+  --shadow:0 1px 2px rgba(11,16,20,.05),0 10px 28px -14px rgba(11,16,20,.22);
+  --float:0 14px 36px -14px rgba(11,16,20,.32),0 2px 8px -3px rgba(11,16,20,.14);
+  --f:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,"Roboto Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0A0C0D; --card:#14171A; --field:#101315; --ink:#E9ECEE; --ink-2:#B3B8BC; --ink-3:#82888C;
+  --rule:#24282B; --rule-2:#1C2023;
+  --accent:#C7CDD1; --accent-ink:#0A0C0D; --accent-soft:#1E2225; --accent-line:#3A3F43;
+  --ok:#5FB886; --ok-soft:#142619; --ok-line:#2C5A3E;
+  --warn:#D4982F; --warn-soft:#2A2213; --warn-line:#5E4718;
+  --bad:#DE7A64; --bad-soft:#2E1711; --bad-line:#69372B;
+  --glass:rgba(16,21,25,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px -14px rgba(0,0,0,.72);
+  --float:0 14px 36px -14px rgba(0,0,0,.78),0 2px 8px -3px rgba(0,0,0,.5);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0A0C0D; --card:#14171A; --field:#101315; --ink:#E9ECEE; --ink-2:#B3B8BC; --ink-3:#82888C;
+  --rule:#24282B; --rule-2:#1C2023;
+  --accent:#C7CDD1; --accent-ink:#0A0C0D; --accent-soft:#1E2225; --accent-line:#3A3F43;
+  --ok:#5FB886; --ok-soft:#142619; --ok-line:#2C5A3E;
+  --warn:#D4982F; --warn-soft:#2A2213; --warn-line:#5E4718;
+  --bad:#DE7A64; --bad-soft:#2E1711; --bad-line:#69372B;
+  --glass:rgba(16,21,25,.9);
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px -14px rgba(0,0,0,.72);
+  --float:0 14px 36px -14px rgba(0,0,0,.78),0 2px 8px -3px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- topo fixo ---------- */
+.top{position:sticky;top:0;z-index:40;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
+.top__in{display:flex;align-items:center;gap:12px;padding:9px 0}
+.logo{width:38px;height:38px;flex:none;border-radius:11px;padding:5px;display:grid;place-items:center;
+  background:radial-gradient(125% 145% at 20% -12%,rgba(255,255,255,.2),rgba(255,255,255,0) 58%),linear-gradient(168deg,#1E2427 0%,#0A0D0F 100%);
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 5px 14px -6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.13)}
+.top b{font-size:15.5px;font-weight:800;letter-spacing:.045em;line-height:1.1}
+.top small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--ink-3);margin-top:1px}
+.icon{margin-left:auto;appearance:none;width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);border-radius:999px;cursor:pointer}
+.icon svg{width:18px;height:18px}
+
+/* ---------- identidade ---------- */
+.ident{padding:18px 0 4px}
+.ident h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.ident p{margin:5px 0 0;color:var(--ink-2);font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:9px;font-size:13px;color:var(--ink-3)}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:14px;height:14px;flex:none}
+.meta a{color:inherit;text-decoration:none}
+.meta a:hover{color:var(--ink);text-decoration:underline}
+.selos{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.selo{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:650;color:var(--ink-2);white-space:nowrap}
+.selo svg{width:14px;height:14px;flex:none;color:var(--ink-3)}
+
+/* ---------- busca e filtros ---------- */
+.tools{position:sticky;top:56px;z-index:30;background:var(--bg);padding:14px 0 10px;margin-top:4px}
+.find{position:relative;display:flex;gap:8px}
+.find__lupa{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3);pointer-events:none;display:grid}
+.find__lupa svg{width:18px;height:18px}
+#q{flex:1;min-width:0;appearance:none;font-family:var(--f);font-size:16px;color:var(--ink);background:var(--card);
+  border:1px solid var(--accent-line);border-radius:14px;padding:14px 14px 14px 44px}
+#q::placeholder{color:var(--ink-3)}
+.vis{display:flex;gap:3px;flex:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:3px}
+.vis button{appearance:none;border:0;background:transparent;color:var(--ink-3);width:38px;height:38px;display:grid;place-items:center;border-radius:9px;cursor:pointer}
+.vis button svg{width:17px;height:17px}
+.vis button[aria-pressed="true"]{background:var(--metal);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:11px 1px 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{appearance:none;flex:0 0 auto;border:1px solid var(--rule);background:var(--card);color:var(--ink-2);
+  font-family:var(--f);font-size:12.5px;font-weight:650;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip--cpo[aria-pressed="true"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.chip--semi[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;padding:9px 1px 0;font-size:12.5px;color:var(--ink-3)}
+.bar b{color:var(--ink-2);font-variant-numeric:tabular-nums}
+#sort{margin-left:auto;appearance:none;font-family:var(--f);font-size:12.5px;font-weight:650;color:var(--ink-2);
+  background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:7px 28px 7px 11px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+
+/* ---------- grade ---------- */
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px 0 28px}
+@media (min-width:620px){#grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+@media (min-width:900px){#grid{grid-template-columns:repeat(4,1fr)}}
+.prod{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.prod__fig{position:relative;background:var(--field);border-bottom:1px solid var(--rule-2);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.prod__fig img{width:100%;height:100%;object-fit:contain;padding:10px}
+.prod__fig svg{width:62%;height:62%}
+.prod__tag{position:absolute;top:8px;left:8px;font-size:10px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;
+  padding:3px 8px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.prod__tag--cpo{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line)}
+.prod__tag--semi{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
+.prod__tag--lac{background:var(--accent-soft);color:var(--ink-2);border:1px solid var(--rule)}
+.prod__b{padding:11px 12px 12px;display:flex;flex-direction:column;flex:1}
+.prod__n{font-size:14px;font-weight:650;line-height:1.25;letter-spacing:-.01em}
+.prod__s{font-size:11.5px;color:var(--ink-3);margin-top:3px}
+.prod__de{font-size:10.5px;color:var(--ink-3);margin-top:9px;text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+.prod__p{font-variant-numeric:tabular-nums;font-size:18px;font-weight:700;letter-spacing:-.02em;margin-top:1px}
+.prod__x{font-size:11.5px;color:var(--ink-3);margin-top:2px;font-variant-numeric:tabular-nums}
+.cores{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.cores i{width:13px;height:13px;border-radius:999px;border:1px solid rgba(128,128,128,.45);display:block}
+.prod__cta{margin-top:11px;appearance:none;width:100%;border:1px solid var(--rule);background:var(--field);color:var(--ink-2);
+  font-family:var(--f);font-size:12.5px;font-weight:700;padding:10px;border-radius:10px;cursor:pointer}
+.prod__cta:hover{border-color:var(--accent-line);color:var(--ink)}
+
+/* lista */
+#grid.lista{grid-template-columns:1fr;gap:8px}
+#grid.lista .prod{flex-direction:row;align-items:stretch}
+#grid.lista .prod__fig{width:104px;flex:none;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--rule-2)}
+#grid.lista .prod__fig svg{width:70%;height:70%}
+#grid.lista .prod__cta{width:auto;align-self:flex-start;padding:8px 14px;margin-top:9px}
+#grid.lista .prod__tag{top:6px;left:6px;font-size:9px}
+
+.vazio{padding:46px 10px;text-align:center;color:var(--ink-3);font-size:14.5px}
+.vazio b{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}
+
+/* ---------- ficha do aparelho ---------- */
+.sheet{position:fixed;inset:0;z-index:70;display:grid;place-items:end center;background:rgba(10,12,13,.55);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:0}
+.sheet__box{width:100%;max-width:620px;max-height:92vh;overflow-y:auto;background:var(--card);
+  border:1px solid var(--rule);border-bottom:0;border-radius:20px 20px 0 0;box-shadow:var(--float);
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media (min-width:620px){.sheet{place-items:center}.sheet__box{border-radius:20px;border-bottom:1px solid var(--rule)}}
+.sheet__alca{width:38px;height:4px;border-radius:999px;background:var(--rule);margin:0 auto 12px}
+.sheet__fig{background:var(--field);border:1px solid var(--rule-2);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.sheet__fig img{width:100%;height:100%;object-fit:contain;padding:12px}
+.sheet__fig svg{width:46%;height:76%}
+.sheet h2{margin:13px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sheet__s{color:var(--ink-3);font-size:13px;margin-top:3px}
+.sheet__p{font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;letter-spacing:-.03em;margin-top:12px}
+.sheet__x{font-size:13px;color:var(--ink-2);margin-top:3px}
+.linhas{margin-top:14px;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.linha{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 13px;border-bottom:1px solid var(--rule);font-size:13.5px}
+.linha:last-child{border-bottom:0}
+.linha b{font-variant-numeric:tabular-nums;font-weight:700}
+.linha i{width:12px;height:12px;border-radius:999px;border:1px solid rgba(128,128,128,.45);display:inline-block;margin-right:7px;vertical-align:-1px}
+.acoes{display:grid;gap:8px;margin-top:14px}
+.btn{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;
+  font-family:var(--f);font-size:14.5px;font-weight:700;padding:14px 12px;border-radius:12px;border:1px solid var(--accent-line);
+  background:var(--card);color:var(--ink);cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--wa{background:var(--wa);border-color:#1FAE53;color:var(--wa-ink)}
+.btn--cred{background:var(--metal);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 var(--metal-edge)}
+.btn--ghost{background:transparent;border-color:var(--rule);color:var(--ink-2);font-weight:650;font-size:13.5px;padding:11px}
+.aviso{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:11px;line-height:1.4}
+
+/* ---------- flutuante ---------- */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;
+  width:54px;height:54px;border-radius:999px;display:grid;place-items:center;background:var(--wa);color:var(--wa-ink);
+  border:1px solid #1FAE53;box-shadow:0 14px 30px -12px rgba(0,0,0,.55);text-decoration:none}
+.fab svg{width:27px;height:27px}
+footer{border-top:1px solid var(--rule);margin-top:10px;padding:20px 0 76px;text-align:center;font-size:12px;color:var(--ink-3);line-height:1.6}
+footer b{letter-spacing:.06em;color:var(--ink-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <div class="logo"><img alt="" src="data:image/png;base64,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"></div>
+    <div><b>TECNO CELL</b><small>Vitrine</small></div>
+    <button class="icon" id="btnShare" type="button" title="Compartilhar" aria-label="Compartilhar a vitrine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="ident">
+    <h1>Aparelhos da Tecno Cell</h1>
+    <p>Novo, seminovo e CPO · crediário próprio no boleto, sem cartão</p>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Luz · MG</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L3 21l1.1-8.9A8.4 8.4 0 1 1 21 11.5z"/></svg><a id="waTop" href="#">Chamar no WhatsApp</a></span>
+    </div>
+    <div class="selos">
+      <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.6-3.1 8.1-7.5 9.4-4.4-1.3-7.5-4.8-7.5-9.4V6z"/><path d="M9 12.2l2.1 2.1L15.3 10"/></svg>Garantia da loja</span>
+      <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="11" rx="2"/><path d="M15.5 10h3.2l2.8 3.2V17h-6z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>Pronta entrega</span>
+      <span class="selo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 14.5h4"/></svg>Crediário próprio</span>
+    </div>
+  </section>
+
+  <section class="tools">
+    <div class="find">
+      <span class="find__lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
+      <input id="q" type="search" placeholder="Digite um modelo…" autocomplete="off" aria-label="Buscar aparelho">
+      <div class="vis" role="group" aria-label="Modo de exibição">
+        <button type="button" id="vGrade" aria-pressed="true" title="Grade" aria-label="Ver em grade"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
+        <button type="button" id="vLista" aria-pressed="false" title="Lista" aria-label="Ver em lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <div class="chips" id="chipsCond" role="group" aria-label="Condição"></div>
+    <div class="chips" id="chipsCat" role="group" aria-label="Categoria"></div>
+    <div class="bar"><b id="conta">—</b>
+      <select id="sort" aria-label="Ordenar">
+        <option value="rel">Relevância</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+        <option value="az">A a Z</option>
+      </select>
+    </div>
+  </section>
+
+  <div id="grid"></div>
+  <div class="vazio" id="vazio" hidden><b>Nada com esse nome</b>Tente só o modelo, tipo “15 Pro” ou “Redmi Note”.</div>
+</main>
+
+<footer class="wrap">
+  <b>TECNO CELL</b> · Luz, MG<br>
+  Preços à vista, sujeitos a alteração e à disponibilidade em estoque.<br>
+  Crediário sujeito a análise de crédito.
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+</a>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shNome">
+  <div class="sheet__box">
+    <div class="sheet__alca"></div>
+    <div class="sheet__fig" id="shFig"></div>
+    <h2 id="shNome">—</h2>
+    <div class="sheet__s" id="shSub"></div>
+    <div class="sheet__p" id="shPreco"></div>
+    <div class="sheet__x" id="shParc"></div>
+    <div class="linhas" id="shLinhas"></div>
+    <div class="acoes">
+      <a class="btn btn--wa" id="shWa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm4.52 12c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>
+        Tenho interesse
+      </a>
+      <a class="btn btn--cred" id="shCred" href="#">Comprar no crediário</a>
+      <button class="btn btn--ghost" type="button" id="shFechar">Fechar</button>
+    </div>
+    <p class="aviso" id="shAviso"></p>
+  </div>
+</div>
+
+<script type="application/json" id="dados">[{"id":"iphone-18-pro-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 18 Pro","arm":"256GB","cond":"Lacrado","preco":8600.0,"rank":81043,"cores":[{"nome":"Preto","hex":"#1C1C1E"},{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Bordo","hex":"#6E2639"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-18-pro-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 18 Pro","arm":"512GB","cond":"Lacrado","preco":9500.0,"rank":81047,"cores":[{"nome":"Preto","hex":"#1C1C1E"},{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Bordo","hex":"#6E2639"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-18-pro-max-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 18 Pro Max","arm":"256GB","cond":"Lacrado","preco":9700.0,"rank":81048,"cores":[{"nome":"Preto","hex":"#1C1C1E"},{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Bordo","hex":"#6E2639"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-18-pro-max-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 18 Pro Max","arm":"512GB","cond":"Lacrado","preco":11600.0,"rank":81058,"cores":[{"nome":"Preto","hex":"#1C1C1E"},{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Bordo","hex":"#6E2639"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-18-pro-1tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 18 Pro","arm":"1TB","cond":"Lacrado","preco":11700.0,"rank":81058,"cores":[{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Preto","hex":"#1C1C1E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-18-pro-max-1tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 18 Pro Max","arm":"1TB","cond":"Lacrado","preco":14000.0,"rank":81070,"cores":[{"nome":"Preto","hex":"#1C1C1E"},{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Bordo","hex":"#6E2639"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-18-pro-max-2tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 18 Pro Max","arm":"2TB","cond":"Lacrado","preco":19000.0,"rank":81095,"cores":[{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Bordo","hex":"#6E2639"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Preto","hex":"#1C1C1E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-duo-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone Duo","arm":"256GB","cond":"Lacrado","preco":21500.0,"rank":81599,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-duo-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone Duo","arm":"512GB","cond":"Lacrado","preco":23000.0,"rank":81599,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-duo-1tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone Duo","arm":"1TB","cond":"Lacrado","preco":26000.0,"rank":81599,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-duo-2tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone Duo","arm":"2TB","cond":"Lacrado","preco":30000.0,"rank":81599,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17","arm":"256GB","cond":"Lacrado","preco":5850.0,"rank":82029,"cores":[{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Verde","hex":"#A8C3A0"},{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Lavander","hex":"#C9BFE0"},{"nome":"Preto","hex":"#1C1C1E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17","arm":"512GB","cond":"Lacrado","preco":6900.0,"rank":82034,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro","arm":"256GB","cond":"Lacrado","preco":7450.0,"rank":82037,"cores":[{"nome":"Laranja","hex":"#C8622A"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Azul","hex":"#2B4C7E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-max-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro Max","arm":"256GB","cond":"Lacrado","preco":7700.0,"rank":82038,"cores":[{"nome":"Laranja","hex":"#C8622A"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Azul","hex":"#2B4C7E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro","arm":"512GB","cond":"Lacrado","preco":8800.0,"rank":82044,"cores":[{"nome":"Laranja","hex":"#C8622A"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Azul","hex":"#2B4C7E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-max-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro Max","arm":"512GB","cond":"Lacrado","preco":9500.0,"rank":82047,"cores":[{"nome":"Laranja","hex":"#C8622A"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Azul","hex":"#2B4C7E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-1tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro","arm":"1TB","cond":"Lacrado","preco":9700.0,"rank":82048,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-max-1tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro Max","arm":"1TB","cond":"Lacrado","preco":11100.0,"rank":82055,"cores":[{"nome":"Laranja","hex":"#C8622A"},{"nome":"Branco","hex":"#F2F1EC"},{"nome":"Azul","hex":"#2B4C7E"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-max-2tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro Max","arm":"2TB","cond":"Lacrado","preco":12900.0,"rank":82064,"cores":[{"nome":"Laranja","hex":"#C8622A"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17","arm":"256GB","cond":"Seminovo","preco":5400.0,"rank":82227,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro","arm":"256GB","cond":"Seminovo","preco":6600.0,"rank":82233,"cores":[{"nome":"Laranja","hex":"#C8622A"},{"nome":"Azul","hex":"#2B4C7E"},{"nome":"Branco","hex":"#F2F1EC"}],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-max-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro Max","arm":"256GB","cond":"Seminovo","preco":7000.0,"rank":82235,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-max-512gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro Max","arm":"512GB","cond":"Seminovo","preco":7500.0,"rank":82237,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17-pro-512gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17 Pro","arm":"512GB","cond":"Seminovo","preco":7600.0,"rank":82238,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro","arm":"128GB","cond":"Lacrado","preco":4450.0,"rank":83022,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16","arm":"128GB","cond":"Lacrado","preco":4850.0,"rank":83024,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-plus-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Plus","arm":"128GB","cond":"Lacrado","preco":5000.0,"rank":83025,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-plus-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Plus","arm":"256GB","cond":"Lacrado","preco":6500.0,"rank":83032,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro","arm":"512GB","cond":"Lacrado","preco":6700.0,"rank":83033,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-max-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro Max","arm":"256GB","cond":"Lacrado","preco":7050.0,"rank":83035,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-max-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro Max","arm":"512GB","cond":"Lacrado","preco":7790.0,"rank":83038,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16","arm":"128GB","cond":"CPO","preco":4730.0,"rank":83123,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16","arm":"256GB","cond":"CPO","preco":5010.0,"rank":83125,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro","arm":"128GB","cond":"CPO","preco":5460.0,"rank":83127,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-512gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro","arm":"512GB","cond":"CPO","preco":6050.0,"rank":83130,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro","arm":"256GB","cond":"CPO","preco":6700.0,"rank":83133,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-max-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro Max","arm":"256GB","cond":"CPO","preco":6800.0,"rank":83134,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-max-512gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro Max","arm":"512GB","cond":"CPO","preco":7290.0,"rank":83136,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16","arm":"128GB","cond":"Seminovo","preco":4000.0,"rank":83220,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16","arm":"256GB","cond":"Seminovo","preco":4400.0,"rank":83222,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro","arm":"128GB","cond":"Seminovo","preco":4400.0,"rank":83222,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro","arm":"256GB","cond":"Seminovo","preco":4900.0,"rank":83224,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-max-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro Max","arm":"256GB","cond":"Seminovo","preco":5500.0,"rank":83227,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16-pro-max-512gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16 Pro Max","arm":"512GB","cond":"Seminovo","preco":6100.0,"rank":83230,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15","arm":"128GB","cond":"Lacrado","preco":4300.0,"rank":84021,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-plus-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Plus","arm":"128GB","cond":"Lacrado","preco":4800.0,"rank":84024,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-plus-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Plus","arm":"256GB","cond":"Lacrado","preco":4900.0,"rank":84024,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15","arm":"256GB","cond":"Lacrado","preco":5040.0,"rank":84025,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15","arm":"256GB","cond":"CPO","preco":4290.0,"rank":84121,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro","arm":"128GB","cond":"CPO","preco":4850.0,"rank":84124,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro","arm":"256GB","cond":"CPO","preco":5300.0,"rank":84126,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-max-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro Max","arm":"256GB","cond":"CPO","preco":5790.0,"rank":84128,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-max-512gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro Max","arm":"512GB","cond":"CPO","preco":6650.0,"rank":84133,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15","arm":"128GB","cond":"Seminovo","preco":3100.0,"rank":84215,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-plus-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Plus","arm":"128GB","cond":"Seminovo","preco":3400.0,"rank":84217,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-plus-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Plus","arm":"256GB","cond":"Seminovo","preco":3500.0,"rank":84217,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro","arm":"128GB","cond":"Seminovo","preco":3750.0,"rank":84218,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15","arm":"256GB","cond":"Seminovo","preco":4000.0,"rank":84220,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro","arm":"256GB","cond":"Seminovo","preco":4000.0,"rank":84220,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-max-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro Max","arm":"256GB","cond":"Seminovo","preco":4400.0,"rank":84222,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-15-pro-max-512gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 15 Pro Max","arm":"512GB","cond":"Seminovo","preco":4800.0,"rank":84224,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14","arm":"128GB","cond":"Lacrado","preco":3950.0,"rank":85019,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-plus-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Plus","arm":"128GB","cond":"Lacrado","preco":4000.0,"rank":85020,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14","arm":"128GB","cond":"CPO","preco":3780.0,"rank":85118,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14","arm":"256GB","cond":"CPO","preco":4120.0,"rank":85120,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-plus-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Plus","arm":"128GB","cond":"CPO","preco":4000.0,"rank":85120,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro","arm":"128GB","cond":"CPO","preco":4320.0,"rank":85121,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-max-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro Max","arm":"128GB","cond":"CPO","preco":4520.0,"rank":85122,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-512gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14","arm":"512GB","cond":"CPO","preco":4700.0,"rank":85123,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro","arm":"256GB","cond":"CPO","preco":5130.0,"rank":85125,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-512gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro","arm":"512GB","cond":"CPO","preco":5450.0,"rank":85127,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14","arm":"128GB","cond":"Seminovo","preco":2500.0,"rank":85212,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-plus-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Plus","arm":"128GB","cond":"Seminovo","preco":2800.0,"rank":85214,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-plus-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Plus","arm":"256GB","cond":"Seminovo","preco":3150.0,"rank":85215,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14","arm":"256GB","cond":"Seminovo","preco":3400.0,"rank":85217,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro","arm":"128GB","cond":"Seminovo","preco":3550.0,"rank":85217,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-max-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro Max","arm":"128GB","cond":"Seminovo","preco":3500.0,"rank":85217,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro","arm":"256GB","cond":"Seminovo","preco":3700.0,"rank":85218,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-14-pro-max-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 14 Pro Max","arm":"256GB","cond":"Seminovo","preco":3800.0,"rank":85219,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13","arm":"128GB","cond":"Lacrado","preco":3500.0,"rank":86017,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-max-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro Max","arm":"128GB","cond":"Lacrado","preco":4150.0,"rank":86020,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13","arm":"128GB","cond":"CPO","preco":3430.0,"rank":86117,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13","arm":"256GB","cond":"CPO","preco":3690.0,"rank":86118,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro","arm":"128GB","cond":"CPO","preco":3600.0,"rank":86118,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro","arm":"256GB","cond":"CPO","preco":3750.0,"rank":86118,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-512gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13","arm":"512GB","cond":"CPO","preco":4150.0,"rank":86120,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-max-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro Max","arm":"128GB","cond":"CPO","preco":4200.0,"rank":86121,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-max-256gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro Max","arm":"256GB","cond":"CPO","preco":4720.0,"rank":86123,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13","arm":"128GB","cond":"Seminovo","preco":2000.0,"rank":86210,"cores":[],"tags":[],"obs":["bateria trocada"],"fotos":{}},{"id":"iphone-13-pro-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro","arm":"128GB","cond":"Seminovo","preco":2700.0,"rank":86213,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro","arm":"256GB","cond":"Seminovo","preco":2900.0,"rank":86214,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13","arm":"256GB","cond":"Seminovo","preco":3000.0,"rank":86215,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-max-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro Max","arm":"128GB","cond":"Seminovo","preco":3200.0,"rank":86216,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-max-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro Max","arm":"256GB","cond":"Seminovo","preco":3500.0,"rank":86217,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-13-pro-max-512gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 13 Pro Max","arm":"512GB","cond":"Seminovo","preco":3900.0,"rank":86219,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-se-2-64gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone SE 2","arm":"64GB","cond":"Seminovo","preco":800.0,"rank":87204,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-12-64gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 12","arm":"64GB","cond":"Seminovo","preco":1600.0,"rank":87208,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-12-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 12","arm":"128GB","cond":"Seminovo","preco":1800.0,"rank":87209,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-12-pro-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 12 Pro","arm":"128GB","cond":"Seminovo","preco":2200.0,"rank":87211,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-12-pro-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 12 Pro","arm":"256GB","cond":"Seminovo","preco":2400.0,"rank":87212,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-12-pro-max-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 12 Pro Max","arm":"128GB","cond":"Seminovo","preco":2400.0,"rank":87212,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-12-pro-max-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 12 Pro Max","arm":"256GB","cond":"Seminovo","preco":2700.0,"rank":87213,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-11-64gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 11","arm":"64GB","cond":"Seminovo","preco":1100.0,"rank":88205,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-11-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 11","arm":"128GB","cond":"Seminovo","preco":1200.0,"rank":88206,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-11-pro-64gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 11 Pro","arm":"64GB","cond":"Seminovo","preco":1700.0,"rank":88208,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-11-pro-max-64gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 11 Pro Max","arm":"64GB","cond":"Seminovo","preco":1700.0,"rank":88208,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-11-pro-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 11 Pro","arm":"256GB","cond":"Seminovo","preco":1800.0,"rank":88209,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-11-pro-max-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 11 Pro Max","arm":"256GB","cond":"Seminovo","preco":1800.0,"rank":88209,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16e-128gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16E","arm":"128GB","cond":"Lacrado","preco":3720.0,"rank":99018,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16e-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16E","arm":"256GB","cond":"Lacrado","preco":3810.0,"rank":99019,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-17e-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone 17E","arm":"256GB","cond":"Lacrado","preco":4650.0,"rank":99023,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-air-256gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone Air","arm":"256GB","cond":"Lacrado","preco":6100.0,"rank":99030,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-air-512gb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone Air","arm":"512GB","cond":"Lacrado","preco":6800.0,"rank":99034,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-air-1tb-lacrado","marca":"Apple","categoria":"iPhone","modelo":"iPhone Air","arm":"1TB","cond":"Lacrado","preco":7850.0,"rank":99039,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-16e-128gb-cpo","marca":"Apple","categoria":"iPhone","modelo":"iPhone 16E","arm":"128GB","cond":"CPO","preco":3860.0,"rank":99119,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-xr-128gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone XR","arm":"128GB","cond":"Seminovo","preco":900.0,"rank":99204,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"iphone-air-256gb-seminovo","marca":"Apple","categoria":"iPhone","modelo":"iPhone Air","arm":"256GB","cond":"Seminovo","preco":5500.0,"rank":99227,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"realme-note-70-128gb-lacrado","marca":"Realme","categoria":"Android","modelo":"Realme Note 70","arm":"128GB","ram":"4GB RAM","cond":"Lacrado","preco":1090.0,"rank":1029005,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"realme-note-70-256gb-lacrado","marca":"Realme","categoria":"Android","modelo":"Realme Note 70","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1200.0,"rank":1029006,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-note-9-64gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 9","arm":"64GB","cond":"Seminovo","preco":600.0,"rank":1080203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-note-17-128gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 17","arm":"128GB","ram":"4GB RAM","cond":"Lacrado","preco":1650.0,"rank":1082008,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-17-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 17","arm":"256GB","ram":"4GB RAM","cond":"Lacrado","preco":1800.0,"rank":1082009,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-note-17-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 17","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1900.0,"rank":1082009,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-note-17-pro-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 17 Pro","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2600.0,"rank":1082013,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"redmi-note-17-pro-max-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 17 Pro Max","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":3100.0,"rank":1082015,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"redmi-note-17-pro-max-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 17 Pro Max","arm":"512GB","ram":"8GB RAM","cond":"Lacrado","preco":3400.0,"rank":1082017,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"xiaomi-17-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Xiaomi 17","arm":"512GB","ram":"12GB RAM","cond":"Lacrado","preco":6100.0,"rank":1082030,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"xiaomi-17-ultra-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Xiaomi 17 Ultra","arm":"512GB","ram":"12GB RAM","cond":"Lacrado","preco":9000.0,"rank":1082045,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"redmi-15-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 15","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1350.0,"rank":1084006,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-15-128gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 15","arm":"128GB","ram":"6GB RAM","cond":"Lacrado","preco":1400.0,"rank":1084007,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-note-15-128gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 15","arm":"128GB","ram":"6GB RAM","cond":"Lacrado","preco":1600.0,"rank":1084008,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-note-15-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 15","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1650.0,"rank":1084008,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-note-15-pro-4g-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 15 Pro 4G","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2100.0,"rank":1084010,"cores":[],"tags":["NFC"],"obs":[],"fotos":{}},{"id":"redmi-note-15-pro-4g-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 15 Pro 4G","arm":"512GB","ram":"8GB RAM","cond":"Lacrado","preco":2300.0,"rank":1084011,"cores":[],"tags":["NFC"],"obs":[],"fotos":{}},{"id":"redmi-note-15-pro-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 15 Pro","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2300.0,"rank":1084011,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"redmi-note-15-pro-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 15 Pro","arm":"512GB","ram":"8GB RAM","cond":"Lacrado","preco":2650.0,"rank":1084013,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"redmi-note-15-pro-plus-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi Note 15 Pro Plus","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2800.0,"rank":1084014,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"moto-g15-4-256gb-lacrado","marca":"Motorola","categoria":"Android","modelo":"Moto G15 4","arm":"256GB","cond":"Lacrado","preco":1250.0,"rank":1085006,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"moto-g17-4-128gb-lacrado","marca":"Motorola","categoria":"Android","modelo":"Moto G17 4","arm":"128GB","cond":"Lacrado","preco":1500.0,"rank":1085007,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"moto-g17-4-256gb-lacrado","marca":"Motorola","categoria":"Android","modelo":"Moto G17 4","arm":"256GB","cond":"Lacrado","preco":1550.0,"rank":1085007,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"moto-g67-4-256gb-lacrado","marca":"Motorola","categoria":"Android","modelo":"Moto G67 4","arm":"256GB","cond":"Lacrado","preco":1900.0,"rank":1085009,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"realme-14-256gb-lacrado","marca":"Realme","categoria":"Android","modelo":"Realme 14","arm":"256GB","ram":"12GB RAM","cond":"Lacrado","preco":2300.0,"rank":1085011,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"realme-12-256gb-seminovo","marca":"Realme","categoria":"Android","modelo":"Realme 12","arm":"256GB","cond":"Seminovo","preco":1000.0,"rank":1087205,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"redmi-10-prime-128gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 10 Prime","arm":"128GB","ram":"6GB RAM","cond":"Seminovo","preco":700.0,"rank":1089203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-10-64gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 10","arm":"64GB","cond":"Seminovo","preco":650.0,"rank":1089203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"realme-note-60x-128gb-lacrado","marca":"Realme","categoria":"Android","modelo":"Realme Note 60X","arm":"128GB","ram":"4GB RAM","cond":"Lacrado","preco":900.0,"rank":1099004,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-a5-128gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi A5","arm":"128GB","ram":"4GB RAM","cond":"Lacrado","preco":1150.0,"rank":1099005,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-15c-128gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 15C","arm":"128GB","ram":"8GB RAM","cond":"Lacrado","preco":1150.0,"rank":1099005,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"galaxy-a07-128gb-lacrado","marca":"Samsung","categoria":"Android","modelo":"Galaxy A07","arm":"128GB","cond":"Lacrado","preco":1199.0,"rank":1099005,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-15c-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 15C","arm":"256GB","ram":"16GB RAM","cond":"Lacrado","preco":1200.0,"rank":1099006,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-c85-128gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco C85","arm":"128GB","ram":"6GB RAM","cond":"Lacrado","preco":1250.0,"rank":1099006,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"galaxy-a17-128gb-lacrado","marca":"Samsung","categoria":"Android","modelo":"Galaxy A17","arm":"128GB","cond":"Lacrado","preco":1300.0,"rank":1099006,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-c85-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco C85","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1450.0,"rank":1099007,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"realme-c85-256gb-lacrado","marca":"Realme","categoria":"Android","modelo":"Realme C85","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1750.0,"rank":1099008,"cores":[],"tags":["NFC"],"obs":[],"fotos":{}},{"id":"poco-c95-pro-128gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco C95 Pro","arm":"128GB","ram":"6GB RAM","cond":"Lacrado","preco":1600.0,"rank":1099008,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-m8s-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco M8S","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1800.0,"rank":1099009,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"poco-c95-pro-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco C95 Pro","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1850.0,"rank":1099009,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-m8-pro-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco M8 Pro","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2300.0,"rank":1099011,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"poco-m8-pro-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco M8 Pro","arm":"512GB","ram":"12GB RAM","cond":"Lacrado","preco":2650.0,"rank":1099013,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"poco-x8-pro-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco X8 Pro","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2800.0,"rank":1099014,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-x8-pro-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco X8 Pro","arm":"512GB","ram":"8GB RAM","cond":"Lacrado","preco":3000.0,"rank":1099015,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-x8-pro-max-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco X8 Pro Max","arm":"256GB","ram":"12GB RAM","cond":"Lacrado","preco":3600.0,"rank":1099018,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-x8-pro-max-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco X8 Pro Max","arm":"512GB","ram":"12GB RAM","cond":"Lacrado","preco":3800.0,"rank":1099019,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-f8-pro-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco F8 Pro","arm":"256GB","ram":"12GB RAM","cond":"Lacrado","preco":4500.0,"rank":1099022,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"poco-f8-pro-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco F8 Pro","arm":"512GB","ram":"12GB RAM","cond":"Lacrado","preco":4700.0,"rank":1099023,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"poco-f8-ultra-256gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco F8 Ultra","arm":"256GB","ram":"12GB RAM","cond":"Lacrado","preco":5500.0,"rank":1099027,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"xiaomi-17t-pro-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Xiaomi 17T Pro","arm":"512GB","ram":"12GB RAM","cond":"Lacrado","preco":5400.0,"rank":1099027,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"xiaomi-15t-pro-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Xiaomi 15T Pro","arm":"512GB","ram":"12GB RAM","cond":"Lacrado","preco":5600.0,"rank":1099028,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"poco-f9-ultra-512gb-lacrado","marca":"Xiaomi","categoria":"Android","modelo":"Poco F9 Ultra","arm":"512GB","ram":"16GB RAM","cond":"Lacrado","preco":6850.0,"rank":1099034,"cores":[],"tags":["5G","NFC"],"obs":[],"fotos":{}},{"id":"poco-m3-64gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Poco M3","arm":"64GB","cond":"Seminovo","preco":600.0,"rank":1099203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"galaxy-m21s-64gb-seminovo","marca":"Samsung","categoria":"Android","modelo":"Galaxy M21S","arm":"64GB","cond":"Seminovo","preco":700.0,"rank":1099203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-10c-128gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 10C","arm":"128GB","cond":"Seminovo","preco":650.0,"rank":1099203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-14c-256gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 14C","arm":"256GB","cond":"Seminovo","preco":600.0,"rank":1099203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-15c-256gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Redmi 15C","arm":"256GB","cond":"Seminovo","preco":700.0,"rank":1099203,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"moto-g34-128gb-seminovo","marca":"Motorola","categoria":"Android","modelo":"Moto G34","arm":"128GB","cond":"Seminovo","preco":850.0,"rank":1099204,"cores":[],"tags":["5G"],"obs":[],"fotos":{}},{"id":"xiaomi-10t-pro-256gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Xiaomi 10T Pro","arm":"256GB","cond":"Seminovo","preco":1000.0,"rank":1099205,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-x4-pro-256gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Poco X4 Pro","arm":"256GB","cond":"Seminovo","preco":1000.0,"rank":1099205,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"x5-pro-256gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"X5 Pro","arm":"256GB","cond":"Seminovo","preco":1000.0,"rank":1099205,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-f5-256gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Poco F5","arm":"256GB","ram":"12GB RAM","cond":"Seminovo","preco":1200.0,"rank":1099206,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-f3-128gb-seminovo","marca":"Xiaomi","categoria":"Android","modelo":"Poco F3","arm":"128GB","cond":"Seminovo","preco":1400.0,"rank":1099207,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"ipad-11-128gb-lacrado","marca":"Apple","categoria":"iPad","modelo":"iPad 11","arm":"128GB","cond":"Lacrado","preco":3200.0,"rank":2088016,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"ipad-11-256gb-lacrado","marca":"Apple","categoria":"iPad","modelo":"iPad 11","arm":"256GB","cond":"Lacrado","preco":4100.0,"rank":2088020,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"ipad-air-m2-11-128gb-lacrado","marca":"Apple","categoria":"iPad","modelo":"iPad Air M2 11”","arm":"128GB","cond":"Lacrado","preco":4900.0,"rank":2088024,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"ipad-air-m4-11-lacrado","marca":"Apple","categoria":"iPad","modelo":"iPad Air M4 11”","cond":"Lacrado","preco":5500.0,"rank":2088027,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"ipad-10-256gb-lacrado","marca":"Apple","categoria":"iPad","modelo":"iPad 10","arm":"256GB","cond":"Lacrado","preco":3100.0,"rank":2089015,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-pad-se-8-7-128gb-lacrado","marca":"Xiaomi","categoria":"Tablet","modelo":"Redmi Pad SE 8.7","arm":"128GB","ram":"4GB RAM","cond":"Lacrado","preco":1400.0,"rank":3081007,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"xiaomi-pad-7-256gb-lacrado","marca":"Xiaomi","categoria":"Tablet","modelo":"Xiaomi Pad 7","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2650.0,"rank":3082013,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-pad-2-11-128gb-lacrado","marca":"Xiaomi","categoria":"Tablet","modelo":"Redmi Pad 2 11”","arm":"128GB","cond":"Lacrado","preco":1700.0,"rank":3087008,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-pad-2-256gb-lacrado","marca":"Xiaomi","categoria":"Tablet","modelo":"Redmi Pad 2","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":1900.0,"rank":3087009,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"redmi-pad-pro-2-256gb-lacrado","marca":"Xiaomi","categoria":"Tablet","modelo":"Redmi Pad Pro 2","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2500.0,"rank":3087012,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-pad-m1-256gb-lacrado","marca":"Xiaomi","categoria":"Tablet","modelo":"Poco Pad M1","arm":"256GB","ram":"8GB RAM","cond":"Lacrado","preco":2450.0,"rank":3099012,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"poco-pad-x1-512gb-lacrado","marca":"Xiaomi","categoria":"Tablet","modelo":"Poco Pad X1","arm":"512GB","ram":"8GB RAM","cond":"Lacrado","preco":2800.0,"rank":3099014,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"apple-watch-se-3-40mm-lacrado","marca":"Apple","categoria":"Apple Watch","modelo":"Apple Watch SE 3","arm":"40mm","cond":"Lacrado","preco":2300.0,"rank":4086011,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"apple-watch-se-3-44mm-lacrado","marca":"Apple","categoria":"Apple Watch","modelo":"Apple Watch SE 3","arm":"44mm","cond":"Lacrado","preco":2400.0,"rank":4086012,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"apple-watch-ultra-3-lacrado","marca":"Apple","categoria":"Apple Watch","modelo":"Apple Watch Ultra 3","cond":"Lacrado","preco":4900.0,"rank":4086024,"cores":[],"tags":["Lançamento"],"obs":[],"fotos":{}},{"id":"apple-watch-11-46mm-lacrado","marca":"Apple","categoria":"Apple Watch","modelo":"Apple Watch 11","arm":"46mm","cond":"Lacrado","preco":3100.0,"rank":4088015,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"apple-watch-11-42mm-lacrado","marca":"Apple","categoria":"Apple Watch","modelo":"Apple Watch 11","arm":"42mm","cond":"Lacrado","preco":3000.0,"rank":4088015,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"apple-watch-10-46mm-lacrado","marca":"Apple","categoria":"Apple Watch","modelo":"Apple Watch 10","arm":"46mm","cond":"Lacrado","preco":2950.0,"rank":4089014,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"apple-watch-se-40mm-seminovo","marca":"Apple","categoria":"Apple Watch","modelo":"Apple Watch SE","arm":"40mm","cond":"Seminovo","preco":1300.0,"rank":4099206,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"macbook-neo-256gb-lacrado","marca":"Apple","categoria":"Mac","modelo":"MacBook Neo","arm":"256GB","cond":"Lacrado","preco":5399.0,"rank":5099026,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"macbook-air-m5-512gb-lacrado","marca":"Apple","categoria":"Mac","modelo":"MacBook Air M5","arm":"512GB","ram":"16GB RAM","cond":"Lacrado","preco":9500.0,"rank":5099047,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"jbl-boombox-4-lacrado","marca":"JBL","categoria":"Som","modelo":"JBL Boombox 4","cond":"Lacrado","preco":3200.0,"rank":6085016,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"jbl-encore-2-sem-microfone-lacrado","marca":"JBL","categoria":"Som","modelo":"JBL Encore 2 Sem Microfone","cond":"Lacrado","preco":1999.99,"rank":6087009,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"jbl-encore-2-com-microfone-lacrado","marca":"JBL","categoria":"Som","modelo":"JBL Encore 2 Com Microfone","cond":"Lacrado","preco":2699.0,"rank":6087013,"cores":[],"tags":[],"obs":[],"fotos":{}},{"id":"jbl-partybox-120-club-lacrado","marca":"JBL","categoria":"Som","modelo":"JBL Partybox 120 Club","cond":"Lacrado","preco":2499.0,"rank":6099012,"cores":[],"tags":[],"obs":[],"fotos":{}}]</script>
+<script>
+(function(){
+"use strict";
+
+/* ========================================================================
+   AJUSTES DA LOJA — é só mexer aqui
+   ====================================================================== */
+var LOJA = {
+  whats: "5537991486624",          // WhatsApp que recebe (DDI+DDD+número)
+  parcelas: 12,                    // em quantas vezes a vitrine anuncia
+  juros: 0,                        // % ao mês no parcelado. 0 = divide o valor
+  ficha: "index.html",             // página da ficha de crediário
+  instagram: ""                    // ex.: "tecnocell" — vazio esconde a linha
+};
+/* ===================================================================== */
+
+var PRODUTOS = JSON.parse(document.getElementById("dados").textContent);
+var $ = function(id){ return document.getElementById(id); };
+var BRL = new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
+var brl = function(n){ return BRL.format(isFinite(n)?n:0); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* Tabela Price; juros 0 só divide o valor */
+function parcela(v){
+  var n = LOJA.parcelas, i = LOJA.juros/100;
+  if(n<=0) return 0;
+  if(!i) return v/n;
+  return v*i/(1-Math.pow(1+i,-n));
+}
+function waHref(texto){
+  return "https://api.whatsapp.com/send?phone="+LOJA.whats+"&text="+encodeURIComponent(texto);
+}
+function semAcento(s){
+  return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+}
+
+/* ---------- desenho do aparelho enquanto não há foto ---------- */
+/* o corpo nunca pode sumir no fundo: preto no tema escuro ganha brilho,
+   branco no tema claro ganha sombra, e todo aparelho leva um fio de contorno */
+function mistura(hex, alvo, q){
+  var h = hex.replace("#",""); if(h.length===3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var a = alvo.replace("#","");
+  var r = function(s,i){ return parseInt(s.substr(i,2),16); };
+  var v = [0,2,4].map(function(i){ return Math.round(r(h,i)*(1-q) + r(a,i)*q); });
+  return "#" + v.map(function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
+}
+function luz(hex){
+  var h = hex.replace("#",""); if(h.length===3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return (parseInt(h.substr(0,2),16)*0.299 + parseInt(h.substr(2,2),16)*0.587
+        + parseInt(h.substr(4,2),16)*0.114) / 255;
+}
+function silhueta(p){
+  var cor = (p.cores[0] && p.cores[0].hex) || "#6C7378";
+  var l = luz(cor);
+  var topo = l < .22 ? mistura(cor,"#FFFFFF",.30) : l > .88 ? mistura(cor,"#2A3135",.10) : cor;
+  var base = l < .22 ? mistura(cor,"#FFFFFF",.08) : mistura(cor,"#2A3135",.26);
+  var c = esc(topo), id = "g"+Math.random().toString(36).slice(2,8);
+  var defs = '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+    '<stop offset="0" stop-color="'+esc(topo)+'"/>'+
+    '<stop offset="1" stop-color="'+esc(base)+'"/></linearGradient></defs>';
+  var cat = p.categoria;
+  if(cat==="Apple Watch")
+    return '<svg viewBox="0 0 120 170" aria-hidden="true">'+defs+
+      '<rect x="40" y="6" width="40" height="22" rx="9" fill="'+c+'" opacity=".35"/>'+
+      '<rect x="40" y="142" width="40" height="22" rx="9" fill="'+c+'" opacity=".35"/>'+
+      '<rect x="26" y="28" width="68" height="114" rx="24" fill="url(#'+id+')" stroke="rgba(128,135,140,.5)"/>'+
+      '<rect x="34" y="37" width="52" height="96" rx="18" fill="#000" opacity=".55"/>'+
+      '<rect x="95" y="62" width="6" height="18" rx="3" fill="'+c+'" opacity=".8"/></svg>';
+  if(cat==="iPad"||cat==="Tablet")
+    return '<svg viewBox="0 0 130 170" aria-hidden="true">'+defs+
+      '<rect x="8" y="6" width="114" height="158" rx="13" fill="url(#'+id+')" stroke="rgba(128,135,140,.5)"/>'+
+      '<rect x="15" y="13" width="100" height="144" rx="8" fill="#000" opacity=".55"/></svg>';
+  if(cat==="Mac")
+    return '<svg viewBox="0 0 190 150" aria-hidden="true">'+defs+
+      '<rect x="24" y="16" width="142" height="96" rx="8" fill="url(#'+id+')" stroke="rgba(128,135,140,.5)"/>'+
+      '<rect x="31" y="23" width="128" height="82" rx="4" fill="#000" opacity=".55"/>'+
+      '<path d="M6 118h178l-10 14H16z" fill="'+c+'" opacity=".75"/></svg>';
+  if(cat==="Som")
+    return '<svg viewBox="0 0 180 130" aria-hidden="true">'+defs+
+      '<rect x="10" y="20" width="160" height="90" rx="22" fill="url(#'+id+')" stroke="rgba(128,135,140,.5)"/>'+
+      '<circle cx="62" cy="65" r="26" fill="#000" opacity=".5"/><circle cx="62" cy="65" r="11" fill="'+c+'" opacity=".5"/>'+
+      '<circle cx="124" cy="65" r="19" fill="#000" opacity=".5"/><circle cx="124" cy="65" r="8" fill="'+c+'" opacity=".5"/></svg>';
+  var ilha = (p.categoria==="iPhone" && /1[4-9]|Air|Duo/.test(p.modelo) && /Pro|1[5-9]|Air|Duo/.test(p.modelo))
+    ? '<rect x="47" y="17" width="26" height="8" rx="4" fill="#000" opacity=".7"/>'
+    : '<rect x="44" y="14" width="32" height="5" rx="2.5" fill="#000" opacity=".7"/>';
+  var lentes = /Pro|Ultra/.test(p.modelo)
+    ? '<circle cx="31" cy="30" r="7.5" fill="#000" opacity=".55"/><circle cx="31" cy="48" r="7.5" fill="#000" opacity=".55"/><circle cx="48" cy="39" r="7.5" fill="#000" opacity=".55"/>'
+    : '<circle cx="33" cy="32" r="7" fill="#000" opacity=".55"/><circle cx="33" cy="49" r="7" fill="#000" opacity=".55"/>';
+  return '<svg viewBox="0 0 120 200" aria-hidden="true">'+defs+
+    '<rect x="12" y="6" width="96" height="188" rx="20" fill="url(#'+id+')" stroke="rgba(128,135,140,.5)"/>'+
+    '<rect x="18" y="12" width="84" height="176" rx="15" fill="#05070A" opacity=".82"/>'+
+    ilha +
+    '<g transform="translate(6,6)" opacity=".9">'+lentes+'</g></svg>';
+}
+
+function figura(p){
+  if(p.fotos && p.fotos.principal)
+    return '<img src="'+esc(p.fotos.principal)+'" alt="'+esc(p.modelo)+'" loading="lazy">';
+  return silhueta(p);
+}
+
+/* ---------- estado ---------- */
+var estado = { q:"", cond:"Todos", cat:"Todos", sort:"rel", lista:false };
+var CONDS = ["Todos","Lacrado","Seminovo","CPO"];
+var CATS = ["Todos"].concat(["iPhone","Android","iPad","Tablet","Apple Watch","Mac","Som"]
+  .filter(function(c){ return PRODUTOS.some(function(p){ return p.categoria===c; }); }));
+
+function montaChips(box, itens, chave, mod){
+  box.innerHTML = "";
+  itens.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (mod && v==="CPO" ? " chip--cpo" : "") + (mod && v==="Seminovo" ? " chip--semi" : "");
+    b.textContent = v;
+    b.setAttribute("aria-pressed", estado[chave]===v ? "true" : "false");
+    b.addEventListener("click", function(){
+      estado[chave] = v;
+      Array.prototype.forEach.call(box.children, function(c){
+        c.setAttribute("aria-pressed", c===b ? "true" : "false"); });
+      render();
+    });
+    box.appendChild(b);
+  });
+}
+
+function filtra(){
+  var termo = semAcento(estado.q).trim();
+  var palavras = termo ? termo.split(/\s+/) : [];
+  var out = PRODUTOS.filter(function(p){
+    if(estado.cond!=="Todos" && p.cond!==estado.cond) return false;
+    if(estado.cat!=="Todos" && p.categoria!==estado.cat) return false;
+    if(!palavras.length) return true;
+    var alvo = semAcento([p.modelo,p.arm,p.ram,p.marca,p.categoria,p.cond,
+      (p.cores||[]).map(function(c){return c.nome;}).join(" ")].join(" "));
+    return palavras.every(function(w){ return alvo.indexOf(w)>-1; });
+  });
+  if(estado.sort==="rel") out.sort(function(a,b){ return (a.rank||0)-(b.rank||0); });
+  else if(estado.sort==="menor") out.sort(function(a,b){ return a.preco-b.preco; });
+  else if(estado.sort==="maior") out.sort(function(a,b){ return b.preco-a.preco; });
+  else if(estado.sort==="az") out.sort(function(a,b){ return a.modelo.localeCompare(b.modelo,"pt-BR") || a.preco-b.preco; });
+  return out;
+}
+
+function subtitulo(p){
+  var t = [];
+  if(p.arm) t.push(p.arm);
+  if(p.ram) t.push(p.ram);
+  if(p.cores.length) t.push(p.cores.length===1 ? "1 cor" : p.cores.length+" cores");
+  (p.tags||[]).forEach(function(x){ t.push(x); });
+  return t.join(" · ");
+}
+
+function render(){
+  var itens = filtra(), grid = $("grid");
+  $("conta").textContent = itens.length + (itens.length===1 ? " aparelho" : " aparelhos");
+  $("vazio").hidden = itens.length>0;
+  grid.classList.toggle("lista", estado.lista);
+  grid.innerHTML = "";
+  var frag = document.createDocumentFragment();
+  itens.forEach(function(p){
+    var cls = p.cond==="CPO" ? "prod__tag--cpo" : p.cond==="Seminovo" ? "prod__tag--semi" : "prod__tag--lac";
+    var multi = p.cores.length>1;
+    var art = document.createElement("article");
+    art.className = "prod";
+    art.innerHTML =
+      '<div class="prod__fig"><span class="prod__tag '+cls+'">'+esc(p.cond)+'</span>'+figura(p)+'</div>'+
+      '<div class="prod__b">'+
+        '<div class="prod__n">'+esc(p.modelo)+'</div>'+
+        '<div class="prod__s">'+esc(subtitulo(p))+'</div>'+
+        '<div class="prod__de">'+(multi?"a partir de":"à vista")+'</div>'+
+        '<div class="prod__p">'+brl(p.preco)+'</div>'+
+        '<div class="prod__x">ou '+LOJA.parcelas+'x de '+brl(parcela(p.preco))+'</div>'+
+        (p.cores.length ? '<div class="cores">'+p.cores.map(function(c){
+            return '<i style="background:'+esc(c.hex)+'" title="'+esc(c.nome)+'"></i>'; }).join("")+'</div>' : "")+
+        '<button class="prod__cta" type="button">Ver aparelho</button>'+
+      '</div>';
+    art.querySelector(".prod__cta").addEventListener("click", function(){ abre(p); });
+    frag.appendChild(art);
+  });
+  grid.appendChild(frag);
+}
+
+/* ---------- ficha do aparelho ---------- */
+function msgInteresse(p){
+  return "Olá! Vi na vitrine da Tecno Cell e tenho interesse:\n\n"+
+    "📱 *"+p.modelo+"*"+(p.arm?" · "+p.arm:"")+"\n"+
+    "🏷️ "+p.cond+"\n"+
+    "💰 "+brl(p.preco)+" à vista (ou "+LOJA.parcelas+"x de "+brl(parcela(p.preco))+")\n\n"+
+    "Ainda tem disponível?";
+}
+function abre(p){
+  $("shFig").innerHTML = figura(p);
+  $("shNome").textContent = p.modelo;
+  $("shSub").textContent = [p.marca, subtitulo(p), p.cond].filter(Boolean).join(" · ");
+  $("shPreco").textContent = brl(p.preco);
+  $("shParc").textContent = "ou "+LOJA.parcelas+"x de "+brl(parcela(p.preco))+
+    (LOJA.juros ? "" : " sem juros");
+  var L = [];
+  if(p.arm) L.push(["Armazenamento", p.arm]);
+  if(p.ram) L.push(["Memória", p.ram]);
+  L.push(["Condição", p.cond==="CPO" ? "CPO (recondicionado Apple)" : p.cond]);
+  if((p.tags||[]).length) L.push(["Extras", p.tags.join(" · ")]);
+  if((p.obs||[]).length) L.push(["Observação", p.obs.join(" · ")]);
+  var html = L.map(function(l){
+    return '<div class="linha"><span>'+esc(l[0])+'</span><b>'+esc(l[1])+'</b></div>'; }).join("");
+  if(p.cores.length) html += '<div class="linha"><span>Cores</span><b>'+
+    p.cores.map(function(c){ return '<i style="background:'+esc(c.hex)+'"></i>'; }).join("")+'</b></div>';
+  $("shLinhas").innerHTML = html;
+  $("shWa").href = waHref(msgInteresse(p));
+  $("shCred").href = LOJA.ficha+"?prod="+encodeURIComponent(p.modelo+(p.arm?" "+p.arm:""))+
+    "&valor="+encodeURIComponent(p.preco);
+  $("shAviso").textContent = "Preço à vista. O crediário é analisado pela loja e a resposta vai no seu WhatsApp.";
+  $("sheet").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("shFechar").focus();
+}
+function fecha(){ $("sheet").hidden = true; document.body.style.overflow = ""; }
+$("shFechar").addEventListener("click", fecha);
+$("sheet").addEventListener("click", function(e){ if(e.target===this) fecha(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !$("sheet").hidden) fecha(); });
+
+/* ---------- topo ---------- */
+var msgLoja = "Olá! Vi a vitrine da Tecno Cell e quero saber mais.";
+$("fab").href = waHref(msgLoja);
+$("waTop").href = waHref(msgLoja);
+$("btnShare").addEventListener("click", function(){
+  var dados = { title:"Vitrine Tecno Cell", text:"Veja os aparelhos da Tecno Cell", url:location.href };
+  if(navigator.share) navigator.share(dados).catch(function(){});
+  else if(navigator.clipboard) navigator.clipboard.writeText(location.href).then(function(){
+    $("btnShare").title = "Link copiado"; });
+});
+
+var tq;
+$("q").addEventListener("input", function(){
+  var v = this.value;
+  clearTimeout(tq); tq = setTimeout(function(){ estado.q = v; render(); }, 120);
+});
+$("sort").addEventListener("change", function(){ estado.sort = this.value; render(); });
+$("vGrade").addEventListener("click", function(){ estado.lista=false; this.setAttribute("aria-pressed","true"); $("vLista").setAttribute("aria-pressed","false"); render(); });
+$("vLista").addEventListener("click", function(){ estado.lista=true;  this.setAttribute("aria-pressed","true"); $("vGrade").setAttribute("aria-pressed","false"); render(); });
+
+if(LOJA.instagram){
+  var m = document.querySelector(".meta");
+  var s = document.createElement("span");
+  s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>'+
+    '<a href="https://instagram.com/'+LOJA.instagram+'" target="_blank" rel="noopener">@'+LOJA.instagram+'</a>';
+  m.insertBefore(s, m.firstChild);
+}
+
+montaChips($("chipsCond"), CONDS, "cond", true);
+montaChips($("chipsCat"), CATS, "cat", false);
+render();
+})();
+</script>
+</body>
+</html>
