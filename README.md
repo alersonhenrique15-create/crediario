@@ -10,6 +10,7 @@ publicar no GitHub Pages.
 | `produtos.json` | O catálogo da vitrine em formato de dados |
 | `img/` | Fotos oficiais dos aparelhos (`lin-*` são as fotos de família) |
 | `ferramentas-catalogo.py` | Converte a planilha do Avalia em `produtos.json` |
+| `ferramentas-precos.py` | Troca os preços pela tabela publicada no Avalia |
 
 A vitrine leva para a ficha já preenchida: o botão **Comprar no crediário**
 abre `index.html?prod=iPhone%2018%20Pro%20256GB&valor=8600`.
@@ -49,6 +50,8 @@ no fim do arquivo. Cada aparelho é um registro assim:
 - `assinatura` é a cor de lançamento do modelo: é ela que o card mostra na
   foto e a que vem escolhida quando a ficha abre. A lista fica em
   `ferramentas-catalogo.py`, em `ASSINATURA`.
+- `fotos` tem uma lista de ângulos por cor: `img/<modelo>-<cor>.webp` é a
+  capa, `-2` e `-3` são os outros ângulos. Na ficha eles viram miniaturas.
 - Sem foto, o card desenha a silhueta do aparelho na cor informada.
 - Para colocar uma foto: ponha o arquivo em `img/` e aponte em `fotos`.
 
