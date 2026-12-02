@@ -32,18 +32,23 @@ var LOJA = {
 no fim do arquivo. Cada aparelho é um registro assim:
 
 ```json
-{"modelo":"iPhone 18 Pro","cond":"Lacrado","preco":8600,"precoMax":11700,
- "categoria":"iPhone","marca":"Apple",
- "opcoes":[{"arm":"256GB","preco":8600},{"arm":"512GB","preco":9500},
-           {"arm":"1TB","preco":11700}],
- "cores":[{"nome":"Preto","hex":"#1C1C1E"}],
- "fotos":{"Preto":"img/iphone-18-pro-black.webp","principal":"img/iphone-18-pro-black.webp"}}
+{"modelo":"iPhone 18 Pro","cond":"Lacrado","preco":8600,"precoMax":14500,
+ "categoria":"iPhone","marca":"Apple","assinatura":"Bordo",
+ "arms":["256GB","512GB","1TB"],
+ "variantes":[{"arm":"256GB","cor":"Bordo","preco":8600},
+              {"arm":"256GB","cor":"Preto","preco":8800}],
+ "cores":[{"nome":"Bordo","hex":"#6E2639"},{"nome":"Preto","hex":"#1C1C1E"}],
+ "fotos":{"Bordo":"img/iphone-18-pro-burgundy.webp",
+          "principal":"img/iphone-18-pro-burgundy.webp"}}
 ```
 
 - `cond` é `Lacrado`, `Seminovo` ou `CPO`. A vitrine mostra "Novo" para
   `Lacrado` e separa a grade em blocos por condição.
-- `opcoes` são os armazenamentos do mesmo modelo, cada um com o seu preço;
-  o card mostra "a partir de" e o cliente escolhe a capacidade na ficha.
+- `variantes` é o cruzamento de capacidade e cor, cada combinação com o seu
+  preço. Na ficha o cliente troca cor e capacidade e o preço acompanha.
+- `assinatura` é a cor de lançamento do modelo: é ela que o card mostra na
+  foto e a que vem escolhida quando a ficha abre. A lista fica em
+  `ferramentas-catalogo.py`, em `ASSINATURA`.
 - Sem foto, o card desenha a silhueta do aparelho na cor informada.
 - Para colocar uma foto: ponha o arquivo em `img/` e aponte em `fotos`.
 

@@ -10,59 +10,83 @@
   "obs": [],
   "cores": [
    {
+    "nome": "Bordo",
+    "hex": "#6E2639"
+   },
+   {
     "nome": "Preto",
-    "hex": "#1C1C1E",
-    "preco": 8800.0
+    "hex": "#1C1C1E"
    },
    {
     "nome": "Azul",
-    "hex": "#2B4C7E",
-    "preco": 8700.0
+    "hex": "#2B4C7E"
    },
    {
     "nome": "Branco",
-    "hex": "#F2F1EC",
+    "hex": "#F2F1EC"
+   }
+  ],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "Azul",
     "preco": 8700.0
    },
    {
-    "nome": "Bordo",
-    "hex": "#6E2639",
+    "arm": "256GB",
+    "cor": "Bordo",
     "preco": 8600.0
-   }
-  ],
-  "opcoes": [
+   },
    {
     "arm": "256GB",
-    "preco": 8600.0,
-    "cores": [
-     "Preto",
-     "Azul",
-     "Branco",
-     "Bordo"
-    ]
+    "cor": "Branco",
+    "preco": 8700.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Preto",
+    "preco": 8800.0
    },
    {
     "arm": "512GB",
-    "preco": 9500.0,
-    "cores": [
-     "Preto",
-     "Azul",
-     "Branco",
-     "Bordo"
-    ]
+    "cor": "Azul",
+    "preco": 9900.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Bordo",
+    "preco": 9500.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Branco",
+    "preco": 9800.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Preto",
+    "preco": 9900.0
    },
    {
     "arm": "1TB",
-    "preco": 11700.0,
-    "cores": [
-     "Azul",
-     "Preto"
-    ]
+    "cor": "Azul",
+    "preco": 11700.0
+   },
+   {
+    "arm": "1TB",
+    "cor": "Preto",
+    "preco": 12500.0
    }
   ],
   "fotos": {},
   "preco": 8600.0,
-  "precoMax": 11700.0,
+  "precoMax": 12500.0,
+  "arms": [
+   "256GB",
+   "512GB",
+   "1TB"
+  ],
+  "assinatura": "Bordo",
   "rank": 81043
  },
  {
@@ -76,71 +100,114 @@
   "obs": [],
   "cores": [
    {
+    "nome": "Bordo",
+    "hex": "#6E2639"
+   },
+   {
     "nome": "Preto",
-    "hex": "#1C1C1E",
-    "preco": 9700.0
+    "hex": "#1C1C1E"
    },
    {
     "nome": "Azul",
-    "hex": "#2B4C7E",
-    "preco": 10000.0
+    "hex": "#2B4C7E"
    },
    {
     "nome": "Branco",
-    "hex": "#F2F1EC",
+    "hex": "#F2F1EC"
+   }
+  ],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "Azul",
+    "preco": 10000.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Bordo",
+    "preco": 9900.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Branco",
     "preco": 9700.0
    },
    {
-    "nome": "Bordo",
-    "hex": "#6E2639",
-    "preco": 9900.0
-   }
-  ],
-  "opcoes": [
-   {
     "arm": "256GB",
-    "preco": 9700.0,
-    "cores": [
-     "Preto",
-     "Azul",
-     "Branco",
-     "Bordo"
-    ]
+    "cor": "Preto",
+    "preco": 9700.0
    },
    {
     "arm": "512GB",
-    "preco": 11600.0,
-    "cores": [
-     "Preto",
-     "Azul",
-     "Branco",
-     "Bordo"
-    ]
+    "cor": "Azul",
+    "preco": 11800.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Bordo",
+    "preco": 11600.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Branco",
+    "preco": 11700.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Preto",
+    "preco": 11700.0
    },
    {
     "arm": "1TB",
-    "preco": 14000.0,
-    "cores": [
-     "Preto",
-     "Azul",
-     "Branco",
-     "Bordo"
-    ]
+    "cor": "Azul",
+    "preco": 14000.0
+   },
+   {
+    "arm": "1TB",
+    "cor": "Bordo",
+    "preco": 14500.0
+   },
+   {
+    "arm": "1TB",
+    "cor": "Branco",
+    "preco": 14400.0
+   },
+   {
+    "arm": "1TB",
+    "cor": "Preto",
+    "preco": 14000.0
    },
    {
     "arm": "2TB",
-    "preco": 19000.0,
-    "cores": [
-     "Azul",
-     "Bordo",
-     "Branco",
-     "Preto"
-    ]
+    "cor": "Azul",
+    "preco": 19300.0
+   },
+   {
+    "arm": "2TB",
+    "cor": "Bordo",
+    "preco": 19300.0
+   },
+   {
+    "arm": "2TB",
+    "cor": "Branco",
+    "preco": 19000.0
+   },
+   {
+    "arm": "2TB",
+    "cor": "Preto",
+    "preco": 19200.0
    }
   ],
   "fotos": {},
   "preco": 9700.0,
-  "precoMax": 19000.0,
+  "precoMax": 19300.0,
+  "arms": [
+   "256GB",
+   "512GB",
+   "1TB",
+   "2TB"
+  ],
+  "assinatura": "Bordo",
   "rank": 81048
  },
  {
@@ -153,31 +220,37 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 21500.0,
-    "cores": []
+    "cor": "",
+    "preco": 21500.0
    },
    {
     "arm": "512GB",
-    "preco": 23000.0,
-    "cores": []
+    "cor": "",
+    "preco": 23000.0
    },
    {
     "arm": "1TB",
-    "preco": 26000.0,
-    "cores": []
+    "cor": "",
+    "preco": 26000.0
    },
    {
     "arm": "2TB",
-    "preco": 30000.0,
-    "cores": []
+    "cor": "",
+    "preco": 30000.0
    }
   ],
   "fotos": {},
   "preco": 21500.0,
   "precoMax": 30000.0,
+  "arms": [
+   "256GB",
+   "512GB",
+   "1TB",
+   "2TB"
+  ],
   "rank": 81599
  },
  {
@@ -191,52 +264,66 @@
   "obs": [],
   "cores": [
    {
+    "nome": "Lavander",
+    "hex": "#C9BFE0"
+   },
+   {
     "nome": "Branco",
-    "hex": "#F2F1EC",
-    "preco": 6000.0
+    "hex": "#F2F1EC"
    },
    {
     "nome": "Verde",
-    "hex": "#A8C3A0",
-    "preco": 5850.0
+    "hex": "#A8C3A0"
    },
    {
     "nome": "Azul",
-    "hex": "#2B4C7E",
-    "preco": 6000.0
-   },
-   {
-    "nome": "Lavander",
-    "hex": "#C9BFE0",
-    "preco": 6000.0
+    "hex": "#2B4C7E"
    },
    {
     "nome": "Preto",
-    "hex": "#1C1C1E",
-    "preco": 6000.0
+    "hex": "#1C1C1E"
    }
   ],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 5850.0,
-    "cores": [
-     "Branco",
-     "Verde",
-     "Azul",
-     "Lavander",
-     "Preto"
-    ]
+    "cor": "Azul",
+    "preco": 6000.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Branco",
+    "preco": 6000.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Lavander",
+    "preco": 6000.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Preto",
+    "preco": 6000.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Verde",
+    "preco": 5850.0
    },
    {
     "arm": "512GB",
-    "preco": 6900.0,
-    "cores": []
+    "cor": "",
+    "preco": 6900.0
    }
   ],
   "fotos": {},
   "preco": 5850.0,
   "precoMax": 6900.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "assinatura": "Lavander",
   "rank": 82029
  },
  {
@@ -251,48 +338,63 @@
   "cores": [
    {
     "nome": "Laranja",
-    "hex": "#C8622A",
-    "preco": 8800.0
+    "hex": "#C8622A"
    },
    {
     "nome": "Branco",
-    "hex": "#F2F1EC",
-    "preco": 9100.0
+    "hex": "#F2F1EC"
    },
    {
     "nome": "Azul",
-    "hex": "#2B4C7E",
-    "preco": 9100.0
+    "hex": "#2B4C7E"
    }
   ],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 7450.0,
-    "cores": [
-     "Laranja",
-     "Branco",
-     "Azul"
-    ]
+    "cor": "Azul",
+    "preco": 7850.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Branco",
+    "preco": 7800.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Laranja",
+    "preco": 7450.0
    },
    {
     "arm": "512GB",
-    "preco": 8800.0,
-    "cores": [
-     "Laranja",
-     "Branco",
-     "Azul"
-    ]
+    "cor": "Azul",
+    "preco": 9100.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Branco",
+    "preco": 9100.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Laranja",
+    "preco": 8800.0
    },
    {
     "arm": "1TB",
-    "preco": 9700.0,
-    "cores": []
+    "cor": "",
+    "preco": 9700.0
    }
   ],
   "fotos": {},
   "preco": 7450.0,
   "precoMax": 9700.0,
+  "arms": [
+   "256GB",
+   "512GB",
+   "1TB"
+  ],
+  "assinatura": "Laranja",
   "rank": 82037
  },
  {
@@ -307,59 +409,79 @@
   "cores": [
    {
     "nome": "Laranja",
-    "hex": "#C8622A",
-    "preco": 12900.0
+    "hex": "#C8622A"
    },
    {
     "nome": "Branco",
-    "hex": "#F2F1EC",
-    "preco": 11200.0
+    "hex": "#F2F1EC"
    },
    {
     "nome": "Azul",
-    "hex": "#2B4C7E",
-    "preco": 11300.0
+    "hex": "#2B4C7E"
    }
   ],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 7700.0,
-    "cores": [
-     "Laranja",
-     "Branco",
-     "Azul"
-    ]
+    "cor": "Azul",
+    "preco": 7700.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Branco",
+    "preco": 8000.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Laranja",
+    "preco": 7700.0
    },
    {
     "arm": "512GB",
-    "preco": 9500.0,
-    "cores": [
-     "Laranja",
-     "Branco",
-     "Azul"
-    ]
+    "cor": "Azul",
+    "preco": 9700.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Branco",
+    "preco": 9600.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "Laranja",
+    "preco": 9500.0
    },
    {
     "arm": "1TB",
-    "preco": 11100.0,
-    "cores": [
-     "Laranja",
-     "Branco",
-     "Azul"
-    ]
+    "cor": "Azul",
+    "preco": 11300.0
+   },
+   {
+    "arm": "1TB",
+    "cor": "Branco",
+    "preco": 11200.0
+   },
+   {
+    "arm": "1TB",
+    "cor": "Laranja",
+    "preco": 11100.0
    },
    {
     "arm": "2TB",
-    "preco": 12900.0,
-    "cores": [
-     "Laranja"
-    ]
+    "cor": "Laranja",
+    "preco": 12900.0
    }
   ],
   "fotos": {},
   "preco": 7700.0,
   "precoMax": 12900.0,
+  "arms": [
+   "256GB",
+   "512GB",
+   "1TB",
+   "2TB"
+  ],
+  "assinatura": "Laranja",
   "rank": 82038
  },
  {
@@ -372,16 +494,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 5400.0,
-    "cores": []
+    "cor": "",
+    "preco": 5400.0
    }
   ],
   "fotos": {},
   "preco": 5400.0,
   "precoMax": 5400.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 82227
  },
  {
@@ -396,39 +521,47 @@
   "cores": [
    {
     "nome": "Laranja",
-    "hex": "#C8622A",
-    "preco": 6600.0
+    "hex": "#C8622A"
    },
    {
     "nome": "Azul",
-    "hex": "#2B4C7E",
-    "preco": 6600.0
+    "hex": "#2B4C7E"
    },
    {
     "nome": "Branco",
-    "hex": "#F2F1EC",
-    "preco": 6700.0
+    "hex": "#F2F1EC"
    }
   ],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 6600.0,
-    "cores": [
-     "Laranja",
-     "Azul",
-     "Branco"
-    ]
+    "cor": "Azul",
+    "preco": 6600.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Branco",
+    "preco": 6700.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "Laranja",
+    "preco": 6600.0
    },
    {
     "arm": "512GB",
-    "preco": 7600.0,
-    "cores": []
+    "cor": "",
+    "preco": 7600.0
    }
   ],
   "fotos": {},
   "preco": 6600.0,
   "precoMax": 7600.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "assinatura": "Laranja",
   "rank": 82233
  },
  {
@@ -441,21 +574,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 7000.0,
-    "cores": []
+    "cor": "",
+    "preco": 7000.0
    },
    {
     "arm": "512GB",
-    "preco": 7500.0,
-    "cores": []
+    "cor": "",
+    "preco": 7500.0
    }
   ],
   "fotos": {},
   "preco": 7000.0,
   "precoMax": 7500.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 82235
  },
  {
@@ -468,21 +605,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4450.0,
-    "cores": []
+    "cor": "",
+    "preco": 4450.0
    },
    {
     "arm": "512GB",
-    "preco": 6700.0,
-    "cores": []
+    "cor": "",
+    "preco": 6700.0
    }
   ],
   "fotos": {},
   "preco": 4450.0,
   "precoMax": 6700.0,
+  "arms": [
+   "128GB",
+   "512GB"
+  ],
   "rank": 83022
  },
  {
@@ -495,16 +636,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4850.0,
-    "cores": []
+    "cor": "",
+    "preco": 4850.0
    }
   ],
   "fotos": {},
   "preco": 4850.0,
   "precoMax": 4850.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 83024
  },
  {
@@ -517,21 +661,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 5000.0,
-    "cores": []
+    "cor": "",
+    "preco": 5000.0
    },
    {
     "arm": "256GB",
-    "preco": 6500.0,
-    "cores": []
+    "cor": "",
+    "preco": 6500.0
    }
   ],
   "fotos": {},
   "preco": 5000.0,
   "precoMax": 6500.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 83025
  },
  {
@@ -544,21 +692,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 7050.0,
-    "cores": []
+    "cor": "",
+    "preco": 7050.0
    },
    {
     "arm": "512GB",
-    "preco": 7790.0,
-    "cores": []
+    "cor": "",
+    "preco": 7790.0
    }
   ],
   "fotos": {},
   "preco": 7050.0,
   "precoMax": 7790.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 83035
  },
  {
@@ -571,21 +723,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4730.0,
-    "cores": []
+    "cor": "",
+    "preco": 4730.0
    },
    {
     "arm": "256GB",
-    "preco": 5010.0,
-    "cores": []
+    "cor": "",
+    "preco": 5010.0
    }
   ],
   "fotos": {},
   "preco": 4730.0,
   "precoMax": 5010.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 83123
  },
  {
@@ -598,26 +754,31 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 5460.0,
-    "cores": []
+    "cor": "",
+    "preco": 5460.0
    },
    {
     "arm": "256GB",
-    "preco": 6700.0,
-    "cores": []
+    "cor": "",
+    "preco": 6700.0
    },
    {
     "arm": "512GB",
-    "preco": 6050.0,
-    "cores": []
+    "cor": "",
+    "preco": 6050.0
    }
   ],
   "fotos": {},
   "preco": 5460.0,
   "precoMax": 6700.0,
+  "arms": [
+   "128GB",
+   "256GB",
+   "512GB"
+  ],
   "rank": 83127
  },
  {
@@ -630,21 +791,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 6800.0,
-    "cores": []
+    "cor": "",
+    "preco": 6800.0
    },
    {
     "arm": "512GB",
-    "preco": 7290.0,
-    "cores": []
+    "cor": "",
+    "preco": 7290.0
    }
   ],
   "fotos": {},
   "preco": 6800.0,
   "precoMax": 7290.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 83134
  },
  {
@@ -657,21 +822,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4000.0,
-    "cores": []
+    "cor": "",
+    "preco": 4000.0
    },
    {
     "arm": "256GB",
-    "preco": 4400.0,
-    "cores": []
+    "cor": "",
+    "preco": 4400.0
    }
   ],
   "fotos": {},
   "preco": 4000.0,
   "precoMax": 4400.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 83220
  },
  {
@@ -684,21 +853,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4400.0,
-    "cores": []
+    "cor": "",
+    "preco": 4400.0
    },
    {
     "arm": "256GB",
-    "preco": 4900.0,
-    "cores": []
+    "cor": "",
+    "preco": 4900.0
    }
   ],
   "fotos": {},
   "preco": 4400.0,
   "precoMax": 4900.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 83222
  },
  {
@@ -711,21 +884,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 5500.0,
-    "cores": []
+    "cor": "",
+    "preco": 5500.0
    },
    {
     "arm": "512GB",
-    "preco": 6100.0,
-    "cores": []
+    "cor": "",
+    "preco": 6100.0
    }
   ],
   "fotos": {},
   "preco": 5500.0,
   "precoMax": 6100.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 83227
  },
  {
@@ -738,21 +915,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4300.0,
-    "cores": []
+    "cor": "",
+    "preco": 4300.0
    },
    {
     "arm": "256GB",
-    "preco": 5040.0,
-    "cores": []
+    "cor": "",
+    "preco": 5040.0
    }
   ],
   "fotos": {},
   "preco": 4300.0,
   "precoMax": 5040.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 84021
  },
  {
@@ -765,21 +946,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4800.0,
-    "cores": []
+    "cor": "",
+    "preco": 4800.0
    },
    {
     "arm": "256GB",
-    "preco": 4900.0,
-    "cores": []
+    "cor": "",
+    "preco": 4900.0
    }
   ],
   "fotos": {},
   "preco": 4800.0,
   "precoMax": 4900.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 84024
  },
  {
@@ -792,16 +977,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 4290.0,
-    "cores": []
+    "cor": "",
+    "preco": 4290.0
    }
   ],
   "fotos": {},
   "preco": 4290.0,
   "precoMax": 4290.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 84121
  },
  {
@@ -814,21 +1002,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4850.0,
-    "cores": []
+    "cor": "",
+    "preco": 4850.0
    },
    {
     "arm": "256GB",
-    "preco": 5300.0,
-    "cores": []
+    "cor": "",
+    "preco": 5300.0
    }
   ],
   "fotos": {},
   "preco": 4850.0,
   "precoMax": 5300.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 84124
  },
  {
@@ -841,21 +1033,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 5790.0,
-    "cores": []
+    "cor": "",
+    "preco": 5790.0
    },
    {
     "arm": "512GB",
-    "preco": 6650.0,
-    "cores": []
+    "cor": "",
+    "preco": 6650.0
    }
   ],
   "fotos": {},
   "preco": 5790.0,
   "precoMax": 6650.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 84128
  },
  {
@@ -868,21 +1064,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3100.0,
-    "cores": []
+    "cor": "",
+    "preco": 3100.0
    },
    {
     "arm": "256GB",
-    "preco": 4000.0,
-    "cores": []
+    "cor": "",
+    "preco": 4000.0
    }
   ],
   "fotos": {},
   "preco": 3100.0,
   "precoMax": 4000.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 84215
  },
  {
@@ -895,21 +1095,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3400.0,
-    "cores": []
+    "cor": "",
+    "preco": 3400.0
    },
    {
     "arm": "256GB",
-    "preco": 3500.0,
-    "cores": []
+    "cor": "",
+    "preco": 3500.0
    }
   ],
   "fotos": {},
   "preco": 3400.0,
   "precoMax": 3500.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 84217
  },
  {
@@ -922,21 +1126,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3750.0,
-    "cores": []
+    "cor": "",
+    "preco": 3750.0
    },
    {
     "arm": "256GB",
-    "preco": 4000.0,
-    "cores": []
+    "cor": "",
+    "preco": 4000.0
    }
   ],
   "fotos": {},
   "preco": 3750.0,
   "precoMax": 4000.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 84218
  },
  {
@@ -949,21 +1157,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 4400.0,
-    "cores": []
+    "cor": "",
+    "preco": 4400.0
    },
    {
     "arm": "512GB",
-    "preco": 4800.0,
-    "cores": []
+    "cor": "",
+    "preco": 4800.0
    }
   ],
   "fotos": {},
   "preco": 4400.0,
   "precoMax": 4800.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 84222
  },
  {
@@ -976,16 +1188,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3950.0,
-    "cores": []
+    "cor": "",
+    "preco": 3950.0
    }
   ],
   "fotos": {},
   "preco": 3950.0,
   "precoMax": 3950.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 85019
  },
  {
@@ -998,16 +1213,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4000.0,
-    "cores": []
+    "cor": "",
+    "preco": 4000.0
    }
   ],
   "fotos": {},
   "preco": 4000.0,
   "precoMax": 4000.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 85020
  },
  {
@@ -1020,26 +1238,31 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3780.0,
-    "cores": []
+    "cor": "",
+    "preco": 3780.0
    },
    {
     "arm": "256GB",
-    "preco": 4120.0,
-    "cores": []
+    "cor": "",
+    "preco": 4120.0
    },
    {
     "arm": "512GB",
-    "preco": 4700.0,
-    "cores": []
+    "cor": "",
+    "preco": 4700.0
    }
   ],
   "fotos": {},
   "preco": 3780.0,
   "precoMax": 4700.0,
+  "arms": [
+   "128GB",
+   "256GB",
+   "512GB"
+  ],
   "rank": 85118
  },
  {
@@ -1052,16 +1275,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4000.0,
-    "cores": []
+    "cor": "",
+    "preco": 4000.0
    }
   ],
   "fotos": {},
   "preco": 4000.0,
   "precoMax": 4000.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 85120
  },
  {
@@ -1074,26 +1300,31 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4320.0,
-    "cores": []
+    "cor": "",
+    "preco": 4320.0
    },
    {
     "arm": "256GB",
-    "preco": 5130.0,
-    "cores": []
+    "cor": "",
+    "preco": 5130.0
    },
    {
     "arm": "512GB",
-    "preco": 5450.0,
-    "cores": []
+    "cor": "",
+    "preco": 5450.0
    }
   ],
   "fotos": {},
   "preco": 4320.0,
   "precoMax": 5450.0,
+  "arms": [
+   "128GB",
+   "256GB",
+   "512GB"
+  ],
   "rank": 85121
  },
  {
@@ -1106,16 +1337,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4520.0,
-    "cores": []
+    "cor": "",
+    "preco": 4520.0
    }
   ],
   "fotos": {},
   "preco": 4520.0,
   "precoMax": 4520.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 85122
  },
  {
@@ -1128,21 +1362,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 2500.0,
-    "cores": []
+    "cor": "",
+    "preco": 2500.0
    },
    {
     "arm": "256GB",
-    "preco": 3400.0,
-    "cores": []
+    "cor": "",
+    "preco": 3400.0
    }
   ],
   "fotos": {},
   "preco": 2500.0,
   "precoMax": 3400.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 85212
  },
  {
@@ -1155,21 +1393,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 2800.0,
-    "cores": []
+    "cor": "",
+    "preco": 2800.0
    },
    {
     "arm": "256GB",
-    "preco": 3150.0,
-    "cores": []
+    "cor": "",
+    "preco": 3150.0
    }
   ],
   "fotos": {},
   "preco": 2800.0,
   "precoMax": 3150.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 85214
  },
  {
@@ -1182,21 +1424,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3550.0,
-    "cores": []
+    "cor": "",
+    "preco": 3550.0
    },
    {
     "arm": "256GB",
-    "preco": 3700.0,
-    "cores": []
+    "cor": "",
+    "preco": 3700.0
    }
   ],
   "fotos": {},
   "preco": 3550.0,
   "precoMax": 3700.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 85217
  },
  {
@@ -1209,21 +1455,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3500.0,
-    "cores": []
+    "cor": "",
+    "preco": 3500.0
    },
    {
     "arm": "256GB",
-    "preco": 3800.0,
-    "cores": []
+    "cor": "",
+    "preco": 3800.0
    }
   ],
   "fotos": {},
   "preco": 3500.0,
   "precoMax": 3800.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 85217
  },
  {
@@ -1236,16 +1486,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3500.0,
-    "cores": []
+    "cor": "",
+    "preco": 3500.0
    }
   ],
   "fotos": {},
   "preco": 3500.0,
   "precoMax": 3500.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 86017
  },
  {
@@ -1258,16 +1511,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4150.0,
-    "cores": []
+    "cor": "",
+    "preco": 4150.0
    }
   ],
   "fotos": {},
   "preco": 4150.0,
   "precoMax": 4150.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 86020
  },
  {
@@ -1280,26 +1536,31 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3430.0,
-    "cores": []
+    "cor": "",
+    "preco": 3430.0
    },
    {
     "arm": "256GB",
-    "preco": 3690.0,
-    "cores": []
+    "cor": "",
+    "preco": 3690.0
    },
    {
     "arm": "512GB",
-    "preco": 4150.0,
-    "cores": []
+    "cor": "",
+    "preco": 4150.0
    }
   ],
   "fotos": {},
   "preco": 3430.0,
   "precoMax": 4150.0,
+  "arms": [
+   "128GB",
+   "256GB",
+   "512GB"
+  ],
   "rank": 86117
  },
  {
@@ -1312,21 +1573,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3600.0,
-    "cores": []
+    "cor": "",
+    "preco": 3600.0
    },
    {
     "arm": "256GB",
-    "preco": 3750.0,
-    "cores": []
+    "cor": "",
+    "preco": 3750.0
    }
   ],
   "fotos": {},
   "preco": 3600.0,
   "precoMax": 3750.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 86118
  },
  {
@@ -1339,21 +1604,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4200.0,
-    "cores": []
+    "cor": "",
+    "preco": 4200.0
    },
    {
     "arm": "256GB",
-    "preco": 4720.0,
-    "cores": []
+    "cor": "",
+    "preco": 4720.0
    }
   ],
   "fotos": {},
   "preco": 4200.0,
   "precoMax": 4720.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 86121
  },
  {
@@ -1368,21 +1637,25 @@
    "bateria trocada"
   ],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 2000.0,
-    "cores": []
+    "cor": "",
+    "preco": 2000.0
    },
    {
     "arm": "256GB",
-    "preco": 3000.0,
-    "cores": []
+    "cor": "",
+    "preco": 3000.0
    }
   ],
   "fotos": {},
   "preco": 2000.0,
   "precoMax": 3000.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 86210
  },
  {
@@ -1395,21 +1668,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 2700.0,
-    "cores": []
+    "cor": "",
+    "preco": 2700.0
    },
    {
     "arm": "256GB",
-    "preco": 2900.0,
-    "cores": []
+    "cor": "",
+    "preco": 2900.0
    }
   ],
   "fotos": {},
   "preco": 2700.0,
   "precoMax": 2900.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 86213
  },
  {
@@ -1422,26 +1699,31 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3200.0,
-    "cores": []
+    "cor": "",
+    "preco": 3200.0
    },
    {
     "arm": "256GB",
-    "preco": 3500.0,
-    "cores": []
+    "cor": "",
+    "preco": 3500.0
    },
    {
     "arm": "512GB",
-    "preco": 3900.0,
-    "cores": []
+    "cor": "",
+    "preco": 3900.0
    }
   ],
   "fotos": {},
   "preco": 3200.0,
   "precoMax": 3900.0,
+  "arms": [
+   "128GB",
+   "256GB",
+   "512GB"
+  ],
   "rank": 86216
  },
  {
@@ -1454,16 +1736,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 800.0,
-    "cores": []
+    "cor": "",
+    "preco": 800.0
    }
   ],
   "fotos": {},
   "preco": 800.0,
   "precoMax": 800.0,
+  "arms": [
+   "64GB"
+  ],
   "rank": 87204
  },
  {
@@ -1476,21 +1761,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 1600.0,
-    "cores": []
+    "cor": "",
+    "preco": 1600.0
    },
    {
     "arm": "128GB",
-    "preco": 1800.0,
-    "cores": []
+    "cor": "",
+    "preco": 1800.0
    }
   ],
   "fotos": {},
   "preco": 1600.0,
   "precoMax": 1800.0,
+  "arms": [
+   "64GB",
+   "128GB"
+  ],
   "rank": 87208
  },
  {
@@ -1503,21 +1792,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 2200.0,
-    "cores": []
+    "cor": "",
+    "preco": 2200.0
    },
    {
     "arm": "256GB",
-    "preco": 2400.0,
-    "cores": []
+    "cor": "",
+    "preco": 2400.0
    }
   ],
   "fotos": {},
   "preco": 2200.0,
   "precoMax": 2400.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 87211
  },
  {
@@ -1530,21 +1823,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 2400.0,
-    "cores": []
+    "cor": "",
+    "preco": 2400.0
    },
    {
     "arm": "256GB",
-    "preco": 2700.0,
-    "cores": []
+    "cor": "",
+    "preco": 2700.0
    }
   ],
   "fotos": {},
   "preco": 2400.0,
   "precoMax": 2700.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 87212
  },
  {
@@ -1557,21 +1854,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 1100.0,
-    "cores": []
+    "cor": "",
+    "preco": 1100.0
    },
    {
     "arm": "128GB",
-    "preco": 1200.0,
-    "cores": []
+    "cor": "",
+    "preco": 1200.0
    }
   ],
   "fotos": {},
   "preco": 1100.0,
   "precoMax": 1200.0,
+  "arms": [
+   "64GB",
+   "128GB"
+  ],
   "rank": 88205
  },
  {
@@ -1584,21 +1885,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 1700.0,
-    "cores": []
+    "cor": "",
+    "preco": 1700.0
    },
    {
     "arm": "256GB",
-    "preco": 1800.0,
-    "cores": []
+    "cor": "",
+    "preco": 1800.0
    }
   ],
   "fotos": {},
   "preco": 1700.0,
   "precoMax": 1800.0,
+  "arms": [
+   "64GB",
+   "256GB"
+  ],
   "rank": 88208
  },
  {
@@ -1611,21 +1916,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 1700.0,
-    "cores": []
+    "cor": "",
+    "preco": 1700.0
    },
    {
     "arm": "256GB",
-    "preco": 1800.0,
-    "cores": []
+    "cor": "",
+    "preco": 1800.0
    }
   ],
   "fotos": {},
   "preco": 1700.0,
   "precoMax": 1800.0,
+  "arms": [
+   "64GB",
+   "256GB"
+  ],
   "rank": 88208
  },
  {
@@ -1638,21 +1947,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3720.0,
-    "cores": []
+    "cor": "",
+    "preco": 3720.0
    },
    {
     "arm": "256GB",
-    "preco": 3810.0,
-    "cores": []
+    "cor": "",
+    "preco": 3810.0
    }
   ],
   "fotos": {},
   "preco": 3720.0,
   "precoMax": 3810.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 99018
  },
  {
@@ -1665,16 +1978,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 4650.0,
-    "cores": []
+    "cor": "",
+    "preco": 4650.0
    }
   ],
   "fotos": {},
   "preco": 4650.0,
   "precoMax": 4650.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 99023
  },
  {
@@ -1687,26 +2003,31 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 6100.0,
-    "cores": []
+    "cor": "",
+    "preco": 6100.0
    },
    {
     "arm": "512GB",
-    "preco": 6800.0,
-    "cores": []
+    "cor": "",
+    "preco": 6800.0
    },
    {
     "arm": "1TB",
-    "preco": 7850.0,
-    "cores": []
+    "cor": "",
+    "preco": 7850.0
    }
   ],
   "fotos": {},
   "preco": 6100.0,
   "precoMax": 7850.0,
+  "arms": [
+   "256GB",
+   "512GB",
+   "1TB"
+  ],
   "rank": 99030
  },
  {
@@ -1719,16 +2040,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3860.0,
-    "cores": []
+    "cor": "",
+    "preco": 3860.0
    }
   ],
   "fotos": {},
   "preco": 3860.0,
   "precoMax": 3860.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 99119
  },
  {
@@ -1741,16 +2065,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 900.0,
-    "cores": []
+    "cor": "",
+    "preco": 900.0
    }
   ],
   "fotos": {},
   "preco": 900.0,
   "precoMax": 900.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 99204
  },
  {
@@ -1763,16 +2090,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 5500.0,
-    "cores": []
+    "cor": "",
+    "preco": 5500.0
    }
   ],
   "fotos": {},
   "preco": 5500.0,
   "precoMax": 5500.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 99227
  },
  {
@@ -1785,21 +2115,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1090.0,
-    "cores": []
+    "cor": "",
+    "preco": 1090.0
    },
    {
     "arm": "256GB",
-    "preco": 1200.0,
-    "cores": []
+    "cor": "",
+    "preco": 1200.0
    }
   ],
   "fotos": {},
   "preco": 1090.0,
   "precoMax": 1200.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1029005
  },
  {
@@ -1812,16 +2146,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 600.0,
-    "cores": []
+    "cor": "",
+    "preco": 600.0
    }
   ],
   "fotos": {},
   "preco": 600.0,
   "precoMax": 600.0,
+  "arms": [
+   "64GB"
+  ],
   "rank": 1080203
  },
  {
@@ -1834,21 +2171,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1650.0,
-    "cores": []
+    "cor": "",
+    "preco": 1650.0
    },
    {
     "arm": "256GB",
-    "preco": 1900.0,
-    "cores": []
+    "cor": "",
+    "preco": 1900.0
    }
   ],
   "fotos": {},
   "preco": 1650.0,
   "precoMax": 1900.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1082008
  },
  {
@@ -1861,16 +2202,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1800.0,
-    "cores": []
+    "cor": "",
+    "preco": 1800.0
    }
   ],
   "fotos": {},
   "preco": 1800.0,
   "precoMax": 1800.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1082009
  },
  {
@@ -1885,16 +2229,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2600.0,
-    "cores": []
+    "cor": "",
+    "preco": 2600.0
    }
   ],
   "fotos": {},
   "preco": 2600.0,
   "precoMax": 2600.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1082013
  },
  {
@@ -1909,21 +2256,25 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 3100.0,
-    "cores": []
+    "cor": "",
+    "preco": 3100.0
    },
    {
     "arm": "512GB",
-    "preco": 3400.0,
-    "cores": []
+    "cor": "",
+    "preco": 3400.0
    }
   ],
   "fotos": {},
   "preco": 3100.0,
   "precoMax": 3400.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 1082015
  },
  {
@@ -1939,16 +2290,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "512GB",
-    "preco": 6100.0,
-    "cores": []
+    "cor": "",
+    "preco": 6100.0
    }
   ],
   "fotos": {},
   "preco": 6100.0,
   "precoMax": 6100.0,
+  "arms": [
+   "512GB"
+  ],
   "rank": 1082030
  },
  {
@@ -1964,16 +2318,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "512GB",
-    "preco": 9000.0,
-    "cores": []
+    "cor": "",
+    "preco": 9000.0
    }
   ],
   "fotos": {},
   "preco": 9000.0,
   "precoMax": 9000.0,
+  "arms": [
+   "512GB"
+  ],
   "rank": 1082045
  },
  {
@@ -1986,21 +2343,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1400.0,
-    "cores": []
+    "cor": "",
+    "preco": 1400.0
    },
    {
     "arm": "256GB",
-    "preco": 1350.0,
-    "cores": []
+    "cor": "",
+    "preco": 1350.0
    }
   ],
   "fotos": {},
   "preco": 1350.0,
   "precoMax": 1400.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1084006
  },
  {
@@ -2013,21 +2374,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1600.0,
-    "cores": []
+    "cor": "",
+    "preco": 1600.0
    },
    {
     "arm": "256GB",
-    "preco": 1650.0,
-    "cores": []
+    "cor": "",
+    "preco": 1650.0
    }
   ],
   "fotos": {},
   "preco": 1600.0,
   "precoMax": 1650.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1084008
  },
  {
@@ -2042,21 +2407,25 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2100.0,
-    "cores": []
+    "cor": "",
+    "preco": 2100.0
    },
    {
     "arm": "512GB",
-    "preco": 2300.0,
-    "cores": []
+    "cor": "",
+    "preco": 2300.0
    }
   ],
   "fotos": {},
   "preco": 2100.0,
   "precoMax": 2300.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 1084010
  },
  {
@@ -2071,21 +2440,25 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2300.0,
-    "cores": []
+    "cor": "",
+    "preco": 2300.0
    },
    {
     "arm": "512GB",
-    "preco": 2650.0,
-    "cores": []
+    "cor": "",
+    "preco": 2650.0
    }
   ],
   "fotos": {},
   "preco": 2300.0,
   "precoMax": 2650.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 1084011
  },
  {
@@ -2100,16 +2473,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2800.0,
-    "cores": []
+    "cor": "",
+    "preco": 2800.0
    }
   ],
   "fotos": {},
   "preco": 2800.0,
   "precoMax": 2800.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1084014
  },
  {
@@ -2122,16 +2498,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1250.0,
-    "cores": []
+    "cor": "",
+    "preco": 1250.0
    }
   ],
   "fotos": {},
   "preco": 1250.0,
   "precoMax": 1250.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1085006
  },
  {
@@ -2144,21 +2523,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1500.0,
-    "cores": []
+    "cor": "",
+    "preco": 1500.0
    },
    {
     "arm": "256GB",
-    "preco": 1550.0,
-    "cores": []
+    "cor": "",
+    "preco": 1550.0
    }
   ],
   "fotos": {},
   "preco": 1500.0,
   "precoMax": 1550.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1085007
  },
  {
@@ -2171,16 +2554,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1900.0,
-    "cores": []
+    "cor": "",
+    "preco": 1900.0
    }
   ],
   "fotos": {},
   "preco": 1900.0,
   "precoMax": 1900.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1085009
  },
  {
@@ -2196,16 +2582,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2300.0,
-    "cores": []
+    "cor": "",
+    "preco": 2300.0
    }
   ],
   "fotos": {},
   "preco": 2300.0,
   "precoMax": 2300.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1085011
  },
  {
@@ -2220,16 +2609,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1000.0,
-    "cores": []
+    "cor": "",
+    "preco": 1000.0
    }
   ],
   "fotos": {},
   "preco": 1000.0,
   "precoMax": 1000.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1087205
  },
  {
@@ -2242,16 +2634,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 700.0,
-    "cores": []
+    "cor": "",
+    "preco": 700.0
    }
   ],
   "fotos": {},
   "preco": 700.0,
   "precoMax": 700.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1089203
  },
  {
@@ -2264,16 +2659,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 650.0,
-    "cores": []
+    "cor": "",
+    "preco": 650.0
    }
   ],
   "fotos": {},
   "preco": 650.0,
   "precoMax": 650.0,
+  "arms": [
+   "64GB"
+  ],
   "rank": 1089203
  },
  {
@@ -2286,16 +2684,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 900.0,
-    "cores": []
+    "cor": "",
+    "preco": 900.0
    }
   ],
   "fotos": {},
   "preco": 900.0,
   "precoMax": 900.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1099004
  },
  {
@@ -2308,16 +2709,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1150.0,
-    "cores": []
+    "cor": "",
+    "preco": 1150.0
    }
   ],
   "fotos": {},
   "preco": 1150.0,
   "precoMax": 1150.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1099005
  },
  {
@@ -2330,21 +2734,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1150.0,
-    "cores": []
+    "cor": "",
+    "preco": 1150.0
    },
    {
     "arm": "256GB",
-    "preco": 1200.0,
-    "cores": []
+    "cor": "",
+    "preco": 1200.0
    }
   ],
   "fotos": {},
   "preco": 1150.0,
   "precoMax": 1200.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1099005
  },
  {
@@ -2357,16 +2765,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1199.0,
-    "cores": []
+    "cor": "",
+    "preco": 1199.0
    }
   ],
   "fotos": {},
   "preco": 1199.0,
   "precoMax": 1199.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1099005
  },
  {
@@ -2379,21 +2790,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1250.0,
-    "cores": []
+    "cor": "",
+    "preco": 1250.0
    },
    {
     "arm": "256GB",
-    "preco": 1450.0,
-    "cores": []
+    "cor": "",
+    "preco": 1450.0
    }
   ],
   "fotos": {},
   "preco": 1250.0,
   "precoMax": 1450.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1099006
  },
  {
@@ -2406,16 +2821,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1300.0,
-    "cores": []
+    "cor": "",
+    "preco": 1300.0
    }
   ],
   "fotos": {},
   "preco": 1300.0,
   "precoMax": 1300.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1099006
  },
  {
@@ -2430,16 +2848,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1750.0,
-    "cores": []
+    "cor": "",
+    "preco": 1750.0
    }
   ],
   "fotos": {},
   "preco": 1750.0,
   "precoMax": 1750.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099008
  },
  {
@@ -2452,21 +2873,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1600.0,
-    "cores": []
+    "cor": "",
+    "preco": 1600.0
    },
    {
     "arm": "256GB",
-    "preco": 1850.0,
-    "cores": []
+    "cor": "",
+    "preco": 1850.0
    }
   ],
   "fotos": {},
   "preco": 1600.0,
   "precoMax": 1850.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 1099008
  },
  {
@@ -2481,16 +2906,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1800.0,
-    "cores": []
+    "cor": "",
+    "preco": 1800.0
    }
   ],
   "fotos": {},
   "preco": 1800.0,
   "precoMax": 1800.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099009
  },
  {
@@ -2506,21 +2934,25 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2300.0,
-    "cores": []
+    "cor": "",
+    "preco": 2300.0
    },
    {
     "arm": "512GB",
-    "preco": 2650.0,
-    "cores": []
+    "cor": "",
+    "preco": 2650.0
    }
   ],
   "fotos": {},
   "preco": 2300.0,
   "precoMax": 2650.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 1099011
  },
  {
@@ -2533,21 +2965,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2800.0,
-    "cores": []
+    "cor": "",
+    "preco": 2800.0
    },
    {
     "arm": "512GB",
-    "preco": 3000.0,
-    "cores": []
+    "cor": "",
+    "preco": 3000.0
    }
   ],
   "fotos": {},
   "preco": 2800.0,
   "precoMax": 3000.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 1099014
  },
  {
@@ -2560,21 +2996,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 3600.0,
-    "cores": []
+    "cor": "",
+    "preco": 3600.0
    },
    {
     "arm": "512GB",
-    "preco": 3800.0,
-    "cores": []
+    "cor": "",
+    "preco": 3800.0
    }
   ],
   "fotos": {},
   "preco": 3600.0,
   "precoMax": 3800.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 1099018
  },
  {
@@ -2590,21 +3030,25 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 4500.0,
-    "cores": []
+    "cor": "",
+    "preco": 4500.0
    },
    {
     "arm": "512GB",
-    "preco": 4700.0,
-    "cores": []
+    "cor": "",
+    "preco": 4700.0
    }
   ],
   "fotos": {},
   "preco": 4500.0,
   "precoMax": 4700.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
   "rank": 1099022
  },
  {
@@ -2617,16 +3061,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 5500.0,
-    "cores": []
+    "cor": "",
+    "preco": 5500.0
    }
   ],
   "fotos": {},
   "preco": 5500.0,
   "precoMax": 5500.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099027
  },
  {
@@ -2642,16 +3089,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "512GB",
-    "preco": 5400.0,
-    "cores": []
+    "cor": "",
+    "preco": 5400.0
    }
   ],
   "fotos": {},
   "preco": 5400.0,
   "precoMax": 5400.0,
+  "arms": [
+   "512GB"
+  ],
   "rank": 1099027
  },
  {
@@ -2667,16 +3117,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "512GB",
-    "preco": 5600.0,
-    "cores": []
+    "cor": "",
+    "preco": 5600.0
    }
   ],
   "fotos": {},
   "preco": 5600.0,
   "precoMax": 5600.0,
+  "arms": [
+   "512GB"
+  ],
   "rank": 1099028
  },
  {
@@ -2692,16 +3145,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "512GB",
-    "preco": 6850.0,
-    "cores": []
+    "cor": "",
+    "preco": 6850.0
    }
   ],
   "fotos": {},
   "preco": 6850.0,
   "precoMax": 6850.0,
+  "arms": [
+   "512GB"
+  ],
   "rank": 1099034
  },
  {
@@ -2714,16 +3170,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 600.0,
-    "cores": []
+    "cor": "",
+    "preco": 600.0
    }
   ],
   "fotos": {},
   "preco": 600.0,
   "precoMax": 600.0,
+  "arms": [
+   "64GB"
+  ],
   "rank": 1099203
  },
  {
@@ -2736,16 +3195,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "64GB",
-    "preco": 700.0,
-    "cores": []
+    "cor": "",
+    "preco": 700.0
    }
   ],
   "fotos": {},
   "preco": 700.0,
   "precoMax": 700.0,
+  "arms": [
+   "64GB"
+  ],
   "rank": 1099203
  },
  {
@@ -2758,16 +3220,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 650.0,
-    "cores": []
+    "cor": "",
+    "preco": 650.0
    }
   ],
   "fotos": {},
   "preco": 650.0,
   "precoMax": 650.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1099203
  },
  {
@@ -2780,16 +3245,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 600.0,
-    "cores": []
+    "cor": "",
+    "preco": 600.0
    }
   ],
   "fotos": {},
   "preco": 600.0,
   "precoMax": 600.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099203
  },
  {
@@ -2802,16 +3270,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 700.0,
-    "cores": []
+    "cor": "",
+    "preco": 700.0
    }
   ],
   "fotos": {},
   "preco": 700.0,
   "precoMax": 700.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099203
  },
  {
@@ -2826,16 +3297,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 850.0,
-    "cores": []
+    "cor": "",
+    "preco": 850.0
    }
   ],
   "fotos": {},
   "preco": 850.0,
   "precoMax": 850.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1099204
  },
  {
@@ -2848,16 +3322,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1000.0,
-    "cores": []
+    "cor": "",
+    "preco": 1000.0
    }
   ],
   "fotos": {},
   "preco": 1000.0,
   "precoMax": 1000.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099205
  },
  {
@@ -2870,16 +3347,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1000.0,
-    "cores": []
+    "cor": "",
+    "preco": 1000.0
    }
   ],
   "fotos": {},
   "preco": 1000.0,
   "precoMax": 1000.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099205
  },
  {
@@ -2892,16 +3372,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1000.0,
-    "cores": []
+    "cor": "",
+    "preco": 1000.0
    }
   ],
   "fotos": {},
   "preco": 1000.0,
   "precoMax": 1000.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099205
  },
  {
@@ -2914,16 +3397,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1200.0,
-    "cores": []
+    "cor": "",
+    "preco": 1200.0
    }
   ],
   "fotos": {},
   "preco": 1200.0,
   "precoMax": 1200.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 1099206
  },
  {
@@ -2936,16 +3422,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1400.0,
-    "cores": []
+    "cor": "",
+    "preco": 1400.0
    }
   ],
   "fotos": {},
   "preco": 1400.0,
   "precoMax": 1400.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 1099207
  },
  {
@@ -2958,21 +3447,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 3200.0,
-    "cores": []
+    "cor": "",
+    "preco": 3200.0
    },
    {
     "arm": "256GB",
-    "preco": 4100.0,
-    "cores": []
+    "cor": "",
+    "preco": 4100.0
    }
   ],
   "fotos": {},
   "preco": 3200.0,
   "precoMax": 4100.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
   "rank": 2088016
  },
  {
@@ -2985,16 +3478,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 4900.0,
-    "cores": []
+    "cor": "",
+    "preco": 4900.0
    }
   ],
   "fotos": {},
   "preco": 4900.0,
   "precoMax": 4900.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 2088024
  },
  {
@@ -3007,16 +3503,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "",
-    "preco": 5500.0,
-    "cores": []
+    "cor": "",
+    "preco": 5500.0
    }
   ],
   "fotos": {},
   "preco": 5500.0,
   "precoMax": 5500.0,
+  "arms": [
+   ""
+  ],
   "rank": 2088027
  },
  {
@@ -3029,16 +3528,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 3100.0,
-    "cores": []
+    "cor": "",
+    "preco": 3100.0
    }
   ],
   "fotos": {},
   "preco": 3100.0,
   "precoMax": 3100.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 2089015
  },
  {
@@ -3051,16 +3553,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1400.0,
-    "cores": []
+    "cor": "",
+    "preco": 1400.0
    }
   ],
   "fotos": {},
   "preco": 1400.0,
   "precoMax": 1400.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 3081007
  },
  {
@@ -3073,16 +3578,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2650.0,
-    "cores": []
+    "cor": "",
+    "preco": 2650.0
    }
   ],
   "fotos": {},
   "preco": 2650.0,
   "precoMax": 2650.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 3082013
  },
  {
@@ -3095,16 +3603,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "128GB",
-    "preco": 1700.0,
-    "cores": []
+    "cor": "",
+    "preco": 1700.0
    }
   ],
   "fotos": {},
   "preco": 1700.0,
   "precoMax": 1700.0,
+  "arms": [
+   "128GB"
+  ],
   "rank": 3087008
  },
  {
@@ -3117,16 +3628,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 1900.0,
-    "cores": []
+    "cor": "",
+    "preco": 1900.0
    }
   ],
   "fotos": {},
   "preco": 1900.0,
   "precoMax": 1900.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 3087009
  },
  {
@@ -3139,16 +3653,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2500.0,
-    "cores": []
+    "cor": "",
+    "preco": 2500.0
    }
   ],
   "fotos": {},
   "preco": 2500.0,
   "precoMax": 2500.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 3087012
  },
  {
@@ -3161,16 +3678,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 2450.0,
-    "cores": []
+    "cor": "",
+    "preco": 2450.0
    }
   ],
   "fotos": {},
   "preco": 2450.0,
   "precoMax": 2450.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 3099012
  },
  {
@@ -3183,16 +3703,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "512GB",
-    "preco": 2800.0,
-    "cores": []
+    "cor": "",
+    "preco": 2800.0
    }
   ],
   "fotos": {},
   "preco": 2800.0,
   "precoMax": 2800.0,
+  "arms": [
+   "512GB"
+  ],
   "rank": 3099014
  },
  {
@@ -3205,21 +3728,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "40mm",
-    "preco": 2300.0,
-    "cores": []
+    "cor": "",
+    "preco": 2300.0
    },
    {
     "arm": "44mm",
-    "preco": 2400.0,
-    "cores": []
+    "cor": "",
+    "preco": 2400.0
    }
   ],
   "fotos": {},
   "preco": 2300.0,
   "precoMax": 2400.0,
+  "arms": [
+   "40mm",
+   "44mm"
+  ],
   "rank": 4086011
  },
  {
@@ -3234,16 +3761,19 @@
   ],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "",
-    "preco": 4900.0,
-    "cores": []
+    "cor": "",
+    "preco": 4900.0
    }
   ],
   "fotos": {},
   "preco": 4900.0,
   "precoMax": 4900.0,
+  "arms": [
+   ""
+  ],
   "rank": 4086024
  },
  {
@@ -3256,21 +3786,25 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "42mm",
-    "preco": 3000.0,
-    "cores": []
+    "cor": "",
+    "preco": 3000.0
    },
    {
     "arm": "46mm",
-    "preco": 3100.0,
-    "cores": []
+    "cor": "",
+    "preco": 3100.0
    }
   ],
   "fotos": {},
   "preco": 3000.0,
   "precoMax": 3100.0,
+  "arms": [
+   "42mm",
+   "46mm"
+  ],
   "rank": 4088015
  },
  {
@@ -3283,16 +3817,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "46mm",
-    "preco": 2950.0,
-    "cores": []
+    "cor": "",
+    "preco": 2950.0
    }
   ],
   "fotos": {},
   "preco": 2950.0,
   "precoMax": 2950.0,
+  "arms": [
+   "46mm"
+  ],
   "rank": 4089014
  },
  {
@@ -3305,16 +3842,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "40mm",
-    "preco": 1300.0,
-    "cores": []
+    "cor": "",
+    "preco": 1300.0
    }
   ],
   "fotos": {},
   "preco": 1300.0,
   "precoMax": 1300.0,
+  "arms": [
+   "40mm"
+  ],
   "rank": 4099206
  },
  {
@@ -3327,16 +3867,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "256GB",
-    "preco": 5399.0,
-    "cores": []
+    "cor": "",
+    "preco": 5399.0
    }
   ],
   "fotos": {},
   "preco": 5399.0,
   "precoMax": 5399.0,
+  "arms": [
+   "256GB"
+  ],
   "rank": 5099026
  },
  {
@@ -3349,16 +3892,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "512GB",
-    "preco": 9500.0,
-    "cores": []
+    "cor": "",
+    "preco": 9500.0
    }
   ],
   "fotos": {},
   "preco": 9500.0,
   "precoMax": 9500.0,
+  "arms": [
+   "512GB"
+  ],
   "rank": 5099047
  },
  {
@@ -3371,16 +3917,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "",
-    "preco": 3200.0,
-    "cores": []
+    "cor": "",
+    "preco": 3200.0
    }
   ],
   "fotos": {},
   "preco": 3200.0,
   "precoMax": 3200.0,
+  "arms": [
+   ""
+  ],
   "rank": 6085016
  },
  {
@@ -3393,16 +3942,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "",
-    "preco": 1999.99,
-    "cores": []
+    "cor": "",
+    "preco": 1999.99
    }
   ],
   "fotos": {},
   "preco": 1999.99,
   "precoMax": 1999.99,
+  "arms": [
+   ""
+  ],
   "rank": 6087009
  },
  {
@@ -3415,16 +3967,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "",
-    "preco": 2699.0,
-    "cores": []
+    "cor": "",
+    "preco": 2699.0
    }
   ],
   "fotos": {},
   "preco": 2699.0,
   "precoMax": 2699.0,
+  "arms": [
+   ""
+  ],
   "rank": 6087013
  },
  {
@@ -3437,16 +3992,19 @@
   "tags": [],
   "obs": [],
   "cores": [],
-  "opcoes": [
+  "variantes": [
    {
     "arm": "",
-    "preco": 2499.0,
-    "cores": []
+    "cor": "",
+    "preco": 2499.0
    }
   ],
   "fotos": {},
   "preco": 2499.0,
   "precoMax": 2499.0,
+  "arms": [
+   ""
+  ],
   "rank": 6099012
  }
 ]

@@ -147,30 +147,51 @@ def main(entrada, saida):
             if p["cor"] not in nomes:
                 c["cores"].append(dict(nome=titulo(p["cor"]).capitalize(),
                                        hex=CORES[p["cor"]], preco=p["preco"]))
-    # ---- um card por MODELO + CONDIÇÃO; armazenamentos viram opções dentro ----
+    # ---- um card por MODELO + CONDIÇÃO; capacidade e cor viram variantes ----
     ORDEM_ARM = lambda a: (0 if not a else
         (int(re.sub(r"\D","",a) or 0) * (1024 if a.endswith("TB") else 1)))
+    # a cor que a Apple põe em primeiro lugar no lançamento é a cara do modelo
+    ASSINATURA = {
+        "iPhone 18 Pro":"Bordo", "iPhone 18 Pro Max":"Bordo",
+        "iPhone 17 Pro":"Laranja", "iPhone 17 Pro Max":"Laranja",
+        "iPhone 17":"Lavander", "iPhone 17E":"Rosa",
+        "iPhone Air":"Azul", "iPhone Duo":"Branco", "iPhone 16":"Azul",
+    }
     grupos = {}
     for c in cards.values():
         k = (c["modelo"], c["cond"])
         g = grupos.setdefault(k, dict(
             id=slug(c["modelo"] + "-" + c["cond"]), marca=c["marca"],
             categoria=c["categoria"], modelo=c["modelo"], cond=c["cond"],
-            ram=c["ram"], tags=[], obs=[], cores=[], opcoes=[], fotos={}))
-        g["opcoes"].append(dict(arm=c["arm"], preco=c["preco"],
-                                cores=[x["nome"] for x in c["cores"]]))
+            ram=c["ram"], tags=[], obs=[], cores=[], variantes=[], fotos={}))
+        if c["cores"]:
+            for cor in c["cores"]:
+                g["variantes"].append(dict(arm=c["arm"], cor=cor["nome"], preco=cor["preco"]))
+                if cor["nome"] not in [x["nome"] for x in g["cores"]]:
+                    g["cores"].append(dict(nome=cor["nome"], hex=cor["hex"]))
+        else:
+            g["variantes"].append(dict(arm=c["arm"], cor="", preco=c["preco"]))
         if c["ram"] and not g["ram"]: g["ram"] = c["ram"]
         for t in c["tags"]:
             if t not in g["tags"]: g["tags"].append(t)
         for o in c["obs"]:
             if o not in g["obs"]: g["obs"].append(o)
-        for cor in c["cores"]:
-            if cor["nome"] not in [x["nome"] for x in g["cores"]]: g["cores"].append(cor)
+
     cards = {}
     for k, g in grupos.items():
-        g["opcoes"].sort(key=lambda o: ORDEM_ARM(o["arm"]))
-        g["preco"] = min(o["preco"] for o in g["opcoes"])
-        g["precoMax"] = max(o["preco"] for o in g["opcoes"])
+        g["variantes"].sort(key=lambda v: (ORDEM_ARM(v["arm"]), v["cor"]))
+        g["preco"] = min(v["preco"] for v in g["variantes"])
+        g["precoMax"] = max(v["preco"] for v in g["variantes"])
+        # capacidades distintas, na ordem de tamanho
+        vistos, arms = set(), []
+        for v in g["variantes"]:
+            if v["arm"] not in vistos: vistos.add(v["arm"]); arms.append(v["arm"])
+        g["arms"] = arms
+        # a cor de lançamento vem primeiro na lista de cores
+        assin = ASSINATURA.get(g["modelo"])
+        if assin and assin in [x["nome"] for x in g["cores"]]:
+            g["cores"].sort(key=lambda x: 0 if x["nome"] == assin else 1)
+            g["assinatura"] = assin
         cards[k] = g
 
     CATW = {"iPhone":0,"Android":1,"iPad":2,"Tablet":3,"Apple Watch":4,"Mac":5,"Som":6}
