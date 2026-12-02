@@ -97,7 +97,7 @@
    "1TB"
   ],
   "assinatura": "Bordo",
-  "rank": 81045
+  "rank": 8100045
  },
  {
   "id": "iphone-18-pro-max-lacrado",
@@ -218,7 +218,7 @@
    "2TB"
   ],
   "assinatura": "Bordo",
-  "rank": 81048
+  "rank": 8100048
  },
  {
   "id": "iphone-duo-lacrado",
@@ -261,7 +261,7 @@
    "1TB",
    "2TB"
   ],
-  "rank": 81599
+  "rank": 8150099
  },
  {
   "id": "iphone-17-lacrado",
@@ -334,7 +334,7 @@
    "512GB"
   ],
   "assinatura": "Lavander",
-  "rank": 82030
+  "rank": 8200030
  },
  {
   "id": "iphone-17-pro-lacrado",
@@ -405,7 +405,7 @@
    "1TB"
   ],
   "assinatura": "Laranja",
-  "rank": 82040
+  "rank": 8200040
  },
  {
   "id": "iphone-17-pro-max-lacrado",
@@ -502,7 +502,7 @@
    "2TB"
   ],
   "assinatura": "Laranja",
-  "rank": 82042
+  "rank": 8200042
  },
  {
   "id": "iphone-17-seminovo",
@@ -527,7 +527,7 @@
   "arms": [
    "256GB"
   ],
-  "rank": 82227
+  "rank": 8200227
  },
  {
   "id": "iphone-17-pro-seminovo",
@@ -582,7 +582,7 @@
    "512GB"
   ],
   "assinatura": "Laranja",
-  "rank": 82235
+  "rank": 8200235
  },
  {
   "id": "iphone-17-pro-max-seminovo",
@@ -613,7 +613,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 82237
+  "rank": 8200237
  },
  {
   "id": "iphone-16-pro-lacrado",
@@ -644,7 +644,7 @@
    "128GB",
    "512GB"
   ],
-  "rank": 83022
+  "rank": 8300022
  },
  {
   "id": "iphone-16-plus-lacrado",
@@ -675,7 +675,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 83025
+  "rank": 8300025
  },
  {
   "id": "iphone-16-lacrado",
@@ -700,7 +700,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 83025
+  "rank": 8300025
  },
  {
   "id": "iphone-16-pro-max-lacrado",
@@ -731,7 +731,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 83035
+  "rank": 8300035
  },
  {
   "id": "iphone-16-cpo",
@@ -762,7 +762,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 83123
+  "rank": 8300123
  },
  {
   "id": "iphone-16-pro-cpo",
@@ -799,7 +799,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 83127
+  "rank": 8300127
  },
  {
   "id": "iphone-16-pro-max-cpo",
@@ -830,7 +830,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 83134
+  "rank": 8300134
  },
  {
   "id": "iphone-16-seminovo",
@@ -861,7 +861,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 83221
+  "rank": 8300221
  },
  {
   "id": "iphone-16-pro-seminovo",
@@ -892,7 +892,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 83223
+  "rank": 8300223
  },
  {
   "id": "iphone-16-pro-max-seminovo",
@@ -923,7 +923,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 83228
+  "rank": 8300228
  },
  {
   "id": "iphone-15-lacrado",
@@ -954,7 +954,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 84022
+  "rank": 8400022
  },
  {
   "id": "iphone-15-plus-lacrado",
@@ -985,7 +985,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 84024
+  "rank": 8400024
  },
  {
   "id": "iphone-15-cpo",
@@ -1010,7 +1010,7 @@
   "arms": [
    "256GB"
   ],
-  "rank": 84121
+  "rank": 8400121
  },
  {
   "id": "iphone-15-pro-cpo",
@@ -1041,7 +1041,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 84124
+  "rank": 8400124
  },
  {
   "id": "iphone-15-pro-max-cpo",
@@ -1072,7 +1072,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 84128
+  "rank": 8400128
  },
  {
   "id": "iphone-15-seminovo",
@@ -1103,7 +1103,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 84216
+  "rank": 8400216
  },
  {
   "id": "iphone-15-plus-seminovo",
@@ -1134,7 +1134,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 84217
+  "rank": 8400217
  },
  {
   "id": "iphone-15-pro-seminovo",
@@ -1165,7 +1165,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 84219
+  "rank": 8400219
  },
  {
   "id": "iphone-15-pro-max-seminovo",
@@ -1196,7 +1196,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 84223
+  "rank": 8400223
  },
  {
   "id": "iphone-14-lacrado",
@@ -1221,7 +1221,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 85019
+  "rank": 8500019
  },
  {
   "id": "iphone-14-plus-lacrado",
@@ -1246,7 +1246,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 85020
+  "rank": 8500020
  },
  {
   "id": "iphone-14-cpo",
@@ -1283,7 +1283,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 85118
+  "rank": 8500118
  },
  {
   "id": "iphone-14-plus-cpo",
@@ -1308,7 +1308,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 85120
+  "rank": 8500120
  },
  {
   "id": "iphone-14-pro-cpo",
@@ -1345,7 +1345,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 85121
+  "rank": 8500121
  },
  {
   "id": "iphone-14-pro-max-cpo",
@@ -1370,7 +1370,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 85122
+  "rank": 8500122
  },
  {
   "id": "iphone-14-seminovo",
@@ -1401,7 +1401,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 85213
+  "rank": 8500213
  },
  {
   "id": "iphone-14-plus-seminovo",
@@ -1432,7 +1432,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 85214
+  "rank": 8500214
  },
  {
   "id": "iphone-14-pro-seminovo",
@@ -1463,7 +1463,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 85218
+  "rank": 8500218
  },
  {
   "id": "iphone-14-pro-max-seminovo",
@@ -1494,7 +1494,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 85219
+  "rank": 8500219
  },
  {
   "id": "iphone-13-lacrado",
@@ -1519,7 +1519,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 86019
+  "rank": 8600019
  },
  {
   "id": "iphone-13-pro-max-lacrado",
@@ -1544,7 +1544,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 86020
+  "rank": 8600020
  },
  {
   "id": "iphone-13-cpo",
@@ -1581,7 +1581,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 86117
+  "rank": 8600117
  },
  {
   "id": "iphone-13-pro-cpo",
@@ -1612,7 +1612,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 86118
+  "rank": 8600118
  },
  {
   "id": "iphone-13-pro-max-cpo",
@@ -1643,7 +1643,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 86121
+  "rank": 8600121
  },
  {
   "id": "iphone-13-seminovo",
@@ -1676,7 +1676,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 86210
+  "rank": 8600210
  },
  {
   "id": "iphone-13-pro-seminovo",
@@ -1707,7 +1707,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 86216
+  "rank": 8600216
  },
  {
   "id": "iphone-13-pro-max-seminovo",
@@ -1744,7 +1744,7 @@
    "256GB",
    "512GB"
   ],
-  "rank": 86217
+  "rank": 8600217
  },
  {
   "id": "iphone-se-2-seminovo",
@@ -1769,7 +1769,7 @@
   "arms": [
    "64GB"
   ],
-  "rank": 87204
+  "rank": 8700204
  },
  {
   "id": "iphone-12-seminovo",
@@ -1800,7 +1800,7 @@
    "64GB",
    "128GB"
   ],
-  "rank": 87210
+  "rank": 8700210
  },
  {
   "id": "iphone-12-pro-seminovo",
@@ -1831,7 +1831,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 87212
+  "rank": 8700212
  },
  {
   "id": "iphone-12-pro-max-seminovo",
@@ -1862,7 +1862,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 87213
+  "rank": 8700213
  },
  {
   "id": "iphone-11-seminovo",
@@ -1893,7 +1893,7 @@
    "64GB",
    "128GB"
   ],
-  "rank": 88206
+  "rank": 8800206
  },
  {
   "id": "iphone-11-pro-seminovo",
@@ -1924,7 +1924,7 @@
    "64GB",
    "256GB"
   ],
-  "rank": 88209
+  "rank": 8800209
  },
  {
   "id": "iphone-11-pro-max-seminovo",
@@ -1955,7 +1955,7 @@
    "64GB",
    "256GB"
   ],
-  "rank": 88209
+  "rank": 8800209
  },
  {
   "id": "iphone-16e-lacrado",
@@ -1986,7 +1986,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 99015
+  "rank": 9900015
  },
  {
   "id": "iphone-17e-lacrado",
@@ -2011,7 +2011,7 @@
   "arms": [
    "256GB"
   ],
-  "rank": 99025
+  "rank": 9900025
  },
  {
   "id": "iphone-air-lacrado",
@@ -2048,7 +2048,7 @@
    "512GB",
    "1TB"
   ],
-  "rank": 99032
+  "rank": 9900032
  },
  {
   "id": "iphone-16e-cpo",
@@ -2073,7 +2073,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 99119
+  "rank": 9900119
  },
  {
   "id": "iphone-xr-seminovo",
@@ -2098,7 +2098,7 @@
   "arms": [
    "128GB"
   ],
-  "rank": 99204
+  "rank": 9900204
  },
  {
   "id": "iphone-air-seminovo",
@@ -2123,207 +2123,7 @@
   "arms": [
    "256GB"
   ],
-  "rank": 99227
- },
- {
-  "id": "realme-note-70-lacrado",
-  "marca": "Realme",
-  "categoria": "Android",
-  "modelo": "Realme Note 70",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1090.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1200.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1090.0,
-  "precoMax": 1200.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1029005
- },
- {
-  "id": "redmi-note-9-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi Note 9",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "64GB",
-    "cor": "",
-    "preco": 600.0
-   }
-  ],
-  "fotos": {},
-  "preco": 600.0,
-  "precoMax": 600.0,
-  "arms": [
-   "64GB"
-  ],
-  "rank": 1080203
- },
- {
-  "id": "redmi-17-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi 17",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1750.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1750.0,
-  "precoMax": 1750.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1082008
- },
- {
-  "id": "redmi-note-17-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi Note 17",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1750.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2000.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1750.0,
-  "precoMax": 2000.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1082008
- },
- {
-  "id": "redmi-note-17-pro-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi Note 17 Pro",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [
-   "5G"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2700.0
-   }
-  ],
-  "fotos": {},
-  "preco": 2700.0,
-  "precoMax": 2700.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1082013
- },
- {
-  "id": "redmi-note-17-pro-max-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi Note 17 Pro Max",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [
-   "5G"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 3400.0
-   },
-   {
-    "arm": "512GB",
-    "cor": "",
-    "preco": 3400.0
-   }
-  ],
-  "fotos": {},
-  "preco": 3400.0,
-  "precoMax": 3400.0,
-  "arms": [
-   "256GB",
-   "512GB"
-  ],
-  "rank": 1082017
- },
- {
-  "id": "xiaomi-17-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Xiaomi 17",
-  "cond": "Lacrado",
-  "ram": "12GB RAM",
-  "tags": [
-   "5G",
-   "NFC"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "512GB",
-    "cor": "",
-    "preco": 6100.0
-   }
-  ],
-  "fotos": {},
-  "preco": 6100.0,
-  "precoMax": 6100.0,
-  "arms": [
-   "512GB"
-  ],
-  "rank": 1082030
+  "rank": 9900227
  },
  {
   "id": "xiaomi-17-ultra-lacrado",
@@ -2351,168 +2151,41 @@
   "arms": [
    "512GB"
   ],
-  "rank": 1082045
+  "rank": 10650000
  },
  {
-  "id": "redmi-15-lacrado",
+  "id": "poco-f9-ultra-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Redmi 15",
+  "modelo": "Poco F9 Ultra",
   "cond": "Lacrado",
-  "ram": "6GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1400.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1350.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1350.0,
-  "precoMax": 1400.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1084006
- },
- {
-  "id": "redmi-note-15-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi Note 15",
-  "cond": "Lacrado",
-  "ram": "6GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1600.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1800.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1600.0,
-  "precoMax": 1800.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1084008
- },
- {
-  "id": "redmi-note-15-pro-4g-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi Note 15 Pro 4G",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
+  "ram": "16GB RAM",
   "tags": [
+   "5G",
    "NFC"
   ],
   "obs": [],
   "cores": [],
   "variantes": [
    {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2300.0
-   },
-   {
     "arm": "512GB",
     "cor": "",
-    "preco": 2300.0
+    "preco": 6850.0
    }
   ],
   "fotos": {},
-  "preco": 2300.0,
-  "precoMax": 2300.0,
+  "preco": 6850.0,
+  "precoMax": 6850.0,
   "arms": [
-   "256GB",
    "512GB"
   ],
-  "rank": 1084011
+  "rank": 10720000
  },
  {
-  "id": "redmi-note-15-pro-lacrado",
+  "id": "xiaomi-17-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Redmi Note 15 Pro",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [
-   "5G"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2600.0
-   },
-   {
-    "arm": "512GB",
-    "cor": "",
-    "preco": 2650.0
-   }
-  ],
-  "fotos": {},
-  "preco": 2600.0,
-  "precoMax": 2650.0,
-  "arms": [
-   "256GB",
-   "512GB"
-  ],
-  "rank": 1084013
- },
- {
-  "id": "redmi-note-15-pro-plus-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi Note 15 Pro Plus",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [
-   "5G"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 3050.0
-   }
-  ],
-  "fotos": {},
-  "preco": 3050.0,
-  "precoMax": 3050.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1084015
- },
- {
-  "id": "realme-14-lacrado",
-  "marca": "Realme",
-  "categoria": "Android",
-  "modelo": "Realme 14",
+  "modelo": "Xiaomi 17",
   "cond": "Lacrado",
   "ram": "12GB RAM",
   "tags": [
@@ -2523,431 +2196,26 @@
   "cores": [],
   "variantes": [
    {
-    "arm": "256GB",
+    "arm": "512GB",
     "cor": "",
-    "preco": 2300.0
+    "preco": 6100.0
    }
   ],
   "fotos": {},
-  "preco": 2300.0,
-  "precoMax": 2300.0,
+  "preco": 6100.0,
+  "precoMax": 6100.0,
   "arms": [
-   "256GB"
+   "512GB"
   ],
-  "rank": 1085011
+  "rank": 10740000
  },
  {
-  "id": "realme-12-seminovo",
-  "marca": "Realme",
-  "categoria": "Android",
-  "modelo": "Realme 12",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [
-   "5G"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1000.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1000.0,
-  "precoMax": 1000.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1087205
- },
- {
-  "id": "redmi-10-prime-seminovo",
+  "id": "xiaomi-15t-pro-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Redmi 10 Prime",
-  "cond": "Seminovo",
-  "ram": "6GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 700.0
-   }
-  ],
-  "fotos": {},
-  "preco": 700.0,
-  "precoMax": 700.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 1089203
- },
- {
-  "id": "redmi-10-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi 10",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "64GB",
-    "cor": "",
-    "preco": 650.0
-   }
-  ],
-  "fotos": {},
-  "preco": 650.0,
-  "precoMax": 650.0,
-  "arms": [
-   "64GB"
-  ],
-  "rank": 1089203
- },
- {
-  "id": "realme-note-60x-lacrado",
-  "marca": "Realme",
-  "categoria": "Android",
-  "modelo": "Realme Note 60X",
+  "modelo": "Xiaomi 15T Pro",
   "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 900.0
-   }
-  ],
-  "fotos": {},
-  "preco": 900.0,
-  "precoMax": 900.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 1099004
- },
- {
-  "id": "redmi-a5-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi A5",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1150.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1150.0,
-  "precoMax": 1150.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 1099005
- },
- {
-  "id": "redmi-15c-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi 15C",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1150.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1200.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1150.0,
-  "precoMax": 1200.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1099005
- },
- {
-  "id": "galaxy-a07-lacrado",
-  "marca": "Samsung",
-  "categoria": "Android",
-  "modelo": "Galaxy A07",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1199.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1199.0,
-  "precoMax": 1199.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 1099005
- },
- {
-  "id": "poco-c85-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Poco C85",
-  "cond": "Lacrado",
-  "ram": "6GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1250.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1650.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1250.0,
-  "precoMax": 1650.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1099006
- },
- {
-  "id": "galaxy-a17-lacrado",
-  "marca": "Samsung",
-  "categoria": "Android",
-  "modelo": "Galaxy A17",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1300.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1300.0,
-  "precoMax": 1300.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 1099006
- },
- {
-  "id": "moto-g15-lacrado",
-  "marca": "Motorola",
-  "categoria": "Android",
-  "modelo": "Moto G15",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1250.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1250.0,
-  "precoMax": 1250.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099006
- },
- {
-  "id": "moto-g17-lacrado",
-  "marca": "Motorola",
-  "categoria": "Android",
-  "modelo": "Moto G17",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1500.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1550.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1500.0,
-  "precoMax": 1550.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1099007
- },
- {
-  "id": "poco-c95-pro-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Poco C95 Pro",
-  "cond": "Lacrado",
-  "ram": "6GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1650.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1900.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1650.0,
-  "precoMax": 1900.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1099008
- },
- {
-  "id": "poco-m8s-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Poco M8S",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [
-   "5G"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1800.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1800.0,
-  "precoMax": 1800.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099009
- },
- {
-  "id": "moto-g67-lacrado",
-  "marca": "Motorola",
-  "categoria": "Android",
-  "modelo": "Moto G67",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1900.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1900.0,
-  "precoMax": 1900.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099009
- },
- {
-  "id": "realme-c85-lacrado",
-  "marca": "Realme",
-  "categoria": "Android",
-  "modelo": "Realme C85",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [
-   "NFC"
-  ],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2000.0
-   }
-  ],
-  "fotos": {},
-  "preco": 2000.0,
-  "precoMax": 2000.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099010
- },
- {
-  "id": "poco-m8-pro-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Poco M8 Pro",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
+  "ram": "12GB RAM",
   "tags": [
    "5G",
    "NFC"
@@ -2956,61 +2224,24 @@
   "cores": [],
   "variantes": [
    {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2300.0
-   },
-   {
     "arm": "512GB",
     "cor": "",
-    "preco": 2650.0
+    "preco": 5600.0
    }
   ],
   "fotos": {},
-  "preco": 2300.0,
-  "precoMax": 2650.0,
+  "preco": 5600.0,
+  "precoMax": 5600.0,
   "arms": [
-   "256GB",
    "512GB"
   ],
-  "rank": 1099011
+  "rank": 10760000
  },
  {
-  "id": "poco-x8-pro-lacrado",
+  "id": "poco-f8-ultra-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Poco X8 Pro",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 3250.0
-   },
-   {
-    "arm": "512GB",
-    "cor": "",
-    "preco": 3000.0
-   }
-  ],
-  "fotos": {},
-  "preco": 3000.0,
-  "precoMax": 3250.0,
-  "arms": [
-   "256GB",
-   "512GB"
-  ],
-  "rank": 1099015
- },
- {
-  "id": "poco-x8-pro-max-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Poco X8 Pro Max",
+  "modelo": "Poco F8 Ultra",
   "cond": "Lacrado",
   "ram": "12GB RAM",
   "tags": [],
@@ -3020,22 +2251,44 @@
    {
     "arm": "256GB",
     "cor": "",
-    "preco": 3800.0
-   },
-   {
-    "arm": "512GB",
-    "cor": "",
-    "preco": 4300.0
+    "preco": 5500.0
    }
   ],
   "fotos": {},
-  "preco": 3800.0,
-  "precoMax": 4300.0,
+  "preco": 5500.0,
+  "precoMax": 5500.0,
   "arms": [
-   "256GB",
+   "256GB"
+  ],
+  "rank": 10760000
+ },
+ {
+  "id": "xiaomi-17t-pro-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Xiaomi 17T Pro",
+  "cond": "Lacrado",
+  "ram": "12GB RAM",
+  "tags": [
+   "5G",
+   "NFC"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "512GB",
+    "cor": "",
+    "preco": 5400.0
+   }
+  ],
+  "fotos": {},
+  "preco": 5400.0,
+  "precoMax": 5400.0,
+  "arms": [
    "512GB"
   ],
-  "rank": 1099019
+  "rank": 10760000
  },
  {
   "id": "poco-f8-pro-lacrado",
@@ -3069,13 +2322,13 @@
    "256GB",
    "512GB"
   ],
-  "rank": 1099022
+  "rank": 10790000
  },
  {
-  "id": "poco-f8-ultra-lacrado",
+  "id": "poco-x8-pro-max-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Poco F8 Ultra",
+  "modelo": "Poco X8 Pro Max",
   "cond": "Lacrado",
   "ram": "12GB RAM",
   "tags": [],
@@ -3085,22 +2338,246 @@
    {
     "arm": "256GB",
     "cor": "",
-    "preco": 5500.0
+    "preco": 3800.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "",
+    "preco": 4300.0
    }
   ],
   "fotos": {},
-  "preco": 5500.0,
-  "precoMax": 5500.0,
+  "preco": 3800.0,
+  "precoMax": 4300.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "rank": 10810000
+ },
+ {
+  "id": "redmi-note-17-pro-max-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi Note 17 Pro Max",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "5G"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 3400.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "",
+    "preco": 3400.0
+   }
+  ],
+  "fotos": {},
+  "preco": 3400.0,
+  "precoMax": 3400.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "rank": 10830000
+ },
+ {
+  "id": "redmi-note-15-pro-plus-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi Note 15 Pro Plus",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "5G"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 3050.0
+   }
+  ],
+  "fotos": {},
+  "preco": 3050.0,
+  "precoMax": 3050.0,
   "arms": [
    "256GB"
   ],
-  "rank": 1099027
+  "rank": 10840000
  },
  {
-  "id": "xiaomi-17t-pro-lacrado",
+  "id": "poco-x8-pro-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Xiaomi 17T Pro",
+  "modelo": "Poco X8 Pro",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 3250.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "",
+    "preco": 3000.0
+   }
+  ],
+  "fotos": {},
+  "preco": 3000.0,
+  "precoMax": 3250.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "rank": 10840000
+ },
+ {
+  "id": "redmi-note-15-pro-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi Note 15 Pro",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "5G"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2600.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "",
+    "preco": 2650.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2600.0,
+  "precoMax": 2650.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "rank": 10850000
+ },
+ {
+  "id": "redmi-note-17-pro-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi Note 17 Pro",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "5G"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2700.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2700.0,
+  "precoMax": 2700.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10850000
+ },
+ {
+  "id": "redmi-note-15-pro-4g-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi Note 15 Pro 4G",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "NFC"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2300.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "",
+    "preco": 2300.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2300.0,
+  "precoMax": 2300.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "rank": 10860000
+ },
+ {
+  "id": "poco-m8-pro-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Poco M8 Pro",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "5G",
+   "NFC"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2300.0
+   },
+   {
+    "arm": "512GB",
+    "cor": "",
+    "preco": 2650.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2300.0,
+  "precoMax": 2650.0,
+  "arms": [
+   "256GB",
+   "512GB"
+  ],
+  "rank": 10860000
+ },
+ {
+  "id": "realme-14-lacrado",
+  "marca": "Realme",
+  "categoria": "Android",
+  "modelo": "Realme 14",
   "cond": "Lacrado",
   "ram": "12GB RAM",
   "tags": [
@@ -3111,74 +2588,647 @@
   "cores": [],
   "variantes": [
    {
-    "arm": "512GB",
+    "arm": "256GB",
     "cor": "",
-    "preco": 5400.0
+    "preco": 2300.0
    }
   ],
   "fotos": {},
-  "preco": 5400.0,
-  "precoMax": 5400.0,
+  "preco": 2300.0,
+  "precoMax": 2300.0,
   "arms": [
-   "512GB"
+   "256GB"
   ],
-  "rank": 1099027
+  "rank": 10860000
  },
  {
-  "id": "xiaomi-15t-pro-lacrado",
+  "id": "realme-c85-lacrado",
+  "marca": "Realme",
+  "categoria": "Android",
+  "modelo": "Realme C85",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "NFC"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2000.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2000.0,
+  "precoMax": 2000.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10870000
+ },
+ {
+  "id": "moto-g67-lacrado",
+  "marca": "Motorola",
+  "categoria": "Android",
+  "modelo": "Moto G67",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1900.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1900.0,
+  "precoMax": 1900.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10870000
+ },
+ {
+  "id": "redmi-note-15-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Xiaomi 15T Pro",
+  "modelo": "Redmi Note 15",
   "cond": "Lacrado",
+  "ram": "6GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1600.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1800.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1600.0,
+  "precoMax": 1800.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10880000
+ },
+ {
+  "id": "poco-m8s-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Poco M8S",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [
+   "5G"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1800.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1800.0,
+  "precoMax": 1800.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10880000
+ },
+ {
+  "id": "redmi-17-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi 17",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1750.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1750.0,
+  "precoMax": 1750.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10880000
+ },
+ {
+  "id": "redmi-note-17-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi Note 17",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1750.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2000.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1750.0,
+  "precoMax": 2000.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10880000
+ },
+ {
+  "id": "poco-c95-pro-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Poco C95 Pro",
+  "cond": "Lacrado",
+  "ram": "6GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1650.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1900.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1650.0,
+  "precoMax": 1900.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10880000
+ },
+ {
+  "id": "redmi-15-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi 15",
+  "cond": "Lacrado",
+  "ram": "6GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1400.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1350.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1350.0,
+  "precoMax": 1400.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10890000
+ },
+ {
+  "id": "poco-c85-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Poco C85",
+  "cond": "Lacrado",
+  "ram": "6GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1250.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1650.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1250.0,
+  "precoMax": 1650.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10890000
+ },
+ {
+  "id": "galaxy-a17-lacrado",
+  "marca": "Samsung",
+  "categoria": "Android",
+  "modelo": "Galaxy A17",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1300.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1300.0,
+  "precoMax": 1300.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 10890000
+ },
+ {
+  "id": "moto-g15-lacrado",
+  "marca": "Motorola",
+  "categoria": "Android",
+  "modelo": "Moto G15",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1250.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1250.0,
+  "precoMax": 1250.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10890000
+ },
+ {
+  "id": "moto-g17-lacrado",
+  "marca": "Motorola",
+  "categoria": "Android",
+  "modelo": "Moto G17",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1500.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1550.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1500.0,
+  "precoMax": 1550.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10890000
+ },
+ {
+  "id": "poco-f3-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Poco F3",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1400.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1400.0,
+  "precoMax": 1400.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 10890200
+ },
+ {
+  "id": "redmi-a5-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi A5",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1150.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1150.0,
+  "precoMax": 1150.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 10900000
+ },
+ {
+  "id": "redmi-15c-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi 15C",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1150.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1200.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1150.0,
+  "precoMax": 1200.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10900000
+ },
+ {
+  "id": "galaxy-a07-lacrado",
+  "marca": "Samsung",
+  "categoria": "Android",
+  "modelo": "Galaxy A07",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1199.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1199.0,
+  "precoMax": 1199.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 10900000
+ },
+ {
+  "id": "realme-note-60x-lacrado",
+  "marca": "Realme",
+  "categoria": "Android",
+  "modelo": "Realme Note 60X",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 900.0
+   }
+  ],
+  "fotos": {},
+  "preco": 900.0,
+  "precoMax": 900.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 10900000
+ },
+ {
+  "id": "realme-note-70-lacrado",
+  "marca": "Realme",
+  "categoria": "Android",
+  "modelo": "Realme Note 70",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1090.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1200.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1090.0,
+  "precoMax": 1200.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 10900000
+ },
+ {
+  "id": "realme-12-seminovo",
+  "marca": "Realme",
+  "categoria": "Android",
+  "modelo": "Realme 12",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [
+   "5G"
+  ],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1000.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1000.0,
+  "precoMax": 1000.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10900200
+ },
+ {
+  "id": "poco-f5-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Poco F5",
+  "cond": "Seminovo",
   "ram": "12GB RAM",
-  "tags": [
-   "5G",
-   "NFC"
-  ],
+  "tags": [],
   "obs": [],
   "cores": [],
   "variantes": [
    {
-    "arm": "512GB",
+    "arm": "256GB",
     "cor": "",
-    "preco": 5600.0
+    "preco": 1200.0
    }
   ],
   "fotos": {},
-  "preco": 5600.0,
-  "precoMax": 5600.0,
+  "preco": 1200.0,
+  "precoMax": 1200.0,
   "arms": [
-   "512GB"
+   "256GB"
   ],
-  "rank": 1099028
+  "rank": 10900200
  },
  {
-  "id": "poco-f9-ultra-lacrado",
+  "id": "xiaomi-10t-pro-seminovo",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Poco F9 Ultra",
-  "cond": "Lacrado",
-  "ram": "16GB RAM",
-  "tags": [
-   "5G",
-   "NFC"
-  ],
+  "modelo": "Xiaomi 10T Pro",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [],
   "obs": [],
   "cores": [],
   "variantes": [
    {
-    "arm": "512GB",
+    "arm": "256GB",
     "cor": "",
-    "preco": 6850.0
+    "preco": 1000.0
    }
   ],
   "fotos": {},
-  "preco": 6850.0,
-  "precoMax": 6850.0,
+  "preco": 1000.0,
+  "precoMax": 1000.0,
   "arms": [
-   "512GB"
+   "256GB"
   ],
-  "rank": 1099034
+  "rank": 10900200
+ },
+ {
+  "id": "poco-x4-pro-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Poco X4 Pro",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1000.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1000.0,
+  "precoMax": 1000.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10900200
+ },
+ {
+  "id": "x5-pro-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "X5 Pro",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1000.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1000.0,
+  "precoMax": 1000.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10900200
  },
  {
   "id": "poco-m3-seminovo",
@@ -3203,7 +3253,32 @@
   "arms": [
    "64GB"
   ],
-  "rank": 1099203
+  "rank": 10910200
+ },
+ {
+  "id": "redmi-note-9-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi Note 9",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "64GB",
+    "cor": "",
+    "preco": 600.0
+   }
+  ],
+  "fotos": {},
+  "preco": 600.0,
+  "precoMax": 600.0,
+  "arms": [
+   "64GB"
+  ],
+  "rank": 10910200
  },
  {
   "id": "galaxy-m21s-seminovo",
@@ -3228,82 +3303,7 @@
   "arms": [
    "64GB"
   ],
-  "rank": 1099203
- },
- {
-  "id": "redmi-10c-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi 10C",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 650.0
-   }
-  ],
-  "fotos": {},
-  "preco": 650.0,
-  "precoMax": 650.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 1099203
- },
- {
-  "id": "redmi-14c-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi 14C",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 600.0
-   }
-  ],
-  "fotos": {},
-  "preco": 600.0,
-  "precoMax": 600.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099203
- },
- {
-  "id": "redmi-15c-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Redmi 15C",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 700.0
-   }
-  ],
-  "fotos": {},
-  "preco": 700.0,
-  "precoMax": 700.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099203
+  "rank": 10910200
  },
  {
   "id": "moto-g34-seminovo",
@@ -3330,13 +3330,38 @@
   "arms": [
    "128GB"
   ],
-  "rank": 1099204
+  "rank": 10910200
  },
  {
-  "id": "xiaomi-10t-pro-seminovo",
+  "id": "redmi-10-prime-seminovo",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Xiaomi 10T Pro",
+  "modelo": "Redmi 10 Prime",
+  "cond": "Seminovo",
+  "ram": "6GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 700.0
+   }
+  ],
+  "fotos": {},
+  "preco": 700.0,
+  "precoMax": 700.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 10910200
+ },
+ {
+  "id": "redmi-10-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi 10",
   "cond": "Seminovo",
   "ram": "",
   "tags": [],
@@ -3344,99 +3369,24 @@
   "cores": [],
   "variantes": [
    {
-    "arm": "256GB",
+    "arm": "64GB",
     "cor": "",
-    "preco": 1000.0
+    "preco": 650.0
    }
   ],
   "fotos": {},
-  "preco": 1000.0,
-  "precoMax": 1000.0,
+  "preco": 650.0,
+  "precoMax": 650.0,
   "arms": [
-   "256GB"
+   "64GB"
   ],
-  "rank": 1099205
+  "rank": 10910200
  },
  {
-  "id": "poco-x4-pro-seminovo",
+  "id": "redmi-10c-seminovo",
   "marca": "Xiaomi",
   "categoria": "Android",
-  "modelo": "Poco X4 Pro",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1000.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1000.0,
-  "precoMax": 1000.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099205
- },
- {
-  "id": "x5-pro-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "X5 Pro",
-  "cond": "Seminovo",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1000.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1000.0,
-  "precoMax": 1000.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099205
- },
- {
-  "id": "poco-f5-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Poco F5",
-  "cond": "Seminovo",
-  "ram": "12GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1200.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1200.0,
-  "precoMax": 1200.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1099206
- },
- {
-  "id": "poco-f3-seminovo",
-  "marca": "Xiaomi",
-  "categoria": "Android",
-  "modelo": "Poco F3",
+  "modelo": "Redmi 10C",
   "cond": "Seminovo",
   "ram": "",
   "tags": [],
@@ -3446,16 +3396,116 @@
    {
     "arm": "128GB",
     "cor": "",
-    "preco": 1400.0
+    "preco": 650.0
    }
   ],
   "fotos": {},
-  "preco": 1400.0,
-  "precoMax": 1400.0,
+  "preco": 650.0,
+  "precoMax": 650.0,
   "arms": [
    "128GB"
   ],
-  "rank": 1099207
+  "rank": 10910200
+ },
+ {
+  "id": "redmi-14c-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi 14C",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 600.0
+   }
+  ],
+  "fotos": {},
+  "preco": 600.0,
+  "precoMax": 600.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10910200
+ },
+ {
+  "id": "redmi-15c-seminovo",
+  "marca": "Xiaomi",
+  "categoria": "Android",
+  "modelo": "Redmi 15C",
+  "cond": "Seminovo",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 700.0
+   }
+  ],
+  "fotos": {},
+  "preco": 700.0,
+  "precoMax": 700.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 10910200
+ },
+ {
+  "id": "ipad-air-m4-11-lacrado",
+  "marca": "Apple",
+  "categoria": "iPad",
+  "modelo": "iPad Air M4 11”",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "",
+    "cor": "",
+    "preco": 6200.0
+   }
+  ],
+  "fotos": {},
+  "preco": 6200.0,
+  "precoMax": 6200.0,
+  "arms": [
+   ""
+  ],
+  "rank": 20740000
+ },
+ {
+  "id": "ipad-air-m2-11-lacrado",
+  "marca": "Apple",
+  "categoria": "iPad",
+  "modelo": "iPad Air M2 11”",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 4900.0
+   }
+  ],
+  "fotos": {},
+  "preco": 4900.0,
+  "precoMax": 4900.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 20780000
  },
  {
   "id": "ipad-11-lacrado",
@@ -3486,57 +3536,7 @@
    "128GB",
    "256GB"
   ],
-  "rank": 2088021
- },
- {
-  "id": "ipad-air-m2-11-lacrado",
-  "marca": "Apple",
-  "categoria": "iPad",
-  "modelo": "iPad Air M2 11”",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 4900.0
-   }
-  ],
-  "fotos": {},
-  "preco": 4900.0,
-  "precoMax": 4900.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 2088024
- },
- {
-  "id": "ipad-air-m4-11-lacrado",
-  "marca": "Apple",
-  "categoria": "iPad",
-  "modelo": "iPad Air M4 11”",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "",
-    "cor": "",
-    "preco": 6200.0
-   }
-  ],
-  "fotos": {},
-  "preco": 6200.0,
-  "precoMax": 6200.0,
-  "arms": [
-   ""
-  ],
-  "rank": 2088031
+  "rank": 20800000
  },
  {
   "id": "ipad-10-lacrado",
@@ -3561,107 +3561,7 @@
   "arms": [
    "256GB"
   ],
-  "rank": 2089015
- },
- {
-  "id": "redmi-pad-se-8-7-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Tablet",
-  "modelo": "Redmi Pad SE 8.7",
-  "cond": "Lacrado",
-  "ram": "4GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1400.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1400.0,
-  "precoMax": 1400.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 3081007
- },
- {
-  "id": "xiaomi-pad-7-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Tablet",
-  "modelo": "Xiaomi Pad 7",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2650.0
-   }
-  ],
-  "fotos": {},
-  "preco": 2650.0,
-  "precoMax": 2650.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 3082013
- },
- {
-  "id": "redmi-pad-2-11-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Tablet",
-  "modelo": "Redmi Pad 2 11”",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1700.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1700.0,
-  "precoMax": 1700.0,
-  "arms": [
-   "128GB"
-  ],
-  "rank": 3087008
- },
- {
-  "id": "redmi-pad-2-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Tablet",
-  "modelo": "Redmi Pad 2",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1900.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1900.0,
-  "precoMax": 1900.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 3087009
+  "rank": 20840000
  },
  {
   "id": "redmi-pad-pro-2-lacrado",
@@ -3686,32 +3586,7 @@
   "arms": [
    "256GB"
   ],
-  "rank": 3087012
- },
- {
-  "id": "poco-pad-m1-lacrado",
-  "marca": "Xiaomi",
-  "categoria": "Tablet",
-  "modelo": "Poco Pad M1",
-  "cond": "Lacrado",
-  "ram": "8GB RAM",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 2450.0
-   }
-  ],
-  "fotos": {},
-  "preco": 2450.0,
-  "precoMax": 2450.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 3099012
+  "rank": 30850000
  },
  {
   "id": "poco-pad-x1-lacrado",
@@ -3736,13 +3611,88 @@
   "arms": [
    "512GB"
   ],
-  "rank": 3099014
+  "rank": 30850000
  },
  {
-  "id": "apple-watch-se-3-lacrado",
-  "marca": "Apple",
-  "categoria": "Apple Watch",
-  "modelo": "Apple Watch SE 3",
+  "id": "xiaomi-pad-7-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Tablet",
+  "modelo": "Xiaomi Pad 7",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2650.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2650.0,
+  "precoMax": 2650.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 30850000
+ },
+ {
+  "id": "poco-pad-m1-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Tablet",
+  "modelo": "Poco Pad M1",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 2450.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2450.0,
+  "precoMax": 2450.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 30860000
+ },
+ {
+  "id": "redmi-pad-2-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Tablet",
+  "modelo": "Redmi Pad 2",
+  "cond": "Lacrado",
+  "ram": "8GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1900.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1900.0,
+  "precoMax": 1900.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 30870000
+ },
+ {
+  "id": "redmi-pad-2-11-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Tablet",
+  "modelo": "Redmi Pad 2 11”",
   "cond": "Lacrado",
   "ram": "",
   "tags": [],
@@ -3750,24 +3700,43 @@
   "cores": [],
   "variantes": [
    {
-    "arm": "40mm",
+    "arm": "128GB",
     "cor": "",
-    "preco": 2500.0
-   },
-   {
-    "arm": "44mm",
-    "cor": "",
-    "preco": 2700.0
+    "preco": 1700.0
    }
   ],
   "fotos": {},
-  "preco": 2500.0,
-  "precoMax": 2700.0,
+  "preco": 1700.0,
+  "precoMax": 1700.0,
   "arms": [
-   "40mm",
-   "44mm"
+   "128GB"
   ],
-  "rank": 4086012
+  "rank": 30880000
+ },
+ {
+  "id": "redmi-pad-se-8-7-lacrado",
+  "marca": "Xiaomi",
+  "categoria": "Tablet",
+  "modelo": "Redmi Pad SE 8.7",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1400.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1400.0,
+  "precoMax": 1400.0,
+  "arms": [
+   "128GB"
+  ],
+  "rank": 30890000
  },
  {
   "id": "apple-watch-ultra-3-lacrado",
@@ -3794,7 +3763,7 @@
   "arms": [
    ""
   ],
-  "rank": 4086026
+  "rank": 40770000
  },
  {
   "id": "apple-watch-11-lacrado",
@@ -3825,7 +3794,7 @@
    "42mm",
    "46mm"
   ],
-  "rank": 4088017
+  "rank": 40830000
  },
  {
   "id": "apple-watch-10-lacrado",
@@ -3850,7 +3819,38 @@
   "arms": [
    "46mm"
   ],
-  "rank": 4089016
+  "rank": 40830000
+ },
+ {
+  "id": "apple-watch-se-3-lacrado",
+  "marca": "Apple",
+  "categoria": "Apple Watch",
+  "modelo": "Apple Watch SE 3",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "40mm",
+    "cor": "",
+    "preco": 2500.0
+   },
+   {
+    "arm": "44mm",
+    "cor": "",
+    "preco": 2700.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2500.0,
+  "precoMax": 2700.0,
+  "arms": [
+   "40mm",
+   "44mm"
+  ],
+  "rank": 40850000
  },
  {
   "id": "apple-watch-se-seminovo",
@@ -3875,32 +3875,7 @@
   "arms": [
    "40mm"
   ],
-  "rank": 4099206
- },
- {
-  "id": "macbook-neo-lacrado",
-  "marca": "Apple",
-  "categoria": "Mac",
-  "modelo": "MacBook Neo",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 6300.0
-   }
-  ],
-  "fotos": {},
-  "preco": 6300.0,
-  "precoMax": 6300.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 5099031
+  "rank": 40890200
  },
  {
   "id": "macbook-air-m5-lacrado",
@@ -3925,7 +3900,32 @@
   "arms": [
    "512GB"
   ],
-  "rank": 5099047
+  "rank": 50640000
+ },
+ {
+  "id": "macbook-neo-lacrado",
+  "marca": "Apple",
+  "categoria": "Mac",
+  "modelo": "MacBook Neo",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 6300.0
+   }
+  ],
+  "fotos": {},
+  "preco": 6300.0,
+  "precoMax": 6300.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 50740000
  },
  {
   "id": "jbl-boombox-4-lacrado",
@@ -3950,57 +3950,7 @@
   "arms": [
    ""
   ],
-  "rank": 6085016
- },
- {
-  "id": "jbl-encore-2-sem-microfone-lacrado",
-  "marca": "JBL",
-  "categoria": "Som",
-  "modelo": "JBL Encore 2 Sem Microfone",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "",
-    "cor": "",
-    "preco": 1999.99
-   }
-  ],
-  "fotos": {},
-  "preco": 1999.99,
-  "precoMax": 1999.99,
-  "arms": [
-   ""
-  ],
-  "rank": 6087009
- },
- {
-  "id": "jbl-encore-2-com-microfone-lacrado",
-  "marca": "JBL",
-  "categoria": "Som",
-  "modelo": "JBL Encore 2 Com Microfone",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "",
-    "cor": "",
-    "preco": 2699.0
-   }
-  ],
-  "fotos": {},
-  "preco": 2699.0,
-  "precoMax": 2699.0,
-  "arms": [
-   ""
-  ],
-  "rank": 6087013
+  "rank": 60830000
  },
  {
   "id": "jbl-partybox-120-club-lacrado",
@@ -4025,6 +3975,56 @@
   "arms": [
    ""
   ],
-  "rank": 6099012
+  "rank": 60850000
+ },
+ {
+  "id": "jbl-encore-2-com-microfone-lacrado",
+  "marca": "JBL",
+  "categoria": "Som",
+  "modelo": "JBL Encore 2 Com Microfone",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "",
+    "cor": "",
+    "preco": 2699.0
+   }
+  ],
+  "fotos": {},
+  "preco": 2699.0,
+  "precoMax": 2699.0,
+  "arms": [
+   ""
+  ],
+  "rank": 60850000
+ },
+ {
+  "id": "jbl-encore-2-sem-microfone-lacrado",
+  "marca": "JBL",
+  "categoria": "Som",
+  "modelo": "JBL Encore 2 Sem Microfone",
+  "cond": "Lacrado",
+  "ram": "",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "",
+    "cor": "",
+    "preco": 1999.99
+   }
+  ],
+  "fotos": {},
+  "preco": 1999.99,
+  "precoMax": 1999.99,
+  "arms": [
+   ""
+  ],
+  "rank": 60870000
  }
 ]

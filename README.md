@@ -44,6 +44,10 @@ no fim do arquivo. Cada aparelho é um registro assim:
           "principal":"img/iphone-18-pro-burgundy.webp"}}
 ```
 
+- `fam` é a bolinha em que o aparelho aparece: marca para os Android
+  (Xiaomi, Motorola, Samsung, Realme) e categoria para o resto (iPhone,
+  iPad, Tablets, Watch, Mac, JBL). A foto da bolinha é a do aparelho mais
+  relevante daquela família; a ordem está em `ORDEM_FAM`, no montador.
 - `cond` é `Lacrado`, `Seminovo` ou `CPO`. A vitrine mostra "Novo" para
   `Lacrado` e separa a grade em blocos por condição.
 - `variantes` é o cruzamento de capacidade e cor, cada combinação com o seu

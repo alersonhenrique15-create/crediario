@@ -197,14 +197,24 @@ def main(entrada, saida):
     CATW = {"iPhone":0,"Android":1,"iPad":2,"Tablet":3,"Apple Watch":4,"Mac":5,"Som":6}
     CONDW = {"Lacrado":0,"CPO":1,"Seminovo":2}
     def rank(c):
-        m = re.search(r"\b(\d{1,2})\b", c["modelo"])
-        ger = float(m.group(1)) if m else 0.0
-        if ger and ger < 10: ger += 10          # Poco F8, Mi 17... ficam na mesma escala
-        if "Duo" in c["modelo"]: ger = 17.5     # entra depois do 18, antes do 17
-        return (CATW.get(c["categoria"], 9) * 1000000
-                + int((99 - ger) * 1000)
+        """iPhone se ordena por geração; o resto, do mais caro para o mais barato.
+        Em Android o número do nome não é geração — Poco C85 e Realme Note 70
+        furavam a fila na frente dos topo de linha."""
+        if c["categoria"] == "iPhone":
+            m = re.search(r"\b(\d{1,2})\b", c["modelo"])
+            ger = float(m.group(1)) if m else 0.0
+            if "Duo" in c["modelo"]: ger = 17.5
+            elif ger and ger < 10: ger += 10          # SE 2, XR e afins no fim
+            bloco = int((99 - ger) * 10)
+            resto = min(int(c["preco"] / 200), 99)
+        else:
+            bloco = min(int((30000 - c["preco"]) / 320), 990)
+            resto = 0
+        return (CATW.get(c["categoria"], 9) * 10000000
+                + bloco * 10000
                 + CONDW.get(c["cond"], 3) * 100
-                + min(int(c["preco"] / 200), 99))
+                + resto)
+
     for c in cards.values(): c["rank"] = rank(c)
     out = sorted(cards.values(), key=lambda c: c["rank"])
     json.dump(out, open(saida,"w",encoding="utf-8"), ensure_ascii=False, indent=1)
