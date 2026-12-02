@@ -47,7 +47,7 @@ def parse(it):
 
     # armazenamento: 512GB, 1TB, 256/8GB, 512G
     arm = ""
-    m = re.search(r"\b(\d{3,4})\s*/\s*(\d{1,2})\s*(?:GB|R)\b", up)   # 512/12GB
+    m = re.search(r"\b(\d{3,4})\s*(?:GB)?\s*/\s*(\d{1,2})\s*(?:GB|R)?\b", up)   # 512/12GB, 256GB/4
     if m:
         arm, ram0 = m.group(1)+"GB", m.group(2)+"GB RAM"
         up = up.replace(m.group(0), " ")

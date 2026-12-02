@@ -2509,87 +2509,6 @@
   "rank": 1084015
  },
  {
-  "id": "moto-g15-4-lacrado",
-  "marca": "Motorola",
-  "categoria": "Android",
-  "modelo": "Moto G15 4",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1250.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1250.0,
-  "precoMax": 1250.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1085006
- },
- {
-  "id": "moto-g17-4-lacrado",
-  "marca": "Motorola",
-  "categoria": "Android",
-  "modelo": "Moto G17 4",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "128GB",
-    "cor": "",
-    "preco": 1500.0
-   },
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1550.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1500.0,
-  "precoMax": 1550.0,
-  "arms": [
-   "128GB",
-   "256GB"
-  ],
-  "rank": 1085007
- },
- {
-  "id": "moto-g67-4-lacrado",
-  "marca": "Motorola",
-  "categoria": "Android",
-  "modelo": "Moto G67 4",
-  "cond": "Lacrado",
-  "ram": "",
-  "tags": [],
-  "obs": [],
-  "cores": [],
-  "variantes": [
-   {
-    "arm": "256GB",
-    "cor": "",
-    "preco": 1900.0
-   }
-  ],
-  "fotos": {},
-  "preco": 1900.0,
-  "precoMax": 1900.0,
-  "arms": [
-   "256GB"
-  ],
-  "rank": 1085009
- },
- {
   "id": "realme-14-lacrado",
   "marca": "Realme",
   "categoria": "Android",
@@ -2857,6 +2776,62 @@
   "rank": 1099006
  },
  {
+  "id": "moto-g15-lacrado",
+  "marca": "Motorola",
+  "categoria": "Android",
+  "modelo": "Moto G15",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1250.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1250.0,
+  "precoMax": 1250.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 1099006
+ },
+ {
+  "id": "moto-g17-lacrado",
+  "marca": "Motorola",
+  "categoria": "Android",
+  "modelo": "Moto G17",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "128GB",
+    "cor": "",
+    "preco": 1500.0
+   },
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1550.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1500.0,
+  "precoMax": 1550.0,
+  "arms": [
+   "128GB",
+   "256GB"
+  ],
+  "rank": 1099007
+ },
+ {
   "id": "poco-c95-pro-lacrado",
   "marca": "Xiaomi",
   "categoria": "Android",
@@ -2909,6 +2884,31 @@
   "fotos": {},
   "preco": 1800.0,
   "precoMax": 1800.0,
+  "arms": [
+   "256GB"
+  ],
+  "rank": 1099009
+ },
+ {
+  "id": "moto-g67-lacrado",
+  "marca": "Motorola",
+  "categoria": "Android",
+  "modelo": "Moto G67",
+  "cond": "Lacrado",
+  "ram": "4GB RAM",
+  "tags": [],
+  "obs": [],
+  "cores": [],
+  "variantes": [
+   {
+    "arm": "256GB",
+    "cor": "",
+    "preco": 1900.0
+   }
+  ],
+  "fotos": {},
+  "preco": 1900.0,
+  "precoMax": 1900.0,
   "arms": [
    "256GB"
   ],

@@ -11,6 +11,7 @@ publicar no GitHub Pages.
 | `img/` | Fotos oficiais dos aparelhos (`lin-*` são as fotos de família) |
 | `ferramentas-catalogo.py` | Converte a planilha do Avalia em `produtos.json` |
 | `ferramentas-precos.py` | Troca os preços pela tabela publicada no Avalia |
+| `ferramentas-fotos-xiaomi.py` | Busca o render oficial de cada Xiaomi no mi.com |
 
 A vitrine leva para a ficha já preenchida: o botão **Comprar no crediário**
 abre `index.html?prod=iPhone%2018%20Pro%20256GB&valor=8600`.
@@ -50,6 +51,8 @@ no fim do arquivo. Cada aparelho é um registro assim:
 - `assinatura` é a cor de lançamento do modelo: é ela que o card mostra na
   foto e a que vem escolhida quando a ficha abre. A lista fica em
   `ferramentas-catalogo.py`, em `ASSINATURA`.
+- `img/_lineups.json` liga modelo a foto de capa, para os aparelhos que não
+  têm foto por cor (Android, iPad, Watch e iPhone fora de linha).
 - `fotos` tem uma lista de ângulos por cor: `img/<modelo>-<cor>.webp` é a
   capa, `-2` e `-3` são os outros ângulos. Na ficha eles viram miniaturas.
 - Sem foto, o card desenha a silhueta do aparelho na cor informada.
