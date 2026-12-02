@@ -147,6 +147,32 @@ def main(entrada, saida):
             if p["cor"] not in nomes:
                 c["cores"].append(dict(nome=titulo(p["cor"]).capitalize(),
                                        hex=CORES[p["cor"]], preco=p["preco"]))
+    # ---- um card por MODELO + CONDIÇÃO; armazenamentos viram opções dentro ----
+    ORDEM_ARM = lambda a: (0 if not a else
+        (int(re.sub(r"\D","",a) or 0) * (1024 if a.endswith("TB") else 1)))
+    grupos = {}
+    for c in cards.values():
+        k = (c["modelo"], c["cond"])
+        g = grupos.setdefault(k, dict(
+            id=slug(c["modelo"] + "-" + c["cond"]), marca=c["marca"],
+            categoria=c["categoria"], modelo=c["modelo"], cond=c["cond"],
+            ram=c["ram"], tags=[], obs=[], cores=[], opcoes=[], fotos={}))
+        g["opcoes"].append(dict(arm=c["arm"], preco=c["preco"],
+                                cores=[x["nome"] for x in c["cores"]]))
+        if c["ram"] and not g["ram"]: g["ram"] = c["ram"]
+        for t in c["tags"]:
+            if t not in g["tags"]: g["tags"].append(t)
+        for o in c["obs"]:
+            if o not in g["obs"]: g["obs"].append(o)
+        for cor in c["cores"]:
+            if cor["nome"] not in [x["nome"] for x in g["cores"]]: g["cores"].append(cor)
+    cards = {}
+    for k, g in grupos.items():
+        g["opcoes"].sort(key=lambda o: ORDEM_ARM(o["arm"]))
+        g["preco"] = min(o["preco"] for o in g["opcoes"])
+        g["precoMax"] = max(o["preco"] for o in g["opcoes"])
+        cards[k] = g
+
     CATW = {"iPhone":0,"Android":1,"iPad":2,"Tablet":3,"Apple Watch":4,"Mac":5,"Som":6}
     CONDW = {"Lacrado":0,"CPO":1,"Seminovo":2}
     def rank(c):
