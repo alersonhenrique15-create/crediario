@@ -197,28 +197,54 @@ function desenharResultado(r) {
 }
 
 /* ---------- CPF ja conhecido ---------- */
-var tCpf;
+var tCpf, ultimoCpf = "";
 $("f_cpf").addEventListener("input", function () {
   clearTimeout(tCpf);
   var cpf = C.digitos(this.value);
+  if (cpf === ultimoCpf) return;            /* nao consulta o mesmo CPF duas vezes */
+  ultimoCpf = "";
   $("achadoCpf").hidden = true;
   if (cpf.length !== 11 || !C.cpfValido(cpf)) return;
+  ultimoCpf = cpf;
   tCpf = setTimeout(function () {
     Loja.historicoCpf(cpf).then(function (h) {
-      hist = h;
-      if (!h || !h.fichas) {
-        $("achadoCpf").className = "achado";
-        $("achadoCpf").innerHTML = "<b>Cliente novo aqui.</b> Primeira compra tem teto menor — é a regra que segura o prejuízo.";
-      } else {
-        var bom = h.aprovadas > 0 && !h.recusadas;
-        $("achadoCpf").className = "achado" + (bom ? " bom" : h.recusadas ? " ruim" : "");
-        $("achadoCpf").innerHTML = "<b>Esse CPF já tem " + h.fichas + " ficha" + (h.fichas > 1 ? "s" : "") +
-          " aqui</b>" + (h.nome ? " (" + h.nome + ")" : "") + ": " + h.aprovadas + " aprovada" +
-          (h.aprovadas === 1 ? "" : "s") + ", " + h.recusadas + " recusada" + (h.recusadas === 1 ? "" : "s") +
-          (h.ultima ? ". Última em " + C.dataHora(h.ultima) : "") + ".";
-        if (h.nome && !$("f_nome").value) $("f_nome").value = h.nome;
+      hist = h || {};
+      var c = hist.cliente, partes = [], classe = "achado";
+
+      /* cadastro que ja existe no sistema da loja: preenche o que estiver vazio */
+      if (c) {
+        if (c.nome && !$("f_nome").value) $("f_nome").value = c.nome;
+        if (c.telefone && !C.digitos($("f_fone").value)) $("f_fone").value = C.mascFone(c.telefone);
+        if (c.nascimento && !$("f_nasc").value) {
+          var d = String(c.nascimento).slice(0, 10).split("-");
+          if (d.length === 3) $("f_nasc").value = d[2] + "/" + d[1] + "/" + d[0];
+        }
+        if (!$("f_end").value) {
+          $("f_end").value = [c.endereco, c.cidade, c.estado].filter(Boolean).join(", ");
+        }
+        partes.push("<b>Já é cliente da loja: " + c.nome + ".</b> Preenchi o que estava no cadastro — " +
+                    "confira tudo com o documento na mão.");
+        classe = "achado bom";
       }
+
+      /* o que esse CPF ja fez de crediario aqui */
+      if (hist.fichas) {
+        partes.push("Já passou por aqui " + hist.fichas + " vez" + (hist.fichas > 1 ? "es" : "") +
+          " no crediário: " + hist.aprovadas + " aprovada" + (hist.aprovadas === 1 ? "" : "s") +
+          ", " + hist.recusadas + " recusada" + (hist.recusadas === 1 ? "" : "s") +
+          (hist.abertas ? ", " + hist.abertas + " em aberto" : "") +
+          (hist.ultima ? " (última em " + C.dataHora(hist.ultima) + ")" : "") + ".");
+        if (hist.recusadas) classe = "achado ruim";
+      } else if (!c) {
+        partes.push("<b>Cliente novo aqui.</b> Primeira compra tem teto menor — é a regra que segura o prejuízo.");
+      } else {
+        partes.push("Nunca fez crediário com a gente: para a análise, conta como primeira compra.");
+      }
+
+      $("achadoCpf").className = classe;
+      $("achadoCpf").innerHTML = partes.join(" ");
       $("achadoCpf").hidden = false;
+      avaliar();
     }).catch(function () {});
   }, 400);
 });

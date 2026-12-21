@@ -1,0 +1,3 @@
+# dados de cliente NUNCA entram no repositorio (ele e publico)
+*.csv
+clientes*.json

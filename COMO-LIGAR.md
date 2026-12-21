@@ -42,6 +42,25 @@ Menu **Authentication → Users → Add user → Create new user**. Marque
 3. Clique em **Run**.
 4. Abra uma **New query** de novo, cole o arquivo **`banco/02-politica.sql`** inteiro e rode também.
    (É o que guarda a análise de crédito: nota, faixa, limite e conferência.)
+5. Mais uma **New query** com o **`banco/03-clientes-loja.sql`**.
+   (Cria a base de clientes que a vendedora consulta pelo CPF.)
+
+## Passo 4b — Importar sua base de clientes
+
+Você recebeu no chat o arquivo **`clientes-tecnocell.csv`**, tirado do Mercado Phone:
+2.565 clientes com CPF válido, nome, telefone, endereço e nascimento.
+
+No Supabase: **Table Editor → clientes_loja → Insert → Import data from CSV** → escolha o arquivo.
+
+A partir daí, no balcão a vendedora digita o CPF e o app preenche nome, WhatsApp,
+nascimento e endereço sozinho, e ainda diz se aquele CPF já fez crediário aqui.
+
+> **Esse arquivo não está no GitHub de propósito.** O repositório é público e dados de
+> cliente não podem ficar lá. Ele vive só no seu Supabase, que é privado e com senha.
+
+> Dos 6.246 cadastros do Mercado Phone, **3.614 estão sem CPF** (gravados como
+> 00000000000). Esses não entram na busca. Vale começar a pedir o CPF em toda venda:
+> sem CPF não dá para consultar SPC, nem negativar, nem construir histórico.
 
 No fim deve aparecer `OK: Alerson (admin)`, `OK: Camila (vendedor)` e `OK: Andreia (vendedor)`.
 Se aparecer *"NAO ENCONTREI"*, é porque faltou criar alguém no Passo 3: crie e rode de novo.

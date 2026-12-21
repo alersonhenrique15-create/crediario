@@ -19,6 +19,7 @@ Sistema de crediário próprio da loja: o cliente preenche a ficha por um link a
 | `assets/conferencia.js` | As perguntas de conferência, iguais no balcão e no painel. |
 | `banco/banco.sql` | Banco de dados: tabelas, segurança, notificação e envio de WhatsApp. |
 | `banco/02-politica.sql` | Atualização que guarda a análise e o histórico do CPF. |
+| `banco/03-clientes-loja.sql` | Base de clientes da loja (vinda do Mercado Phone) e a busca por CPF do balcão. |
 | `assets/` | Visual, ícones, dados e a biblioteca do Supabase. |
 | `manifest.webmanifest`, `sw.js` | Fazem o painel virar aplicativo no celular. |
 
@@ -26,7 +27,8 @@ Sistema de crediário próprio da loja: o cliente preenche a ficha por um link a
 
 1. A ficha entra por dois caminhos: o **link do Stories** (o cliente preenche sozinho) ou a
    **ficha de balcão** (a vendedora preenche com o cliente na frente, já conferindo documento
-   e SPC).
+   e SPC). No balcão, digitar o CPF já preenche o cadastro do cliente e mostra o que ele
+   fez de crediário aqui — o link público nunca faz essa busca, para não vazar dados.
 2. Tudo entra no banco por uma única porta (`enviar_ficha`), que valida CPF, renda e
    autorização, e trava repetição e abuso. O link público nunca consegue gravar conferência,
    nota ou origem — isso é só da equipe logada.
