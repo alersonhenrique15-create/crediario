@@ -1,4 +1,13 @@
 -- ===========================================================================
+--  CREDIARIO TECNO CELL - BANCO DE DADOS COMPLETO
+--
+--  COMO USAR: no Supabase, menu SQL Editor > New query.
+--  Cole este arquivo INTEIRO, clique em RUN e pronto. Nao precisa mais nada.
+--  No fim ele mostra as tres senhas da equipe: ANOTE.
+--  Pode rodar de novo sem medo: nao apaga nada (so troca as senhas).
+-- ===========================================================================
+
+-- ===========================================================================
 --  CREDIARIO TECNO CELL - banco de dados
 --  Cole este arquivo INTEIRO no SQL Editor do Supabase e clique em RUN.
 --  Pode rodar mais de uma vez sem problema (nao apaga dados).
@@ -570,6 +579,307 @@ begin
 end $$;
 revoke execute on function public.vincular_perfil(text,text,text,text) from public, anon, authenticated;
 
-select public.vincular_perfil('alerson@tecnocell.app', 'Alerson', 'alerson', 'admin');
 select public.vincular_perfil('camila@tecnocell.app',  'Camila',  'camila',  'vendedor');
-select public.vincular_perfil('andreia@tecnocell.app', 'Andreia', 'andreia', 'vendedor');
+
+-- 1. onde guardar o resultado da analise ------------------------------------
+alter table public.fichas add column if not exists moradia           text;
+alter table public.fichas add column if not exists faixa             text;
+alter table public.fichas add column if not exists decisao_sugerida  text;
+alter table public.fichas add column if not exists limite_sugerido   numeric(12,2);
+alter table public.fichas add column if not exists limite_aprovado   numeric(12,2);
+alter table public.fichas add column if not exists entrada_exigida   numeric(12,2);
+alter table public.fichas add column if not exists prazo_aprovado    int;
+alter table public.fichas add column if not exists politica_versao   text;
+
+-- parametros da politica que o dono ajusta no painel
+alter table public.regras add column if not exists politica jsonb not null default '{}'::jsonb;
+
+-- 2. a ficha agora entra com a conferencia e a analise -----------------------
+create or replace function public.enviar_ficha(p jsonb)
+returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare
+  v_proto text; v_id uuid; v_fone text; v_cpf text; v_nome text;
+  v_renda numeric; v_valor numeric; v_parc int; v_ja record; v_equipe boolean;
+begin
+  v_equipe := public.sou_equipe();
+  v_nome  := btrim(coalesce(p->>'nome',''));
+  v_cpf   := public.so_digitos(p->>'cpf');
+  v_fone  := public.fone_wa(p->>'telefone');
+  v_renda := coalesce((p->>'renda')::numeric, 0);
+  v_valor := coalesce((p->>'valor')::numeric, 0);
+  v_parc  := coalesce((p->>'parcelas')::int, 12);
+
+  if length(v_nome) < 5 or position(' ' in v_nome) = 0 then
+    raise exception 'Escreva seu nome completo.' using errcode = 'P0001';
+  end if;
+  if not public.cpf_valido(v_cpf) then
+    raise exception 'CPF inválido. Confira os números.' using errcode = 'P0001';
+  end if;
+  if length(v_fone) < 12 then
+    raise exception 'WhatsApp inválido. Use DDD + número.' using errcode = 'P0001';
+  end if;
+  if coalesce((p->>'autorizou_consulta')::boolean, false) is not true then
+    raise exception 'É preciso autorizar a consulta do CPF.' using errcode = 'P0001';
+  end if;
+  if v_renda <= 0 or v_valor <= 0 then
+    raise exception 'Informe a renda e o valor da compra.' using errcode = 'P0001';
+  end if;
+  if v_parc < 1 or v_parc > 36 then v_parc := 12; end if;
+
+  -- clique duplo no link publico devolve a mesma ficha.
+  -- a vendedora nao cai nessa regra: a ficha dela vem com a conferencia feita.
+  if not v_equipe then
+    select id, protocolo into v_ja from public.fichas
+     where cpf = v_cpf and criado_em > now() - interval '15 minutes'
+     order by criado_em desc limit 1;
+    if found then
+      return jsonb_build_object('protocolo', v_ja.protocolo, 'id', v_ja.id, 'repetida', true);
+    end if;
+
+    if (select count(*) from public.fichas
+          where cpf = v_cpf and criado_em > now() - interval '24 hours') >= 5 then
+      raise exception 'Você já mandou várias fichas hoje. Fale com a loja no WhatsApp.'
+        using errcode = 'P0001';
+    end if;
+    if (select count(*) from public.fichas
+          where criado_em > now() - interval '1 minute') >= 20 then
+      raise exception 'Muitas fichas ao mesmo tempo. Tente de novo em 1 minuto.'
+        using errcode = 'P0001';
+    end if;
+  end if;
+
+  v_proto := 'TC-' || to_char(now() at time zone 'America/Sao_Paulo', 'MMDD')
+             || '-' || lpad(((nextval('public.protocolo_seq') % 10000))::text, 4, '0');
+
+  insert into public.fichas (
+    protocolo, nome, cpf, nascimento, telefone, endereco, mae, moradia,
+    vinculo, empresa, cargo, tempo_emprego, renda, outras_parcelas,
+    produto, valor, entrada, parcelas, historico_loja,
+    ref1_nome, ref1_fone, ref2_nome, ref2_fone,
+    autorizou_consulta, origem, vendedor, ip_hash,
+    conferencia, score, faixa, decisao_sugerida, limite_sugerido,
+    entrada_exigida, parcela_calc, comprometimento, politica_versao, observacao, status, visto
+  ) values (
+    v_proto, v_nome, v_cpf, nullif(btrim(p->>'nascimento'),''), v_fone,
+    nullif(btrim(p->>'endereco'),''), nullif(btrim(p->>'mae'),''), nullif(btrim(p->>'moradia'),''),
+    nullif(btrim(p->>'vinculo'),''), nullif(btrim(p->>'empresa'),''),
+    nullif(btrim(p->>'cargo'),''), nullif(btrim(p->>'tempo_emprego'),''),
+    v_renda, coalesce((p->>'outras_parcelas')::numeric, 0),
+    nullif(btrim(p->>'produto'),''), v_valor, coalesce((p->>'entrada')::numeric, 0),
+    v_parc, nullif(btrim(p->>'historico_loja'),''),
+    nullif(btrim(p->>'ref1_nome'),''), nullif(btrim(p->>'ref1_fone'),''),
+    nullif(btrim(p->>'ref2_nome'),''), nullif(btrim(p->>'ref2_fone'),''),
+    true,
+    case when v_equipe and coalesce(p->>'origem','link') = 'vendedor' then 'vendedor' else 'link' end,
+    case when v_equipe then nullif(btrim(p->>'vendedor'),'') else null end,
+    md5(coalesce(p->>'agente','') || v_cpf),
+    -- so a equipe grava conferencia e analise; o link publico nunca
+    case when v_equipe then coalesce(p->'conferencia', '{}'::jsonb) else '{}'::jsonb end,
+    case when v_equipe then (p->>'score')::int end,
+    case when v_equipe then nullif(btrim(p->>'faixa'),'') end,
+    case when v_equipe then nullif(btrim(p->>'decisao_sugerida'),'') end,
+    case when v_equipe then (p->>'limite_sugerido')::numeric end,
+    case when v_equipe then (p->>'entrada_exigida')::numeric end,
+    case when v_equipe then (p->>'parcela_calc')::numeric end,
+    case when v_equipe then (p->>'comprometimento')::numeric end,
+    case when v_equipe then nullif(btrim(p->>'politica_versao'),'') end,
+    case when v_equipe then nullif(btrim(p->>'observacao'),'') end,
+    case when v_equipe then 'analisando' else 'novo' end,
+    v_equipe
+  ) returning id into v_id;
+
+  return jsonb_build_object('protocolo', v_proto, 'id', v_id, 'repetida', false);
+end $$;
+
+grant execute on function public.enviar_ficha(jsonb) to anon, authenticated;
+
+-- 3. "esse CPF ja comprou aqui?" --------------------------------------------
+create or replace function public.historico_cliente(p_cpf text)
+returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare v_cpf text; r jsonb;
+begin
+  if not public.sou_equipe() then
+    raise exception 'Somente a equipe da loja pode consultar.' using errcode = 'P0001';
+  end if;
+  v_cpf := public.so_digitos(p_cpf);
+  select jsonb_build_object(
+    'fichas',    count(*),
+    'aprovadas', count(*) filter (where status = 'aprovado'),
+    'recusadas', count(*) filter (where status = 'recusado'),
+    'abertas',   count(*) filter (where status in ('novo','analisando')),
+    'ultima',    max(criado_em),
+    'nome',      (select nome from public.fichas where cpf = v_cpf order by criado_em desc limit 1)
+  ) into r from public.fichas where cpf = v_cpf;
+  return coalesce(r, jsonb_build_object('fichas', 0));
+end $$;
+
+revoke execute on function public.historico_cliente(text) from public, anon;
+grant  execute on function public.historico_cliente(text) to authenticated;
+
+create table if not exists public.clientes_loja (
+  cpf           text primary key,
+  nome          text not null,
+  telefone      text,
+  nascimento    text,
+  endereco      text,
+  cidade        text,
+  estado        text,
+  cep           text,
+  profissao     text,
+  id_erp        bigint,
+  atualizado_em timestamptz not null default now()
+);
+create index if not exists clientes_loja_nome_idx on public.clientes_loja (nome);
+
+alter table public.clientes_loja enable row level security;
+drop policy if exists clientes_equipe on public.clientes_loja;
+create policy clientes_equipe on public.clientes_loja for select to authenticated
+  using (public.sou_equipe());
+
+-- o link publico NUNCA enxerga esta tabela
+revoke all on table public.clientes_loja from anon;
+grant  select on table public.clientes_loja to authenticated;
+grant  insert, update, delete on table public.clientes_loja to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- a busca do balcao: dados do cliente + o que ele ja fez de crediario aqui
+-- (continua so para a equipe logada)
+-- ---------------------------------------------------------------------------
+create or replace function public.historico_cliente(p_cpf text)
+returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+declare v_cpf text; r jsonb; c public.clientes_loja;
+begin
+  if not public.sou_equipe() then
+    raise exception 'Somente a equipe da loja pode consultar.' using errcode = 'P0001';
+  end if;
+  v_cpf := public.so_digitos(p_cpf);
+
+  select jsonb_build_object(
+    'fichas',    count(*),
+    'aprovadas', count(*) filter (where status = 'aprovado'),
+    'recusadas', count(*) filter (where status = 'recusado'),
+    'abertas',   count(*) filter (where status in ('novo','analisando')),
+    'ultima',    max(criado_em),
+    'nome',      (select nome from public.fichas where cpf = v_cpf order by criado_em desc limit 1)
+  ) into r from public.fichas where cpf = v_cpf;
+  r := coalesce(r, jsonb_build_object('fichas', 0));
+
+  select * into c from public.clientes_loja where cpf = v_cpf;
+  if found then
+    r := r || jsonb_build_object('cliente', jsonb_build_object(
+      'nome', c.nome, 'telefone', c.telefone, 'nascimento', c.nascimento,
+      'endereco', c.endereco, 'cidade', c.cidade, 'estado', c.estado,
+      'profissao', c.profissao));
+    if (r->>'nome') is null then r := r || jsonb_build_object('nome', c.nome); end if;
+  end if;
+  return r;
+end $$;
+
+revoke execute on function public.historico_cliente(text) from public, anon;
+grant  execute on function public.historico_cliente(text) to authenticated;
+
+-- ===========================================================================
+-- 13. CRIAR OS ACESSOS DA EQUIPE (sem precisar mexer no painel do Supabase)
+-- ===========================================================================
+-- Cria o login, a senha e o perfil de uma pessoa de uma vez so.
+-- Se a pessoa ja existir, so troca a senha. Devolve a senha para anotar.
+create or replace function public.criar_acesso(
+  p_email text, p_nome text, p_usuario text,
+  p_papel text default 'vendedor', p_senha text default null)
+returns text
+language plpgsql security definer set search_path = public, auth, extensions as $$
+declare
+  v_id uuid; v_senha text; v_cols text; v_vals text; v_tem_identity boolean;
+begin
+  v_senha := coalesce(nullif(btrim(p_senha), ''),
+                      lower(substr(replace(gen_random_uuid()::text, '-', ''), 1, 8)));
+
+  select id into v_id from auth.users where lower(email) = lower(p_email);
+
+  if v_id is null then
+    v_id := gen_random_uuid();
+    -- monta o insert so com as colunas que existem nesta versao do Supabase
+    v_cols := 'id, email, encrypted_password, aud, role'; 
+    v_vals := format('%L::uuid, %L, extensions.crypt(%L, extensions.gen_salt(''bf'')), %L, %L',
+                     v_id, lower(p_email), v_senha, 'authenticated', 'authenticated');
+    for v_cols, v_vals in
+      select v_cols || c.add_col, v_vals || c.add_val from (
+        select
+          string_agg(', ' || col, '' order by ord) as add_col,
+          string_agg(', ' || val, '' order by ord) as add_val
+        from (values
+          ('instance_id', quote_literal('00000000-0000-0000-0000-000000000000') || '::uuid', 1),
+          ('email_confirmed_at', 'now()', 2),
+          ('created_at', 'now()', 3),
+          ('updated_at', 'now()', 4),
+          ('raw_app_meta_data', quote_literal('{"provider":"email","providers":["email"]}') || '::jsonb', 5),
+          ('raw_user_meta_data', quote_literal('{}') || '::jsonb', 6),
+          ('confirmation_token', quote_literal(''), 7),
+          ('recovery_token', quote_literal(''), 8),
+          ('email_change', quote_literal(''), 9),
+          ('email_change_token_new', quote_literal(''), 10),
+          ('email_change_token_current', quote_literal(''), 11),
+          ('reauthentication_token', quote_literal(''), 12),
+          ('phone_change', quote_literal(''), 13),
+          ('phone_change_token', quote_literal(''), 14),
+          ('is_sso_user', 'false', 15),
+          ('is_anonymous', 'false', 16)
+        ) as t(col, val, ord)
+        where exists (select 1 from information_schema.columns
+                       where table_schema = 'auth' and table_name = 'users'
+                         and column_name = t.col)
+      ) c
+    loop end loop;
+
+    execute format('insert into auth.users (%s) values (%s)', v_cols, v_vals);
+
+    -- identidade (versoes novas do Supabase exigem)
+    select exists (select 1 from information_schema.tables
+                    where table_schema = 'auth' and table_name = 'identities')
+      into v_tem_identity;
+    if v_tem_identity then
+      if exists (select 1 from information_schema.columns
+                  where table_schema='auth' and table_name='identities' and column_name='provider_id') then
+        insert into auth.identities (id, user_id, identity_data, provider, provider_id,
+                                     last_sign_in_at, created_at, updated_at)
+        values (gen_random_uuid(), v_id,
+                jsonb_build_object('sub', v_id::text, 'email', lower(p_email), 'email_verified', true),
+                'email', lower(p_email), now(), now(), now());
+      else
+        insert into auth.identities (id, user_id, identity_data, provider,
+                                     last_sign_in_at, created_at, updated_at)
+        values (gen_random_uuid(), v_id,
+                jsonb_build_object('sub', v_id::text, 'email', lower(p_email)),
+                'email', now(), now(), now());
+      end if;
+    end if;
+  else
+    update auth.users
+       set encrypted_password = extensions.crypt(v_senha, extensions.gen_salt('bf')),
+           updated_at = now()
+     where id = v_id;
+  end if;
+
+  insert into public.perfis (id, nome, usuario, papel, pode_decidir)
+  values (v_id, p_nome, lower(p_usuario), p_papel, p_papel = 'admin')
+  on conflict (id) do update
+    set nome = excluded.nome, usuario = excluded.usuario,
+        papel = excluded.papel, pode_decidir = excluded.pode_decidir, ativo = true;
+
+  return p_nome || ' entra com o usuario "' || lower(p_usuario) || '" e a senha:  ' || v_senha;
+exception when others then
+  return 'NAO CONSEGUI criar ' || p_nome || ' (' || sqlerrm ||
+         '). Crie em Authentication > Users e rode: select public.vincular_perfil(' ||
+         quote_literal(p_email) || ',' || quote_literal(p_nome) || ',' ||
+         quote_literal(p_usuario) || ',' || quote_literal(p_papel) || ');';
+end $$;
+
+revoke execute on function public.criar_acesso(text,text,text,text,text) from public, anon, authenticated;
+
+-- >>> OS TRES ACESSOS DA LOJA <<<
+select public.criar_acesso('alerson@tecnocell.app', 'Alerson', 'alerson', 'admin')     as "ANOTE ESTA SENHA";
+select public.criar_acesso('camila@tecnocell.app',  'Camila',  'camila',  'vendedor')  as "ANOTE ESTA SENHA";
+select public.criar_acesso('andreia@tecnocell.app', 'Andreia', 'andreia', 'vendedor')  as "ANOTE ESTA SENHA";

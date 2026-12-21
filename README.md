@@ -17,9 +17,7 @@ Sistema de crediário próprio da loja: o cliente preenche a ficha por um link a
 | `config.js` | **O único arquivo que você edita**: WhatsApp da loja e chaves do Supabase. |
 | `assets/politica.js` | O motor da análise: nota de 0 a 1000, faixa, limite, entrada mínima e contraproposta. |
 | `assets/conferencia.js` | As perguntas de conferência, iguais no balcão e no painel. |
-| `banco/banco.sql` | Banco de dados: tabelas, segurança, notificação e envio de WhatsApp. |
-| `banco/02-politica.sql` | Atualização que guarda a análise e o histórico do CPF. |
-| `banco/03-clientes-loja.sql` | Base de clientes da loja (vinda do Mercado Phone) e a busca por CPF do balcão. |
+| `banco/banco.sql` | O banco inteiro num arquivo só: tabelas, segurança, política, notificação, WhatsApp e os acessos da equipe. Cola no Supabase e roda. |
 | `assets/` | Visual, ícones, dados e a biblioteca do Supabase. |
 | `manifest.webmanifest`, `sw.js` | Fazem o painel virar aplicativo no celular. |
 
