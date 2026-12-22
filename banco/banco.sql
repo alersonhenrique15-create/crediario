@@ -335,6 +335,7 @@ begin
     protocolo, nome, cpf, nascimento, telefone, endereco, mae,
     vinculo, empresa, cargo, tempo_emprego, renda, outras_parcelas,
     produto, valor, entrada, parcelas, historico_loja,
+    aparelho_entrada, aparelho_entrada_valor,
     ref1_nome, ref1_fone, ref2_nome, ref2_fone,
     autorizou_consulta, origem, vendedor, ip_hash
   ) values (
@@ -345,6 +346,8 @@ begin
     v_renda, coalesce((p->>'outras_parcelas')::numeric, 0),
     nullif(btrim(p->>'produto'),''), v_valor, coalesce((p->>'entrada')::numeric, 0),
     v_parc, nullif(btrim(p->>'historico_loja'),''),
+    nullif(btrim(p->>'aparelho_entrada'),''),
+    case when v_equipe then (p->>'aparelho_entrada_valor')::numeric end,
     nullif(btrim(p->>'ref1_nome'),''), nullif(btrim(p->>'ref1_fone'),''),
     nullif(btrim(p->>'ref2_nome'),''), nullif(btrim(p->>'ref2_fone'),''),
     true,
@@ -374,6 +377,8 @@ begin
          'Renda: ' || public.brl(new.renda) ||
             case when new.outras_parcelas > 0
                  then ' (ja paga ' || public.brl(new.outras_parcelas) || ')' else '' end ||
+         case when coalesce(new.aparelho_entrada,'') <> ''
+              then E'\n' || 'Da na entrada: ' || new.aparelho_entrada else '' end ||
          case when new.origem = 'vendedor' and new.vendedor is not null
               then E'\n' || 'Preenchida por: ' || new.vendedor else '' end ||
          case when link <> '' then E'\n\n' || 'Abrir painel: ' || link else '' end;
@@ -590,6 +595,8 @@ alter table public.fichas add column if not exists limite_aprovado   numeric(12,
 alter table public.fichas add column if not exists entrada_exigida   numeric(12,2);
 alter table public.fichas add column if not exists prazo_aprovado    int;
 alter table public.fichas add column if not exists politica_versao   text;
+alter table public.fichas add column if not exists aparelho_entrada       text;
+alter table public.fichas add column if not exists aparelho_entrada_valor numeric(12,2);
 
 -- parametros da politica que o dono ajusta no painel
 alter table public.regras add column if not exists politica jsonb not null default '{}'::jsonb;
@@ -656,6 +663,7 @@ begin
     protocolo, nome, cpf, nascimento, telefone, endereco, mae, moradia,
     vinculo, empresa, cargo, tempo_emprego, renda, outras_parcelas,
     produto, valor, entrada, parcelas, historico_loja,
+    aparelho_entrada, aparelho_entrada_valor,
     ref1_nome, ref1_fone, ref2_nome, ref2_fone,
     autorizou_consulta, origem, vendedor, ip_hash,
     conferencia, score, faixa, decisao_sugerida, limite_sugerido,
@@ -668,6 +676,8 @@ begin
     v_renda, coalesce((p->>'outras_parcelas')::numeric, 0),
     nullif(btrim(p->>'produto'),''), v_valor, coalesce((p->>'entrada')::numeric, 0),
     v_parc, nullif(btrim(p->>'historico_loja'),''),
+    nullif(btrim(p->>'aparelho_entrada'),''),
+    case when v_equipe then (p->>'aparelho_entrada_valor')::numeric end,
     nullif(btrim(p->>'ref1_nome'),''), nullif(btrim(p->>'ref1_fone'),''),
     nullif(btrim(p->>'ref2_nome'),''), nullif(btrim(p->>'ref2_fone'),''),
     true,
@@ -860,11 +870,13 @@ begin
                 'email', now(), now(), now());
       end if;
     end if;
-  else
+  elsif nullif(btrim(p_senha), '') is not null then
     update auth.users
        set encrypted_password = extensions.crypt(v_senha, extensions.gen_salt('bf')),
            updated_at = now()
      where id = v_id;
+  else
+    v_senha := null;   -- ja existe e ninguem pediu troca: a senha atual continua valendo
   end if;
 
   insert into public.perfis (id, nome, usuario, papel, pode_decidir)
@@ -873,6 +885,9 @@ begin
     set nome = excluded.nome, usuario = excluded.usuario,
         papel = excluded.papel, pode_decidir = excluded.pode_decidir, ativo = true;
 
+  if v_senha is null then
+    return p_nome || ' ja tinha acesso: usuario "' || lower(p_usuario) || '", senha continua a mesma.';
+  end if;
   return p_nome || ' entra com o usuario "' || lower(p_usuario) || '" e a senha:  ' || v_senha;
 exception when others then
   return 'NAO CONSEGUI criar ' || p_nome || ' (' || sqlerrm ||

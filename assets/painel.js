@@ -263,11 +263,12 @@ var P = window.POLITICA, CFG_POL = P.PADRAO, conf = null, ultimo = null;
 function dadosDoMotor() {
   if (!atual) return {};
   var c = conf ? conf.ler() : (atual.conferencia || {});
+  if (atual.aparelho_entrada) c.aparelho_entrada_valor = C.valorDe("a_troca");
   return Object.assign({
     renda: atual.renda, outras_parcelas: atual.outras_parcelas,
     valor: atual.valor, entrada: atual.entrada, parcelas: atual.parcelas,
     tipo_renda: atual.vinculo, tempo_emprego: atual.tempo_emprego,
-    moradia: atual.moradia,
+    moradia: atual.moradia, aparelho_entrada: atual.aparelho_entrada,
     historico_loja: (c.historico_loja || atual.historico_loja || "novo")
   }, c);
 }
@@ -304,8 +305,12 @@ function desenharVeredito(r) {
     (r.cliente_novo ? " · primeira compra" : "");
 
   resumoEm($("aNumeros"), [
-    ["Quer levar", (atual.produto || "—") + " · " + C.brl(atual.valor) +
-      (atual.entrada ? " · entrada " + C.brl(atual.entrada) : " · sem entrada")],
+    ["Quer levar", (atual.produto || "—") + " · " + C.brl(atual.valor)],
+    ["Entrada", r.entrada_total > 0
+      ? C.brl(r.entrada_total) + (r.entrada_aparelho > 0
+          ? " (" + C.brl(r.entrada_dinheiro) + " em dinheiro + aparelho " + C.brl(r.entrada_aparelho) + ")"
+          : " em dinheiro")
+      : "sem entrada"],
     ["Fica em", atual.parcelas + "x de " + C.brl(r.parcela)],
     ["Crediário liberado", C.brl(r.limite) + " — mandou " + r.limite_motivo],
     ["Entrada mínima", r.entrada_minima > 0 ? C.brl(r.entrada_minima) : "não precisa"],
@@ -354,8 +359,10 @@ function salvarConferencia() {
   if (!atual || !ultimo) return;
   clearTimeout(tSalvar);
   tSalvar = setTimeout(function () {
+    var cfg2 = conf ? conf.ler() : (atual.conferencia || {});
+    if (atual.aparelho_entrada) cfg2.aparelho_entrada_valor = C.valorDe("a_troca");
     var patch = {
-      conferencia: conf ? conf.ler() : atual.conferencia,
+      conferencia: cfg2,
       score: ultimo.score, faixa: ultimo.faixa, decisao_sugerida: ultimo.decisao,
       limite_sugerido: ultimo.limite, entrada_exigida: ultimo.entrada_minima,
       parcela_calc: Math.round(ultimo.parcela * 100) / 100,
@@ -393,6 +400,7 @@ function abrirFicha(id) {
     ["Tempo", P.rotulo("tempo_emprego", f.tempo_emprego)],
     ["Renda mensal", C.brl(f.renda) + (f.outras_parcelas ? " · já paga " + C.brl(f.outras_parcelas) : "")],
     ["Diz que", P.rotulo("historico_loja", f.historico_loja)],
+    ["Dá na entrada", f.aparelho_entrada || ""],
     ["Referências", [f.ref1_nome ? f.ref1_nome + " – " + f.ref1_fone : "",
                      f.ref2_nome ? f.ref2_nome + " – " + f.ref2_fone : ""].filter(Boolean).join("\n")],
     ["Recado da vendedora", f.origem === "vendedor" ? f.observacao : ""]
@@ -400,6 +408,11 @@ function abrirFicha(id) {
 
   var cf = f.conferencia || {};
   conf = window.CONFERENCIA.montar($("conf"), cf, function () { analisar(); });
+  $("avalia").hidden = !f.aparelho_entrada;
+  if (f.aparelho_entrada) {
+    $("avaliaQual").textContent = "(" + f.aparelho_entrada + ")";
+    C.porDinheiro("a_troca", numero(cf.aparelho_entrada_valor || f.aparelho_entrada_valor));
+  }
   $("confQuem").textContent = cf.conferido_por
     ? "Conferido por " + cf.conferido_por + (cf.conferido_em ? " em " + C.dataHora(cf.conferido_em) : "")
     : "Fica salva para a equipe toda ver";
@@ -471,7 +484,7 @@ function decidir(tipo) {
   $("condicoes").hidden = tipo === "recusado";
   if (tipo === "aprovado") {
     C.porDinheiro("d_valor", atual.valor);
-    C.porDinheiro("d_entrada", Math.max(atual.entrada, r.entrada_minima));
+    C.porDinheiro("d_entrada", Math.max(r.entrada_total, r.entrada_minima));
     $("d_prazo").value = Math.min(atual.parcelas, r.prazo_max);
   }
   var c = pintarParcela();
@@ -591,6 +604,8 @@ function salvarIntegracoes() {
 /* =====================================================================
    10. LIGACAO DOS BOTOES
    ===================================================================== */
+C.ligarDinheiro($("a_troca"));
+$("a_troca").onmoney = function () { analisar(); };
 ["d_valor", "d_entrada"].forEach(function (id) {
   C.ligarDinheiro($(id));
   $(id).onmoney = pintarParcela;   /* so recalcula a parcela: o texto do cliente nao se mexe */

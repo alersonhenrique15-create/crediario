@@ -95,6 +95,13 @@
             <label class="f"><span>Valor aproximado</span><div class="money-wrap"><span class="cur">R$</span><input id="c_valor" type="text" class="money" inputmode="numeric" placeholder="0,00" required></div></label>
             <label class="f"><span>Entrada <em>(se tiver)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
           </div>
+          <label class="f"><span>Quer dar um aparelho usado na entrada?</span>
+            <select id="c_troca">
+              <option value="">Não</option>
+              <option value="sim">Sim, tenho um aparelho para dar</option>
+            </select></label>
+          <label class="f" id="c_trocaBox" hidden><span>Qual aparelho? <em>(modelo e como está)</em></span>
+            <input id="c_trocaDesc" type="text" placeholder="Ex.: iPhone 11 64GB, tela boa, bateria 85%"></label>
           <label class="f"><span>Em quantas vezes</span><div class="chips" id="c_parc"></div></label>
           <label class="f"><span>Já comprou na Tecno Cell?</span>
             <select id="c_hist" required>
@@ -195,6 +202,12 @@ document.addEventListener("input", function (e) {
   if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
 });
 
+/* aparelho usado na entrada */
+$("c_troca").addEventListener("change", function () {
+  $("c_trocaBox").hidden = this.value !== "sim";
+  if (this.value === "sim") $("c_trocaDesc").focus();
+});
+
 /* parcelas */
 var PARC = [3, 4, 5, 6, 8, 10, 12, 15, 18, 24], parcSel = 12;
 PARC.forEach(function (n) {
@@ -219,6 +232,7 @@ function dados() {
     tempo_emprego: $("c_tempo").value, moradia: $("c_moradia").value,
     renda: C.valorDe("c_renda"), outras_parcelas: C.valorDe("c_outras"),
     produto: $("c_prod").value.trim(), valor: C.valorDe("c_valor"), entrada: C.valorDe("c_entrada"),
+    aparelho_entrada: $("c_troca").value === "sim" ? ($("c_trocaDesc").value.trim() || "sim, mas não descreveu") : null,
     parcelas: parcSel, historico_loja: $("c_hist").value,
     ref1_nome: $("c_r1n").value.trim(), ref1_fone: $("c_r1f").value,
     ref2_nome: $("c_r2n").value.trim(), ref2_fone: $("c_r2f").value,
@@ -239,7 +253,9 @@ function textoFicha(d, proto) {
     "*Renda mensal:* " + C.brl(d.renda),
     "*Outras parcelas:* " + C.brl(d.outras_parcelas), "",
     "📱 *COMPRA*", "*Aparelho:* " + d.produto, "*Valor aproximado:* " + C.brl(d.valor),
-    "*Entrada:* " + C.brl(d.entrada), "*Parcelas:* " + d.parcelas + "x",
+    "*Entrada:* " + C.brl(d.entrada),
+    "*Aparelho na entrada:* " + (d.aparelho_entrada || "não"),
+    "*Parcelas:* " + d.parcelas + "x",
     "*Já comprou na loja:* " + texto("c_hist"), "",
     "👥 *REFERÊNCIAS*", "*Referência 1:* " + d.ref1_nome + " – " + d.ref1_fone);
   if (d.ref2_nome) L.push("*Referência 2:* " + d.ref2_nome + " – " + d.ref2_fone);

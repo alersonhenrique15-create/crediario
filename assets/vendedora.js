@@ -29,7 +29,12 @@ var conf = window.CONFERENCIA.montar($("conf"), {}, function () { avaliar(); });
 ["f_fone"].forEach(function (id) { $(id).addEventListener("input", function () { this.value = C.mascFone(this.value); }); });
 $("f_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.value); });
 $("f_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
-["f_renda", "f_outras", "f_valor", "f_entrada"].forEach(function (id) { C.ligarDinheiro($(id)); });
+["f_renda", "f_outras", "f_valor", "f_entrada", "f_trocaValor"].forEach(function (id) { C.ligarDinheiro($(id)); });
+$("f_troca").addEventListener("change", function () {
+  $("f_trocaBox").hidden = this.value !== "sim";
+  if (this.value !== "sim") { $("f_trocaDesc").value = ""; C.porDinheiro("f_trocaValor", 0); }
+  avaliar();
+});
 
 var PARC = [3, 4, 5, 6, 8, 10, 12], parcSel = 10;
 PARC.forEach(function (n) {
@@ -64,6 +69,8 @@ function paraMotor() {
   return Object.assign({
     renda: C.valorDe("f_renda"), outras_parcelas: C.valorDe("f_outras"),
     valor: C.valorDe("f_valor"), entrada: C.valorDe("f_entrada"), parcelas: parcSel,
+    aparelho_entrada: $("f_troca").value === "sim" ? $("f_trocaDesc").value.trim() : null,
+    aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
     tipo_renda: $("f_vinc").value, tempo_emprego: $("f_tempo").value, moradia: $("f_moradia").value
   }, cf);
 }
@@ -153,7 +160,9 @@ function desenharResultado(r) {
 
   var linhas = [
     ["Aparelho", $("f_prod").value + " · " + C.brl(C.valorDe("f_valor"))],
-    ["Entrada", C.brl(C.valorDe("f_entrada"))],
+    ["Entrada", C.brl(r.entrada_total) +
+       (r.entrada_aparelho > 0 ? " (" + C.brl(r.entrada_dinheiro) + " + aparelho " +
+        C.brl(r.entrada_aparelho) + ")" : "")],
     ["Fica em", parcSel + "x de " + C.brl(r.parcela)],
     ["Da renda", (r.comprometimento == null ? "—" : r.comprometimento + "%") +
                  " (seu teto é " + CFG_POL.teto_renda_pct + "%)"],
@@ -267,6 +276,8 @@ $("btnEnviar").addEventListener("click", function () {
     renda: C.valorDe("f_renda"), outras_parcelas: C.valorDe("f_outras"),
     produto: $("f_prod").value.trim(), valor: C.valorDe("f_valor"),
     entrada: C.valorDe("f_entrada"), parcelas: parcSel,
+    aparelho_entrada: $("f_troca").value === "sim" ? ($("f_trocaDesc").value.trim() || "sim") : null,
+    aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
     historico_loja: conferencia().historico_loja,
     autorizou_consulta: true, origem: "vendedor", vendedor: EU ? EU.nome : "",
     observacao: $("f_obs").value.trim() || null,

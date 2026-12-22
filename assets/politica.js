@@ -184,7 +184,9 @@ function avaliar(d, cfg) {
   var renda = Number(d.renda) || 0;
   var outras = Number(d.outras_parcelas) || 0;
   var valor = Number(d.valor) || 0;
-  var entrada = Math.min(Number(d.entrada) || 0, valor);
+  var entradaDinheiro = Math.max(0, Number(d.entrada) || 0);
+  var entradaAparelho = Math.max(0, Number(d.aparelho_entrada_valor) || 0);
+  var entrada = Math.min(entradaDinheiro + entradaAparelho, valor);
   var prazo = Math.max(1, Math.min(Number(d.parcelas) || 12, cfg.prazo_max));
   var financiado = Math.max(0, valor - entrada);
   var pctEntrada = valor > 0 ? entrada / valor * 100 : 0;
@@ -196,6 +198,11 @@ function avaliar(d, cfg) {
   var b = pontosBureau(d), c = pontosCapacidade(comprometimento, cfg),
       e = pontosEstabilidade(d), r = pontosRelacionamento(d),
       v = pontosVerificacao(d), en = pontosEntrada(pctEntrada);
+  if (entradaAparelho > 0) {
+    en.txt += entradaDinheiro > 0
+      ? " (dinheiro + aparelho usado avaliado)"
+      : " (aparelho usado avaliado)";
+  }
 
   var score = Math.max(0, Math.min(1000, b.p + c.p + e.p + r.p + v.p + en.p));
   var blocos = [
@@ -261,6 +268,14 @@ function avaliar(d, cfg) {
   }
 
   if (!d.bureau_consultado) alertas.push("Consulte o CPF no SPC/Serasa antes de decidir.");
+  if (d.aparelho_entrada && entradaAparelho <= 0) {
+    alertas.push("Cliente quer dar um aparelho na entrada (" + d.aparelho_entrada +
+                 "): avalie e lance o valor para entrar na conta.");
+  }
+  if (entradaAparelho > 0 && entradaAparelho > valor * 0.6) {
+    alertas.push("O aparelho usado cobre mais de 60% da compra: confira se a avaliação está pelo " +
+                 "preço que você realmente revende.");
+  }
   if (d.bureau_restricao === "leve") alertas.push("Tem restrição pequena: peça o comprovante de quitação.");
   if (novo && valor > cfg.primeira_compra_teto) {
     alertas.push("Cliente novo levando aparelho caro: é o perfil que mais dá prejuízo.");
@@ -335,6 +350,7 @@ function avaliar(d, cfg) {
     entrada_minima: entradaMinima, entrada_pct_faixa: faixa.entrada_pct,
     parcela: parcela, comprometimento: comprometimento === null ? null : Math.round(comprometimento * 10) / 10,
     financiado: financiado, cliente_novo: novo,
+    entrada_total: entrada, entrada_dinheiro: entradaDinheiro, entrada_aparelho: entradaAparelho,
     contraproposta: contraproposta
   };
 }

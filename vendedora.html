@@ -70,6 +70,19 @@
         <label class="f"><span>Valor da venda</span><div class="money-wrap"><span class="cur">R$</span><input id="f_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
         <label class="f"><span>Entrada</span><div class="money-wrap"><span class="cur">R$</span><input id="f_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
       </div>
+      <label class="f"><span>Vai dar um aparelho usado na entrada?</span>
+        <select id="f_troca">
+          <option value="">Não</option>
+          <option value="sim">Sim</option>
+        </select></label>
+      <div id="f_trocaBox" hidden>
+        <div class="row2">
+          <label class="f"><span>Qual aparelho</span><input id="f_trocaDesc" type="text" placeholder="iPhone 11 64GB, tela boa"></label>
+          <label class="f"><span>Quanto você avalia</span><div class="money-wrap"><span class="cur">R$</span><input id="f_trocaValor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+        </div>
+        <p class="note" style="margin-top:8px">Avalie pelo que a loja <b>realmente revende</b>, não pelo que o
+          cliente acha que vale. Esse valor abate do que você financia e melhora a nota dele.</p>
+      </div>
       <label class="f"><span>Em quantas vezes</span><div class="chips" id="f_parc"></div></label>
       <div class="achado" id="achadoCompra" hidden></div>
     </div>
