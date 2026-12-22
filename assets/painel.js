@@ -487,12 +487,6 @@ function decidir(tipo) {
   atualizarWa();
   $("reply").scrollIntoView({ behavior: "smooth", block: "center" });
 }
-function refazerMensagem() {
-  if (!decisaoEscolhida || decisaoEscolhida === "recusado") return;
-  var c = pintarParcela();
-  $("replyTxt").value = MSG[decisaoEscolhida](atual, c);
-  atualizarWa();
-}
 function atualizarWa() {
   $("btnWa").href = C.waHref(atual && atual.telefone, $("replyTxt").value);
 }
@@ -599,9 +593,9 @@ function salvarIntegracoes() {
    ===================================================================== */
 ["d_valor", "d_entrada"].forEach(function (id) {
   C.ligarDinheiro($(id));
-  $(id).onmoney = refazerMensagem;
+  $(id).onmoney = pintarParcela;   /* so recalcula a parcela: o texto do cliente nao se mexe */
 });
-$("d_prazo").addEventListener("input", refazerMensagem);
+$("d_prazo").addEventListener("input", pintarParcela);
 $("replyTxt").addEventListener("input", atualizarWa);
 $("dAprova").addEventListener("click", function () { decidir("aprovado"); });
 $("dRecusa").addEventListener("click", function () { decidir("recusado"); });
