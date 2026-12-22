@@ -368,17 +368,17 @@ declare i public.integracoes; r public.regras; txt text; link text;
 begin
   select * into r from public.regras where id = 1;
   link := coalesce(nullif(r.painel_url,''), '');
-  txt := '<b>NOVA FICHA DE CREDIARIO</b>' || E'\n' ||
+  txt := '<b>NOVA FICHA DE CREDIÁRIO</b>' || E'\n' ||
          'Protocolo: ' || new.protocolo || E'\n\n' ||
          '<b>' || new.nome || '</b>' || E'\n' ||
          'WhatsApp: ' || new.telefone || E'\n' ||
-         'Quer: ' || coalesce(new.produto,'(nao informou)') || ' - ' ||
+         'Quer: ' || coalesce(new.produto,'(não informou)') || ' - ' ||
             public.brl(new.valor) || ' em ' || new.parcelas || 'x' || E'\n' ||
          'Renda: ' || public.brl(new.renda) ||
             case when new.outras_parcelas > 0
-                 then ' (ja paga ' || public.brl(new.outras_parcelas) || ')' else '' end ||
+                 then ' (já paga ' || public.brl(new.outras_parcelas) || ')' else '' end ||
          case when coalesce(new.aparelho_entrada,'') <> ''
-              then E'\n' || 'Da na entrada: ' || new.aparelho_entrada else '' end ||
+              then E'\n' || 'Dá na entrada: ' || new.aparelho_entrada else '' end ||
          case when new.origem = 'vendedor' and new.vendedor is not null
               then E'\n' || 'Preenchida por: ' || new.vendedor else '' end ||
          case when link <> '' then E'\n\n' || 'Abrir painel: ' || link else '' end;
@@ -389,9 +389,9 @@ begin
   if found and i.notificar_admin_wa and coalesce(i.admin_whats,'') <> '' then
     perform public.enviar_whatsapp(
       i.admin_whats,
-      'NOVA FICHA DE CREDIARIO' || E'\n' || 'Protocolo: ' || new.protocolo || E'\n\n' ||
+      'NOVA FICHA DE CREDIÁRIO' || E'\n' || 'Protocolo: ' || new.protocolo || E'\n\n' ||
       new.nome || E'\n' || 'WhatsApp: ' || new.telefone || E'\n' ||
-      'Quer: ' || coalesce(new.produto,'-') || ' - ' || public.brl(new.valor) ||
+      'Quer: ' || coalesce(new.produto,'-') || ' · ' || public.brl(new.valor) ||
       ' em ' || new.parcelas || 'x' || E'\n' || 'Renda: ' || public.brl(new.renda) ||
       case when link <> '' then E'\n\n' || link else '' end,
       new.id);
@@ -544,13 +544,13 @@ begin
   end if;
   select * into i from public.integracoes where id = 1;
   ok_tg := public.notificar_telegram(
-    '<b>TESTE - CREDIARIO TECNO CELL</b>' || E'\n' ||
-    'Se voce esta lendo isso, o aviso de ficha nova vai funcionar.');
+    '<b>TESTE · CREDIÁRIO TECNO CELL</b>' || E'\n' ||
+    'Se você está lendo isso, o aviso de ficha nova vai funcionar. 🎉');
   r := case when ok_tg then 'Telegram: enviado (confira o aplicativo).'
-            else 'Telegram: nao configurado - preencha o token e o chat ID.' end;
+            else 'Telegram: não configurado — preencha o token e o chat ID.' end;
   if found and i.notificar_admin_wa and coalesce(i.admin_whats,'') <> '' then
     ok_wa := public.enviar_whatsapp(i.admin_whats,
-      'TESTE - Crediario Tecno Cell. O aviso de ficha nova esta funcionando.');
+      'TESTE · Crediário Tecno Cell. O aviso de ficha nova está funcionando.');
     r := r || ' | WhatsApp do dono: ' || case when ok_wa then 'enviado.' else 'falhou (confira URL e token).' end;
   end if;
   return r;
