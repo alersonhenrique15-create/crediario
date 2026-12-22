@@ -34,18 +34,28 @@ var conf = window.CONFERENCIA.montar($("conf"), {}, function () { avaliar(); });
 $("f_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.value); });
 $("f_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
 ["f_renda", "f_outras", "f_entrada", "f_trocaValor", "f_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
-$("f_troca").addEventListener("change", function () {
-  var sim = this.value === "sim";
-  $("f_trocaBox").hidden = !sim;
-  if (sim && !aparTroca) {
-    aparTroca = window.APARELHO.montar($("f_trocaApar"), { rotulo: "Marca do usado",
-      aoMudar: function () { avaliar(); } });
-  }
-  if (!sim) { C.porDinheiro("f_trocaValor", 0); if (aparTroca) aparTroca.limpar(); }
-  avaliar();
+var temTroca = false;
+[["sim", "SIM, vai dar"], ["nao", "Não vai"]].forEach(function (par) {
+  var b = document.createElement("button");
+  b.type = "button"; b.dataset.v = par[0]; b.textContent = par[1];
+  b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", function () {
+    temTroca = par[0] === "sim";
+    Array.prototype.forEach.call($("f_troca").children, function (c) {
+      c.setAttribute("aria-pressed", c === b ? "true" : "false");
+    });
+    $("f_trocaBox").hidden = !temTroca;
+    if (temTroca && !aparTroca) {
+      aparTroca = window.APARELHO.montar($("f_trocaApar"), { rotulo: "Marca do usado",
+        aoMudar: function () { avaliar(); } });
+    }
+    if (!temTroca) { C.porDinheiro("f_trocaValor", 0); if (aparTroca) aparTroca.limpar(); }
+    avaliar();
+  });
+  $("f_troca").appendChild(b);
 });
 function trocaTexto() {
-  if ($("f_troca").value !== "sim") return null;
+  if (!temTroca) return null;
   var a = aparTroca ? aparTroca.ler().texto : "";
   return [a || "aparelho usado", $("f_trocaEstado").value].filter(Boolean).join(" · ");
 }
@@ -84,7 +94,7 @@ function paraMotor() {
     renda: C.valorDe("f_renda"), outras_parcelas: C.valorDe("f_outras"),
     valor: 0, entrada: C.valorDe("f_entrada"), parcelas: parcSel,
     aparelho_entrada: trocaTexto(),
-    aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
+    aparelho_entrada_valor: temTroca ? C.valorDe("f_trocaValor") : 0,
     parcela_desejada: C.valorDe("f_cabe"),
     tipo_renda: $("f_vinc").value, tempo_emprego: $("f_tempo").value, moradia: $("f_moradia").value
   }, cf);
@@ -305,7 +315,7 @@ $("btnEnviar").addEventListener("click", function () {
     produto: apar.ler().texto || null, valor: 0,
     entrada: C.valorDe("f_entrada"), parcelas: parcSel,
     aparelho_entrada: trocaTexto(),
-    aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
+    aparelho_entrada_valor: temTroca ? C.valorDe("f_trocaValor") : 0,
     parcela_desejada: C.valorDe("f_cabe"),
     historico_loja: conferencia().historico_loja,
     autorizou_consulta: true, origem: "vendedor", vendedor: EU ? EU.nome : "",
