@@ -737,6 +737,10 @@ alter table public.clientes_loja enable row level security;
 drop policy if exists clientes_equipe on public.clientes_loja;
 create policy clientes_equipe on public.clientes_loja for select to authenticated
   using (public.sou_equipe());
+-- o administrador pode atualizar a base (importar de novo quando o cadastro crescer)
+drop policy if exists clientes_admin on public.clientes_loja;
+create policy clientes_admin on public.clientes_loja for all to authenticated
+  using (public.sou_admin()) with check (public.sou_admin());
 
 -- o link publico NUNCA enxerga esta tabela
 revoke all on table public.clientes_loja from anon;
