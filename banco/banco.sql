@@ -879,7 +879,11 @@ end $$;
 
 revoke execute on function public.criar_acesso(text,text,text,text,text) from public, anon, authenticated;
 
--- >>> OS TRES ACESSOS DA LOJA <<<
-select public.criar_acesso('alerson@tecnocell.app', 'Alerson', 'alerson', 'admin')     as "ANOTE ESTA SENHA";
-select public.criar_acesso('camila@tecnocell.app',  'Camila',  'camila',  'vendedor')  as "ANOTE ESTA SENHA";
-select public.criar_acesso('andreia@tecnocell.app', 'Andreia', 'andreia', 'vendedor')  as "ANOTE ESTA SENHA";
+-- >>> OS TRES ACESSOS DA LOJA (as tres senhas aparecem juntas no resultado) <<<
+select acesso as "ANOTE ESTAS TRES SENHAS" from (
+  select 1 as ordem, public.criar_acesso('alerson@tecnocell.app', 'Alerson', 'alerson', 'admin')    as acesso
+  union all
+  select 2, public.criar_acesso('camila@tecnocell.app',  'Camila',  'camila',  'vendedor')
+  union all
+  select 3, public.criar_acesso('andreia@tecnocell.app', 'Andreia', 'andreia', 'vendedor')
+) t order by ordem;
