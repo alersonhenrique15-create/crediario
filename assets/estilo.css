@@ -269,7 +269,7 @@ footer{margin-top:22px;text-align:center;font-size:12px;color:var(--ink-3)}
 .apar{display:grid;gap:7px}
 .apar-l{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
 .apar-chips{display:flex;flex-wrap:wrap;gap:7px}
-.apar-rolar{max-height:188px;overflow-y:auto;padding:2px;border-radius:10px}
+.apar-rolar{max-height:196px;overflow-y:auto;padding:4px 2px;border-radius:10px;scroll-padding:8px 0}
 .apar-chip{border:1px solid var(--rule);background:var(--field);color:var(--ink-2);border-radius:999px;
   padding:10px 14px;cursor:pointer;font:600 14px var(--f-body);white-space:nowrap;line-height:1}
 .apar-chip[aria-pressed="true"]{background:var(--metal);border-color:transparent;color:#FFF;font-weight:700}
@@ -284,6 +284,9 @@ body.cliente .hero--metal p{font-size:15.5px;line-height:1.5;margin-top:10px}
 body.cliente .vantagens b{font-size:15px}
 body.cliente .vantagens span{font-size:11px}
 body.cliente input,body.cliente select{font-size:17px;padding:14px 14px}
+body.cliente .money-wrap input{padding-left:46px}
+body.cliente .money-wrap .cur{font-size:16px;left:15px}
+body.cliente select{padding-right:34px}
 body.cliente .card{padding:20px 17px}
 body.cliente .card h2{font-size:18px}
 
@@ -300,8 +303,8 @@ body.cliente .card h2{font-size:18px}
   color:var(--ink)!important;font-weight:700!important}
 input.grande{font-size:30px!important;font-weight:700;padding:16px 14px 16px 52px!important;
   font-family:var(--f-mono);letter-spacing:-.02em}
-.money-wrap input.grande+.cur,.money-wrap .cur{font-size:15px}
-.destaque-campo .money-wrap .cur{font-size:19px;left:16px}
+body.cliente .destaque-campo .money-wrap input.grande{padding-left:62px!important}
+body.cliente .destaque-campo .money-wrap .cur{font-size:20px;left:18px}
 
 .atalhos{display:flex;flex-wrap:wrap;gap:7px;margin-top:-4px}
 .atalho{border:1px solid var(--rule);background:var(--field);color:var(--ink-2);border-radius:999px;
