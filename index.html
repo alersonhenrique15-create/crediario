@@ -4,356 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B0E10">
-<meta name="description" content="Ficha de crediario da Tecno Cell: compre seu celular no boleto, sem cartao.">
-<meta property="og:title" content="Crediario Tecno Cell">
-<meta property="og:description" content="Preencha sua ficha em 3 minutos e receba a resposta no WhatsApp.">
+<meta name="description" content="Crediário Tecno Cell: escolha a parcela que cabe no seu bolso e leve seu celular novo. Resposta no WhatsApp.">
+<meta property="og:title" content="Crediário Tecno Cell · seu celular no boleto">
+<meta property="og:description" content="Diga quanto cabe por mês. A gente te diz quanto você pode levar.">
 <title>Crediário Tecno Cell</title>
 <link rel="icon" href="assets/icone-192.png">
 <link rel="apple-touch-icon" href="assets/icone-apple.png">
 <link rel="stylesheet" href="assets/estilo.css">
 </head>
-<body>
+<body class="cliente">
 <div class="wrap">
   <header class="brand">
     <div class="logo"><img alt="Tecno Cell" src="assets/logo.png"></div>
     <div><b>TECNO CELL</b><small>Crediário próprio</small></div>
   </header>
 
-  <main>
+  <!-- ====================== ABERTURA ====================== -->
+  <main id="capa">
     <section class="hero hero--metal">
-      <div class="eyebrow">Crediário Tecno Cell · sem cartão</div>
-      <h1>Seu celular no boleto</h1>
-      <p>Preencha a ficha em uns 3 minutos. A loja analisa e a resposta chega no seu WhatsApp.</p>
-      <div class="steps"><span><i>1</i>Preencha</span><span><i>2</i>A loja analisa</span><span><i>3</i>Resposta no WhatsApp</span></div>
+      <div class="eyebrow">Sem cartão · sem consulta de banco</div>
+      <h1>Escolha a parcela.<br>A gente diz quanto você leva.</h1>
+      <p>Não precisa saber qual celular quer. Comece pelo que cabe no mês — o resto a gente vê junto.</p>
     </section>
 
-    <p class="note" id="atendidoPor" hidden style="margin:12px 2px 0"></p>
+    <div class="vantagens">
+      <div><b>2 min</b><span>para preencher</span></div>
+      <div><b>WhatsApp</b><span>resposta por lá</span></div>
+      <div><b>Grátis</b><span>análise sem custo</span></div>
+    </div>
 
-    <form id="form" novalidate>
-      <section class="card">
-        <h2>Seus dados</h2>
-        <div class="fields">
-          <label class="f"><span>Nome completo</span><input id="c_nome" type="text" autocomplete="name" placeholder="Como está no documento" required></label>
-          <div class="row2">
-            <label class="f"><span>CPF</span><input id="c_cpf" type="tel" class="num" inputmode="numeric" placeholder="000.000.000-00" required></label>
-            <label class="f"><span>Nascimento</span><input id="c_nasc" type="tel" class="num" inputmode="numeric" placeholder="dd/mm/aaaa" required></label>
-          </div>
-          <label class="f"><span>Seu WhatsApp</span><input id="c_fone" type="tel" class="num" inputmode="numeric" autocomplete="tel" placeholder="(37) 99999-9999" required></label>
-          <label class="f"><span>Endereço</span><input id="c_end" type="text" autocomplete="street-address" placeholder="Rua, número, bairro e cidade" required></label>
-          <label class="f"><span>Nome da mãe</span><input id="c_mae" type="text" placeholder="Nome completo" required></label>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>Trabalho e renda</h2>
-        <div class="fields">
-          <label class="f"><span>Tipo de renda</span>
-            <select id="c_vinc" required>
-              <option value="">Escolha</option>
-              <option value="clt">Carteira assinada (CLT)</option>
-              <option value="servidor">Servidor público</option>
-              <option value="aposentado">Aposentado ou pensionista</option>
-              <option value="mei">MEI / tenho CNPJ</option>
-              <option value="autonomo">Autônomo</option>
-              <option value="informal">Faço bico / renda informal</option>
-              <option value="outro">Outro</option>
-            </select></label>
-          <div class="row2">
-            <label class="f"><span>Onde trabalha</span><input id="c_emp" type="text" placeholder="Empresa" required></label>
-            <label class="f"><span>Cargo</span><input id="c_cargo" type="text" placeholder="Função"></label>
-          </div>
-          <div class="row2">
-            <label class="f"><span>Tempo no trabalho</span>
-              <select id="c_tempo" required>
-                <option value="">Escolha</option>
-                <option value="&lt;6m">Menos de 6 meses</option>
-                <option value="6-12m">6 meses a 1 ano</option>
-                <option value="1-2a">1 a 2 anos</option>
-                <option value="&gt;2a">Mais de 2 anos</option>
-              </select></label>
-            <label class="f"><span>Sua moradia</span>
-              <select id="c_moradia" required>
-                <option value="">Escolha</option>
-                <option value="propria">Casa própria</option>
-                <option value="&gt;3a">Alugada, mais de 3 anos</option>
-                <option value="1-3a">Alugada, 1 a 3 anos</option>
-                <option value="&lt;1a">Mudei faz menos de 1 ano</option>
-              </select></label>
-          </div>
-          <div class="row2">
-            <label class="f"><span>Renda mensal</span><div class="money-wrap"><span class="cur">R$</span><input id="c_renda" type="text" class="money" inputmode="numeric" placeholder="0,00" required></div></label>
-            <label class="f"><span>Já paga parcelas <em>(total/mês)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_outras" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>A sua compra<small>Não precisa saber ainda qual aparelho: comece pelo que cabe no bolso</small></h2>
-        <div class="fields">
-          <label class="f"><span>Qual parcela cabe no seu bolso por mês?</span><div class="money-wrap"><span class="cur">R$</span><input id="c_cabe" type="text" class="money" inputmode="numeric" placeholder="0,00" required></div></label>
-          <label class="f"><span>Em quantas vezes você prefere</span><div class="chips" id="c_parc"></div></label>
-          <label class="f"><span>Já sabe qual aparelho quer? <em>(se não souber, deixe em branco)</em></span><input id="c_prod" type="text" placeholder="Ex.: iPhone 15 128GB"></label>
-          <div class="row2">
-            <label class="f"><span>Valor <em>(se souber)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
-            <label class="f"><span>Entrada <em>(se tiver)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
-          </div>
-          <label class="f"><span>Quer dar um aparelho usado na entrada?</span>
-            <select id="c_troca">
-              <option value="">Não</option>
-              <option value="sim">Sim, tenho um aparelho para dar</option>
-            </select></label>
-          <label class="f" id="c_trocaBox" hidden><span>Qual aparelho? <em>(modelo e como está)</em></span>
-            <input id="c_trocaDesc" type="text" placeholder="Ex.: iPhone 11 64GB, tela boa, bateria 85%"></label>
-          <label class="f"><span>Já comprou na Tecno Cell?</span>
-            <select id="c_hist" required>
-              <option value="">Escolha</option>
-              <option value="novo">Não, é a primeira vez</option>
-              <option value="cartao">Sim, à vista ou no cartão</option>
-              <option value="ja_crediario">Sim, no boleto ou crediário</option>
-            </select></label>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2>Referências<small>Duas pessoas que conhecem você</small></h2>
-        <div class="fields">
-          <div class="row2">
-            <label class="f"><span>Referência 1</span><input id="c_r1n" type="text" placeholder="Nome" required></label>
-            <label class="f"><span>Telefone</span><input id="c_r1f" type="tel" class="num" inputmode="numeric" placeholder="(00) 00000-0000" required></label>
-          </div>
-          <div class="row2">
-            <label class="f"><span>Referência 2</span><input id="c_r2n" type="text" placeholder="Nome"></label>
-            <label class="f"><span>Telefone</span><input id="c_r2f" type="tel" class="num" inputmode="numeric" placeholder="(00) 00000-0000"></label>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <label class="consent"><input type="checkbox" id="c_ok"><span>Autorizo a Tecno Cell a consultar meu CPF nos órgãos de proteção ao crédito (SPC/Serasa) para analisar esta compra. Declaro que as informações são verdadeiras.</span></label>
-        <p class="err" id="formErr" hidden></p>
-        <div class="btn-row"><button type="submit" class="btn btn-main" id="btnEnviar">Enviar minha ficha</button></div>
-        <p class="note" style="margin-top:12px">Seus dados vão direto para a loja. Não pedimos senha de banco, PIX nem pagamento nenhum para analisar.</p>
-      </section>
-    </form>
-
-    <!-- ficha enviada direto para a loja -->
-    <section class="card done" id="pronto" hidden>
-      <div class="tick">✓</div>
-      <h2>Ficha enviada!</h2>
-      <p id="prontoTxt">A loja já recebeu sua ficha e está analisando. A resposta chega no seu WhatsApp — e aí é só vir escolher seu aparelho.</p>
-      <div class="proto" id="protoTxt">TC-0000</div>
-      <div class="docs">
-        <b>PARA AGILIZAR, MANDE NO WHATSAPP DA LOJA:</b>
-        <span>📷 Foto do RG ou CNH (frente e verso)</span>
-        <span>📄 Comprovante de renda (holerite ou extrato dos últimos 3 meses)</span>
-        <span>🏠 Comprovante de endereço</span>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn-wa" id="btnDocs" href="#" target="_blank" rel="noopener">Mandar documentos no WhatsApp</a>
-      </div>
-    </section>
-
-    <!-- modo sem nuvem: manda a ficha pelo WhatsApp -->
-    <section class="card done" id="prontoWa" hidden>
-      <div class="tick">✓</div>
-      <h2>Falta só enviar</h2>
-      <p>Toque no botão verde para mandar sua ficha no WhatsApp da loja.</p>
-      <div class="proto" id="protoTxt2">TC-0000</div>
-      <div class="btn-row">
-        <a class="btn btn-wa" id="btnSend" href="#" target="_blank" rel="noopener">Enviar ficha no WhatsApp</a>
-        <button type="button" class="btn btn-ghost" id="btnCopiar">Copiar ficha</button>
-      </div>
-      <div class="docs">
-        <b>DEPOIS, MANDE NA MESMA CONVERSA:</b>
-        <span>📷 Foto do RG ou CNH (frente e verso)</span>
-        <span>📄 Comprovante de renda</span>
-        <span>🏠 Comprovante de endereço</span>
-      </div>
-      <div class="btn-row"><button type="button" class="btn btn-ghost" id="btnCorrigir">Corrigir algum dado</button></div>
-    </section>
-
-    <footer><b style="letter-spacing:.06em">TECNO CELL</b> · <span id="rodapeCidade">Luz, MG</span> · Sujeito a análise de crédito</footer>
+    <div class="btn-row">
+      <button type="button" class="btn btn-main btn-grande" id="btnComecar">Começar minha ficha</button>
+    </div>
+    <p class="note aviso-golpe">🔒 A Tecno Cell <b>nunca</b> pede senha de banco, PIX ou pagamento para analisar
+      seu crediário. Se alguém pedir, não é a gente.</p>
+    <p class="note" id="atendidoPor" hidden></p>
   </main>
+
+  <!-- ====================== FICHA ====================== -->
+  <form id="form" novalidate hidden>
+    <div class="passos" id="passos"><i data-on="1"></i><i></i><i></i><i></i></div>
+    <p class="passo-nome" id="passoNome">Passo 1 de 4 · O que você quer</p>
+
+    <!-- 1. O QUE QUER -->
+    <section class="card" id="e1">
+      <h2>Quanto cabe no seu bolso?<small>É por aqui que tudo começa</small></h2>
+      <div class="fields">
+        <label class="f destaque-campo"><span>Parcela por mês</span>
+          <div class="money-wrap"><span class="cur">R$</span>
+            <input id="c_cabe" type="text" class="money grande" inputmode="numeric" placeholder="0,00"></div></label>
+        <div class="atalhos" id="atalhoParcela"></div>
+        <label class="f"><span>Em quantas vezes você prefere pagar</span><div class="chips" id="c_parc"></div></label>
+
+        <div class="divisor">E o aparelho?</div>
+        <p class="note">Se já sabe qual quer, escolha abaixo. Se ainda não decidiu, é só pular — você escolhe na loja.</p>
+        <div id="c_aparelho"></div>
+        <div class="row2" id="boxValor" hidden>
+          <label class="f"><span>Valor <em>(se souber)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+          <label class="f"><span>Entrada <em>(se tiver)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+        </div>
+
+        <div class="divisor">Tem um aparelho usado para dar de entrada?</div>
+        <div class="sn" id="c_troca"></div>
+        <div id="c_trocaBox" hidden>
+          <div id="c_trocaApar"></div>
+          <label class="f" style="margin-top:10px"><span>Como ele está?</span>
+            <select id="c_trocaEstado">
+              <option value="">Escolha</option>
+              <option>Perfeito, sem marca</option>
+              <option>Bom, com marcas de uso</option>
+              <option>Tela trincada</option>
+              <option>Com algum defeito</option>
+            </select></label>
+          <p class="note" style="margin-top:8px">A loja avalia o aparelho pessoalmente e abate do seu crediário.</p>
+        </div>
+      </div>
+      <p class="err" id="err1" hidden></p>
+      <div class="nav"><span></span><button type="button" class="btn btn-main" data-vai="2">Continuar</button></div>
+    </section>
+
+    <!-- 2. QUEM É -->
+    <section class="card" id="e2" hidden>
+      <h2>Quem é você<small>Exatamente como está no seu documento</small></h2>
+      <div class="fields">
+        <label class="f"><span>Nome completo</span><input id="c_nome" type="text" autocomplete="name" placeholder="Seu nome completo"></label>
+        <label class="f"><span>CPF</span><input id="c_cpf" type="tel" class="num" inputmode="numeric" placeholder="000.000.000-00"></label>
+        <div class="row2">
+          <label class="f"><span>Nascimento</span><input id="c_nasc" type="tel" class="num" inputmode="numeric" placeholder="dd/mm/aaaa"></label>
+          <label class="f"><span>Seu WhatsApp</span><input id="c_fone" type="tel" class="num" inputmode="numeric" autocomplete="tel" placeholder="(37) 99999-9999"></label>
+        </div>
+        <label class="f"><span>Nome da sua mãe</span><input id="c_mae" type="text" placeholder="Nome completo da mãe"></label>
+      </div>
+      <p class="err" id="err2" hidden></p>
+      <div class="nav"><button type="button" class="btn btn-ghost" data-vai="1">Voltar</button><button type="button" class="btn btn-main" data-vai="3">Continuar</button></div>
+    </section>
+
+    <!-- 3. MORA E TRABALHA -->
+    <section class="card" id="e3" hidden>
+      <h2>Onde você mora e trabalha<small>É o que mostra que você tem como pagar</small></h2>
+      <div class="fields">
+        <label class="f"><span>Endereço</span><input id="c_end" type="text" autocomplete="street-address" placeholder="Rua, número, bairro e cidade"></label>
+        <label class="f"><span>Sua moradia</span><select id="c_moradia"></select></label>
+        <div class="divisor">Sua renda</div>
+        <label class="f"><span>De onde vem seu dinheiro</span><select id="c_vinc"></select></label>
+        <div class="row2">
+          <label class="f"><span>Onde trabalha <em>(opcional)</em></span><input id="c_emp" type="text" placeholder="Empresa"></label>
+          <label class="f"><span>Há quanto tempo</span><select id="c_tempo"></select></label>
+        </div>
+        <div class="row2">
+          <label class="f"><span>Quanto ganha por mês</span><div class="money-wrap"><span class="cur">R$</span><input id="c_renda" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+          <label class="f"><span>Já paga parcelas? <em>(total)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_outras" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+        </div>
+      </div>
+      <p class="err" id="err3" hidden></p>
+      <div class="nav"><button type="button" class="btn btn-ghost" data-vai="2">Voltar</button><button type="button" class="btn btn-main" data-vai="4">Continuar</button></div>
+    </section>
+
+    <!-- 4. QUASE LÁ -->
+    <section class="card" id="e4" hidden>
+      <h2>Quase lá!<small>Só mais duas coisinhas</small></h2>
+      <div class="fields">
+        <label class="f"><span>Já comprou na Tecno Cell?</span>
+          <select id="c_hist">
+            <option value="">Escolha</option>
+            <option value="novo">Não, é a primeira vez</option>
+            <option value="cartao">Sim, à vista ou no cartão</option>
+            <option value="ja_crediario">Sim, no boleto ou crediário</option>
+          </select></label>
+        <div class="divisor">Duas pessoas que te conhecem</div>
+        <p class="note">Pode ser parente, amigo ou alguém do trabalho. A gente só liga se precisar confirmar.</p>
+        <div class="row2">
+          <label class="f"><span>Nome</span><input id="c_r1n" type="text" placeholder="Primeira pessoa"></label>
+          <label class="f"><span>Telefone</span><input id="c_r1f" type="tel" class="num" inputmode="numeric" placeholder="(00) 00000-0000"></label>
+        </div>
+        <div class="row2">
+          <label class="f"><span>Nome <em>(opcional)</em></span><input id="c_r2n" type="text" placeholder="Segunda pessoa"></label>
+          <label class="f"><span>Telefone</span><input id="c_r2f" type="tel" class="num" inputmode="numeric" placeholder="(00) 00000-0000"></label>
+        </div>
+        <label class="consent" style="margin-top:4px"><input type="checkbox" id="c_ok"><span>Autorizo a Tecno Cell a consultar meu CPF no SPC/Serasa para analisar esta compra, e declaro que as informações são verdadeiras.</span></label>
+      </div>
+      <p class="err" id="err4" hidden></p>
+      <div class="nav"><button type="button" class="btn btn-ghost" data-vai="3">Voltar</button><button type="button" class="btn btn-main" id="btnEnviar">Enviar minha ficha</button></div>
+    </section>
+  </form>
+
+  <!-- ====================== ENVIADA ====================== -->
+  <section class="card done" id="pronto" hidden>
+    <div class="tick">✓</div>
+    <h2>Ficha enviada!</h2>
+    <p id="prontoTxt">A loja já recebeu e está analisando. A resposta chega no seu WhatsApp — e aí é só vir buscar.</p>
+    <div class="proto" id="protoTxt">TC-0000</div>
+    <div class="docs">
+      <b>PARA AGILIZAR, JÁ SEPARE:</b>
+      <span>📷 RG ou CNH (o original, para trazer na loja)</span>
+      <span>📄 Comprovante de renda (holerite ou extrato de 3 meses)</span>
+      <span>🏠 Comprovante de endereço recente</span>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-wa" id="btnDocs" href="#" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- modo sem nuvem -->
+  <section class="card done" id="prontoWa" hidden>
+    <div class="tick">✓</div>
+    <h2>Falta só enviar</h2>
+    <p>Toque no botão verde para mandar sua ficha no WhatsApp da loja.</p>
+    <div class="proto" id="protoTxt2">TC-0000</div>
+    <div class="btn-row">
+      <a class="btn btn-wa" id="btnSend" href="#" target="_blank" rel="noopener">Enviar ficha no WhatsApp</a>
+      <button type="button" class="btn btn-ghost" id="btnCopiar">Copiar ficha</button>
+    </div>
+  </section>
+
+  <footer><b style="letter-spacing:.06em">TECNO CELL</b> · <span id="rodapeCidade">Luz, MG</span> · Sujeito a análise de crédito</footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
 <script src="assets/comum.js"></script>
-<script>
-(function () {
-"use strict";
-var C = window.CRED, $ = C.$, CFG = C.CFG;
-$("rodapeCidade").textContent = CFG.cidade || "";
-
-/* vendedora que mandou o link: ...?v=camila */
-var vend = (new URLSearchParams(location.search).get("v") || "").trim().slice(0, 20);
-if (vend) {
-  $("atendidoPor").textContent = "Atendimento: " + vend.charAt(0).toUpperCase() + vend.slice(1);
-  $("atendidoPor").hidden = false;
-}
-
-/* mascaras */
-["c_fone", "c_r1f", "c_r2f"].forEach(function (id) {
-  $(id).addEventListener("input", function () { this.value = C.mascFone(this.value); });
-});
-$("c_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.value); });
-$("c_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
-["c_renda", "c_outras", "c_valor", "c_entrada", "c_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
-document.addEventListener("input", function (e) {
-  if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
-});
-
-/* aparelho usado na entrada */
-$("c_troca").addEventListener("change", function () {
-  $("c_trocaBox").hidden = this.value !== "sim";
-  if (this.value === "sim") $("c_trocaDesc").focus();
-});
-
-/* parcelas */
-var PARC = [3, 4, 5, 6, 8, 10, 12, 15, 18, 24], parcSel = 12;
-PARC.forEach(function (n) {
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "chip"; b.textContent = n + "x";
-  b.setAttribute("aria-pressed", n === parcSel ? "true" : "false");
-  b.addEventListener("click", function () {
-    parcSel = n;
-    Array.prototype.forEach.call($("c_parc").children, function (c) {
-      c.setAttribute("aria-pressed", c === b ? "true" : "false");
-    });
-  });
-  $("c_parc").appendChild(b);
-});
-
-function dados() {
-  return {
-    nome: $("c_nome").value.trim(), cpf: C.digitos($("c_cpf").value),
-    nascimento: $("c_nasc").value, telefone: C.digitos($("c_fone").value),
-    endereco: $("c_end").value.trim(), mae: $("c_mae").value.trim(),
-    vinculo: $("c_vinc").value, empresa: $("c_emp").value.trim(), cargo: $("c_cargo").value.trim(),
-    tempo_emprego: $("c_tempo").value, moradia: $("c_moradia").value,
-    renda: C.valorDe("c_renda"), outras_parcelas: C.valorDe("c_outras"),
-    produto: $("c_prod").value.trim(), valor: C.valorDe("c_valor"), entrada: C.valorDe("c_entrada"),
-    aparelho_entrada: $("c_troca").value === "sim" ? ($("c_trocaDesc").value.trim() || "sim, mas não descreveu") : null,
-    parcela_desejada: C.valorDe("c_cabe"),
-    parcelas: parcSel, historico_loja: $("c_hist").value,
-    ref1_nome: $("c_r1n").value.trim(), ref1_fone: $("c_r1f").value,
-    ref2_nome: $("c_r2n").value.trim(), ref2_fone: $("c_r2f").value,
-    autorizou_consulta: true,
-    origem: vend ? "vendedor" : "link", vendedor: vend || null,
-    agente: navigator.userAgent.slice(0, 120)
-  };
-}
-
-function texto(id) { var e = $(id); return e.options ? (e.options[e.selectedIndex] || {}).text || "" : e.value; }
-function textoFicha(d, proto) {
-  var L = ["📝 *FICHA DE CREDIÁRIO – TECNO CELL*", "*Protocolo:* " + proto, "",
-    "👤 *DADOS*", "*Nome:* " + d.nome, "*CPF:* " + C.mascCpf(d.cpf), "*Nascimento:* " + d.nascimento,
-    "*WhatsApp:* " + C.foneBonito(d.telefone), "*Endereço:* " + d.endereco, "*Mãe:* " + d.mae, "",
-    "💼 *TRABALHO E RENDA*", "*Tipo de renda:* " + texto("c_vinc"), "*Empresa:* " + d.empresa];
-  if (d.cargo) L.push("*Cargo:* " + d.cargo);
-  L.push("*Tempo no emprego:* " + texto("c_tempo"), "*Moradia:* " + texto("c_moradia"),
-    "*Renda mensal:* " + C.brl(d.renda),
-    "*Outras parcelas:* " + C.brl(d.outras_parcelas), "",
-    "📱 *COMPRA*", "*Aparelho:* " + (d.produto || "ainda não escolheu"),
-    "*Valor aproximado:* " + (d.valor > 0 ? C.brl(d.valor) : "a definir"),
-    "*Entrada:* " + C.brl(d.entrada),
-    "*Aparelho na entrada:* " + (d.aparelho_entrada || "não"),
-    "*Cabe por mês:* " + (d.parcela_desejada > 0 ? C.brl(d.parcela_desejada) : "não disse"),
-    "*Parcelas:* " + d.parcelas + "x",
-    "*Já comprou na loja:* " + texto("c_hist"), "",
-    "👥 *REFERÊNCIAS*", "*Referência 1:* " + d.ref1_nome + " – " + d.ref1_fone);
-  if (d.ref2_nome) L.push("*Referência 2:* " + d.ref2_nome + " – " + d.ref2_fone);
-  L.push("", "✅ Autorizo a consulta do meu CPF no SPC/Serasa.", "📎 Vou enviar meus documentos em seguida.");
-  return L.join("\n");
-}
-
-function protocoloLocal() {
-  var d = new Date();
-  return "TC-" + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") +
-         "-" + String(Math.floor(1000 + Math.random() * 9000));
-}
-
-var fichaTxt = "", enviando = false;
-
-$("form").addEventListener("submit", function (e) {
-  e.preventDefault();
-  if (enviando) return;
-  var req = ["c_nome", "c_cpf", "c_nasc", "c_fone", "c_end", "c_mae", "c_vinc", "c_emp",
-             "c_tempo", "c_moradia", "c_renda", "c_cabe", "c_hist", "c_r1n", "c_r1f"];
-  var ruim = [], err = $("formErr");
-  req.forEach(function (id) {
-    var el = $(id);
-    var vazio = el.classList.contains("money") ? !(C.valorDe(id) > 0) : !el.value.trim();
-    if (vazio) { el.setAttribute("aria-invalid", "true"); ruim.push(el); }
-  });
-  if (ruim.length) {
-    err.textContent = "Faltou preencher " + ruim.length + (ruim.length > 1 ? " campos (marcados em vermelho)." : " campo (marcado em vermelho).");
-    err.hidden = false; ruim[0].focus(); return;
-  }
-  if (C.valorDe("c_valor") > 0 && C.valorDe("c_valor") < C.valorDe("c_entrada")) {
-    $("c_entrada").setAttribute("aria-invalid", "true"); $("c_entrada").focus();
-    err.textContent = "A entrada não pode ser maior que o valor do aparelho."; err.hidden = false; return;
-  }
-  if (!C.cpfValido($("c_cpf").value)) {
-    $("c_cpf").setAttribute("aria-invalid", "true"); $("c_cpf").focus();
-    err.textContent = "Esse CPF não é válido. Confira os números."; err.hidden = false; return;
-  }
-  if (C.digitos($("c_fone").value).length < 10) {
-    $("c_fone").setAttribute("aria-invalid", "true"); $("c_fone").focus();
-    err.textContent = "Confira seu WhatsApp: precisa do DDD e do número."; err.hidden = false; return;
-  }
-  if (!$("c_ok").checked) {
-    err.textContent = "Marque a autorização de consulta do CPF para continuar.";
-    err.hidden = false; return;
-  }
-  err.hidden = true;
-  var d = dados();
-
-  /* ---- sem nuvem configurada: cai no WhatsApp, como antes ---- */
-  if (!C.Nuvem.ativa) {
-    var p = protocoloLocal();
-    fichaTxt = textoFicha(d, p);
-    $("protoTxt2").textContent = p;
-    $("btnSend").href = C.waHref(CFG.whatsLoja, fichaTxt);
-    $("form").hidden = true; $("prontoWa").hidden = false; window.scrollTo(0, 0);
-    return;
-  }
-
-  /* ---- manda direto para o painel da loja ---- */
-  enviando = true;
-  var btn = $("btnEnviar");
-  btn.disabled = true; btn.textContent = "Enviando...";
-  C.Nuvem.rpc("enviar_ficha", { p: d }).then(function (r) {
-    var proto = (r && r.protocolo) || "";
-    $("protoTxt").textContent = proto;
-    if (r && r.repetida) {
-      $("prontoTxt").textContent = "Sua ficha já havia chegado na loja e está em análise. A resposta chega no seu WhatsApp.";
-    }
-    $("btnDocs").href = C.waHref(CFG.whatsLoja,
-      "Olá! Acabei de enviar minha ficha de crediário (" + proto + "). Vou mandar meus documentos aqui.");
-    $("form").hidden = true; $("pronto").hidden = false; window.scrollTo(0, 0);
-  }).catch(function (e) {
-    enviando = false;
-    btn.disabled = false; btn.textContent = "Enviar minha ficha";
-    var msg = (e && e.message) || "";
-    if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
-      msg = "Sem internet agora. Confira a conexão e toque em enviar de novo.";
-    }
-    err.textContent = msg || "Não consegui enviar agora. Tente de novo em instantes.";
-    err.hidden = false;
-    /* plano B: pelo menos manda pelo WhatsApp */
-    fichaTxt = textoFicha(d, protocoloLocal());
-    $("btnSend").href = C.waHref(CFG.whatsLoja, fichaTxt);
-    $("prontoWa").hidden = false;
-    $("prontoWa").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-});
-
-$("btnCopiar").addEventListener("click", function () { C.copiar(fichaTxt); });
-$("btnCorrigir").addEventListener("click", function () {
-  $("prontoWa").hidden = true; $("form").hidden = false;
-});
-})();
-</script>
+<script src="assets/politica.js"></script>
+<script src="assets/aparelhos.js"></script>
+<script src="assets/aparelho.js"></script>
+<script src="assets/ficha.js"></script>
 </body>
 </html>

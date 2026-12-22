@@ -67,7 +67,8 @@
     <div class="fields">
       <label class="f"><span>Quanto ele diz que cabe por mês <em>("qual parcela fica boa pra você?")</em></span><div class="money-wrap"><span class="cur">R$</span><input id="f_cabe" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
       <div class="achado" id="achadoCabe" hidden></div>
-      <label class="f"><span>Aparelho <em>(se já escolheu)</em></span><input id="f_prod" type="text" placeholder="Ex.: iPhone 15 128GB"></label>
+      <div class="divisor">Aparelho <em style="font-style:normal;text-transform:none;letter-spacing:0">(se já escolheu)</em></div>
+      <div id="f_aparelho"></div>
       <div class="row2">
         <label class="f"><span>Valor da venda</span><div class="money-wrap"><span class="cur">R$</span><input id="f_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
         <label class="f"><span>Entrada</span><div class="money-wrap"><span class="cur">R$</span><input id="f_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
@@ -78,8 +79,16 @@
           <option value="sim">Sim</option>
         </select></label>
       <div id="f_trocaBox" hidden>
-        <div class="row2">
-          <label class="f"><span>Qual aparelho</span><input id="f_trocaDesc" type="text" placeholder="iPhone 11 64GB, tela boa"></label>
+        <div id="f_trocaApar"></div>
+        <div class="row2" style="margin-top:10px">
+          <label class="f"><span>Como está</span>
+            <select id="f_trocaEstado">
+              <option value="">Escolha</option>
+              <option>Perfeito, sem marca</option>
+              <option>Bom, com marcas de uso</option>
+              <option>Tela trincada</option>
+              <option>Com algum defeito</option>
+            </select></label>
           <label class="f"><span>Quanto você avalia</span><div class="money-wrap"><span class="cur">R$</span><input id="f_trocaValor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
         </div>
         <p class="note" style="margin-top:8px">Avalie pelo que a loja <b>realmente revende</b>, não pelo que o
@@ -172,6 +181,8 @@
 <script src="config.js"></script>
 <script src="assets/comum.js"></script>
 <script src="assets/supabase.js"></script>
+<script src="assets/aparelhos.js"></script>
+<script src="assets/aparelho.js"></script>
 <script src="assets/politica.js"></script>
 <script src="assets/conferencia.js"></script>
 <script src="assets/loja.js"></script>

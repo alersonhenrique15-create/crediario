@@ -121,6 +121,25 @@ function montar(alvo, valores, aoMudar) {
   caixaBureau.appendChild(linha);
   caixa.appendChild(caixaBureau);
 
+  /* o que apareceu nas consultas - fica so aqui dentro, o cliente nunca ve */
+  var notas = cria("div", "fields");
+  notas.style.marginTop = "14px";
+  var tituloNotas = cria("div", "divisor", "Anotações da consulta (interno)");
+  notas.appendChild(tituloNotas);
+
+  var tSpc = cria("textarea"); tSpc.id = "cf_spc_notas";
+  tSpc.placeholder = "O que apareceu no SPC/Serasa: quantas anotações, de quem, valor, se já pagou...";
+  tSpc.style.minHeight = "80px";
+  tSpc.value = valores.spc_notas || "";
+  notas.appendChild(campo("O que apareceu na consulta", tSpc));
+
+  var tLojas = cria("textarea"); tLojas.id = "cf_lojas";
+  tLojas.placeholder = "Ex.: liguei na Ótica Central — paga certinho. Loja do Zé — atrasou 2x mas quitou.";
+  tLojas.style.minHeight = "80px";
+  tLojas.value = valores.lojas_consultadas || "";
+  notas.appendChild(campo("Lojas e pessoas que você consultou", tLojas));
+
+  caixa.appendChild(notas);
   alvo.appendChild(caixa);
   alvo.addEventListener("input", function () { if (aoMudar) aoMudar(); });
   alvo.addEventListener("change", function () { if (aoMudar) aoMudar(); });
@@ -144,7 +163,9 @@ function montar(alvo, valores, aoMudar) {
       bureau_consultado: consultou,
       bureau_respondido: !!resp.bureau_consultado,
       bureau_score: score,
-      bureau_restricao: consultou && el("cf_restr") ? el("cf_restr").value : "nenhuma"
+      bureau_restricao: consultou && el("cf_restr") ? el("cf_restr").value : "nenhuma",
+      spc_notas: el("cf_spc_notas") ? el("cf_spc_notas").value.trim() : "",
+      lojas_consultadas: el("cf_lojas") ? el("cf_lojas").value.trim() : ""
     };
   }
   return { ler: ler };

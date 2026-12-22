@@ -53,7 +53,7 @@ a{color:inherit}
   border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
 .hero--metal .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.58)}
 .hero--metal h1{color:#FFF;margin-top:6px}
-.hero--metal p{color:rgba(255,255,255,.74)}
+.hero--metal p{color:rgba(255,255,255,.88)}
 .hero--metal .steps span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#E6EAEC}
 .hero--metal .steps span i{color:#FFF}
 .hero h1{font-size:clamp(25px,6.4vw,32px);line-height:1.12;letter-spacing:-.025em}
@@ -264,3 +264,60 @@ footer{margin-top:22px;text-align:center;font-size:12px;color:var(--ink-3)}
 .pergunta{display:grid;gap:7px;padding:12px;border-radius:12px;background:var(--field);border:1px solid var(--rule-2)}
 .pergunta>b{font-size:14px;font-weight:700;line-height:1.3}
 .pergunta>small{font-size:12px;color:var(--ink-3);line-height:1.4;margin-top:-4px}
+
+/* ---------- seletor de aparelho ---------- */
+.apar{display:grid;gap:7px}
+.apar-l{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.apar-chips{display:flex;flex-wrap:wrap;gap:7px}
+.apar-rolar{max-height:188px;overflow-y:auto;padding:2px;border-radius:10px}
+.apar-chip{border:1px solid var(--rule);background:var(--field);color:var(--ink-2);border-radius:999px;
+  padding:10px 14px;cursor:pointer;font:600 14px var(--f-body);white-space:nowrap;line-height:1}
+.apar-chip[aria-pressed="true"]{background:var(--metal);border-color:transparent;color:#FFF;font-weight:700}
+.apar-livre{margin-top:2px}
+.apar-preco{margin:4px 0 0;font-size:13px;color:var(--ok);font-weight:600;line-height:1.4}
+
+/* =======================================================================
+   FICHA DO CLIENTE - feita para dar vontade de preencher
+   ======================================================================= */
+body.cliente .hero--metal h1{font-size:clamp(27px,7.4vw,35px);line-height:1.12}
+body.cliente .hero--metal p{font-size:15.5px;line-height:1.5;margin-top:10px}
+body.cliente .vantagens b{font-size:15px}
+body.cliente .vantagens span{font-size:11px}
+body.cliente input,body.cliente select{font-size:17px;padding:14px 14px}
+body.cliente .card{padding:20px 17px}
+body.cliente .card h2{font-size:18px}
+
+.vantagens{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.vantagens div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:13px 11px;text-align:center}
+.vantagens b{display:block;font:800 14px var(--f-display);letter-spacing:-.01em}
+.vantagens span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.3;margin-top:3px}
+
+.btn-grande{padding:19px 18px;font-size:17px;border-radius:16px}
+.aviso-golpe{margin-top:16px;padding:13px 15px;border-radius:12px;background:var(--field);
+  border:1px solid var(--rule-2);font-size:13px;line-height:1.5;text-align:left}
+
+.destaque-campo>span{font-size:13px!important;text-transform:none!important;letter-spacing:0!important;
+  color:var(--ink)!important;font-weight:700!important}
+input.grande{font-size:30px!important;font-weight:700;padding:16px 14px 16px 52px!important;
+  font-family:var(--f-mono);letter-spacing:-.02em}
+.money-wrap input.grande+.cur,.money-wrap .cur{font-size:15px}
+.destaque-campo .money-wrap .cur{font-size:19px;left:16px}
+
+.atalhos{display:flex;flex-wrap:wrap;gap:7px;margin-top:-4px}
+.atalho{border:1px solid var(--rule);background:var(--field);color:var(--ink-2);border-radius:999px;
+  padding:9px 14px;cursor:pointer;font:700 13.5px var(--f-mono)}
+.atalho[aria-pressed="true"]{background:var(--metal);border-color:transparent;color:#FFF}
+
+.divisor{display:flex;align-items:center;gap:11px;margin:8px 0 2px;font:700 12px var(--f-display);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.divisor::after{content:"";flex:1;height:1px;background:var(--rule)}
+
+/* ---------- quem esta atendendo o cliente ---------- */
+.atende{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;
+  border-radius:11px;background:var(--field);border:1px solid var(--rule-2);font-size:13.5px;color:var(--ink-2)}
+.atende b{color:var(--ink)}
+.atende button{margin-left:auto;border:1px solid var(--accent-line);background:var(--accent-soft);
+  color:var(--accent);border-radius:9px;padding:8px 14px;cursor:pointer;font:700 13px var(--f-display)}
+.atende[data-meu="1"]{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
+.atende[data-meu="1"] b{color:var(--ok)}
+.fcard .dono{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--ok);margin-top:3px}

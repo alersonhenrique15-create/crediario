@@ -203,13 +203,17 @@ function desenhar() {
   pend.forEach(function (f) {
     var b = document.createElement("button");
     b.type = "button"; b.className = "fcard"; b.dataset.novo = f.visto ? "0" : "1";
-    b.innerHTML = '<b></b><span class="pill sm"></span><span class="quer"></span><span class="meta"></span>';
+    b.innerHTML = '<b></b><span class="pill sm"></span><span class="quer"></span>' +
+                  '<span class="dono"></span><span class="meta"></span>';
     b.querySelector("b").textContent = f.nome;
     var p = b.querySelector(".pill"); p.className = "pill sm " + classe(f.status); p.textContent = rotulo(f.status);
     b.querySelector(".quer").textContent = (f.produto || "Não informou o aparelho") + " · " +
       C.brl(f.valor) + " em " + f.parcelas + "x" + (f.entrada > 0 ? " · entrada " + C.brl(f.entrada) : "");
+    var dono = b.querySelector(".dono");
+    dono.textContent = f.atendente ? "Com " + f.atendente : "";
+    dono.hidden = !f.atendente;
     b.querySelector(".meta").textContent = f.protocolo + " · " + C.quando(f.criado_em) +
-      " · renda " + C.brl(f.renda) + (f.vendedor ? " · " + f.vendedor : "");
+      " · renda " + C.brl(f.renda);
     b.addEventListener("click", function () { abrirFicha(f.id); });
     fila.appendChild(b);
   });
@@ -412,6 +416,15 @@ function abrirFicha(id) {
                      f.ref2_nome ? f.ref2_nome + " – " + f.ref2_fone : ""].filter(Boolean).join("\n")],
     ["Recado da vendedora", f.origem === "vendedor" ? f.observacao : ""]
   ]);
+
+  var meu = f.atendente && EU && f.atendente === EU.nome;
+  $("atende").dataset.meu = meu ? "1" : "0";
+  $("atendeTxt").innerHTML = f.atendente
+    ? (meu ? "<b>Este cliente é seu.</b> Você assumiu " + C.quando(f.assumida_em || f.criado_em) + "."
+           : "Está com <b>" + f.atendente + "</b> desde " + C.dataHora(f.assumida_em || f.criado_em) + ".")
+    : "Ninguém assumiu este cliente ainda.";
+  $("btnAssumir").hidden = !!meu;
+  $("btnAssumir").textContent = f.atendente ? "Passar para mim" : "Assumir";
 
   var cf = f.conferencia || {};
   conf = window.CONFERENCIA.montar($("conf"), cf, function () { analisar(); });
@@ -628,6 +641,17 @@ $("btnObs").addEventListener("click", function () {
   Loja.salvar(atual.id, { observacao: $("aObs").value || null })
     .then(function () { C.toast("Anotação salva"); })
     .catch(function (e) { C.toast("Não salvou: " + erroSupabase(e)); });
+});
+$("btnAssumir").addEventListener("click", function () {
+  if (!atual || !EU) return;
+  var b = $("btnAssumir"); b.disabled = true;
+  Loja.salvar(atual.id, { atendente: EU.nome, assumida_em: new Date().toISOString() })
+    .then(function (f) {
+      if (f) { atual = f; atualizarNaLista(f); abrirFicha(f.id); }
+      C.toast("Cliente assumido por " + EU.nome);
+    })
+    .catch(function (e) { C.toast("Não deu: " + erroSupabase(e)); })
+    .then(function () { b.disabled = false; });
 });
 $("btnVoltar").addEventListener("click", function () { atual = null; ver("novas"); });
 Array.prototype.forEach.call($("tabs").children, function (b) {

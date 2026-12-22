@@ -22,6 +22,16 @@ encher("f_vinc", "tipo_renda", "Escolha");
 encher("f_tempo", "tempo_emprego", "Escolha");
 
 
+/* ---------- seletores de aparelho ---------- */
+var apar = window.APARELHO.montar($("f_aparelho"), {
+  comPreco: false, rotulo: "Marca",
+  aoMudar: function (a) {
+    if (a.preco && a.completo && !(C.valorDe("f_valor") > 0)) C.porDinheiro("f_valor", a.preco);
+    avaliar();
+  }
+});
+var aparTroca = null;
+
 /* ---------- conferencia (bloco compartilhado com o painel) ---------- */
 var conf = window.CONFERENCIA.montar($("conf"), {}, function () { avaliar(); });
 
@@ -31,10 +41,20 @@ $("f_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.v
 $("f_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
 ["f_renda", "f_outras", "f_valor", "f_entrada", "f_trocaValor", "f_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
 $("f_troca").addEventListener("change", function () {
-  $("f_trocaBox").hidden = this.value !== "sim";
-  if (this.value !== "sim") { $("f_trocaDesc").value = ""; C.porDinheiro("f_trocaValor", 0); }
+  var sim = this.value === "sim";
+  $("f_trocaBox").hidden = !sim;
+  if (sim && !aparTroca) {
+    aparTroca = window.APARELHO.montar($("f_trocaApar"), { rotulo: "Marca do usado",
+      aoMudar: function () { avaliar(); } });
+  }
+  if (!sim) { C.porDinheiro("f_trocaValor", 0); if (aparTroca) aparTroca.limpar(); }
   avaliar();
 });
+function trocaTexto() {
+  if ($("f_troca").value !== "sim") return null;
+  var a = aparTroca ? aparTroca.ler().texto : "";
+  return [a || "aparelho usado", $("f_trocaEstado").value].filter(Boolean).join(" · ");
+}
 
 var PARC = [3, 4, 5, 6, 8, 10, 12], parcSel = 10;
 PARC.forEach(function (n) {
@@ -69,7 +89,7 @@ function paraMotor() {
   return Object.assign({
     renda: C.valorDe("f_renda"), outras_parcelas: C.valorDe("f_outras"),
     valor: C.valorDe("f_valor"), entrada: C.valorDe("f_entrada"), parcelas: parcSel,
-    aparelho_entrada: $("f_troca").value === "sim" ? $("f_trocaDesc").value.trim() : null,
+    aparelho_entrada: trocaTexto(),
     aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
     parcela_desejada: C.valorDe("f_cabe"),
     tipo_renda: $("f_vinc").value, tempo_emprego: $("f_tempo").value, moradia: $("f_moradia").value
@@ -177,7 +197,7 @@ function desenharResultado(r) {
 
   var linhas = [
     ["Aparelho", C.valorDe("f_valor") > 0
-        ? ($("f_prod").value || "não informado") + " · " + C.brl(C.valorDe("f_valor"))
+        ? ((apar.ler().texto || "não informado") + " · " + C.brl(C.valorDe("f_valor")))
         : "ainda não escolheu"],
     ["Entrada", C.brl(r.entrada_total) +
        (r.entrada_aparelho > 0 ? " (" + C.brl(r.entrada_dinheiro) + " + aparelho " +
@@ -294,9 +314,9 @@ $("btnEnviar").addEventListener("click", function () {
     empresa: $("f_emp").value.trim(), cargo: $("f_cargo").value.trim(),
     tempo_emprego: $("f_tempo").value,
     renda: C.valorDe("f_renda"), outras_parcelas: C.valorDe("f_outras"),
-    produto: $("f_prod").value.trim(), valor: C.valorDe("f_valor"),
+    produto: apar.ler().texto || null, valor: C.valorDe("f_valor"),
     entrada: C.valorDe("f_entrada"), parcelas: parcSel,
-    aparelho_entrada: $("f_troca").value === "sim" ? ($("f_trocaDesc").value.trim() || "sim") : null,
+    aparelho_entrada: trocaTexto(),
     aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
     parcela_desejada: C.valorDe("f_cabe"),
     historico_loja: conferencia().historico_loja,

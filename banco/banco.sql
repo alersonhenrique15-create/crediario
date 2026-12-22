@@ -387,8 +387,8 @@ begin
               then E'\n' || 'Dá na entrada: ' || new.aparelho_entrada else '' end ||
          case when coalesce(new.parcela_desejada,0) > 0
               then E'\n' || 'Diz que cabe: ' || public.brl(new.parcela_desejada) || '/mês' else '' end ||
-         case when new.origem = 'vendedor' and new.vendedor is not null
-              then E'\n' || 'Preenchida por: ' || new.vendedor else '' end ||
+         case when coalesce(new.atendente,'') <> ''
+              then E'\n' || 'Está com: ' || new.atendente else '' end ||
          case when link <> '' then E'\n\n' || 'Abrir painel: ' || link else '' end;
 
   perform public.notificar_telegram(txt, new.id);
@@ -606,6 +606,8 @@ alter table public.fichas add column if not exists politica_versao   text;
 alter table public.fichas add column if not exists aparelho_entrada       text;
 alter table public.fichas add column if not exists aparelho_entrada_valor numeric(12,2);
 alter table public.fichas add column if not exists parcela_desejada       numeric(12,2);
+alter table public.fichas add column if not exists atendente              text;
+alter table public.fichas add column if not exists assumida_em            timestamptz;
 
 -- parametros da politica que o dono ajusta no painel
 alter table public.regras add column if not exists politica jsonb not null default '{}'::jsonb;
@@ -677,7 +679,7 @@ begin
     produto, valor, entrada, parcelas, historico_loja,
     aparelho_entrada, aparelho_entrada_valor, parcela_desejada,
     ref1_nome, ref1_fone, ref2_nome, ref2_fone,
-    autorizou_consulta, origem, vendedor, ip_hash,
+    autorizou_consulta, origem, vendedor, atendente, assumida_em, ip_hash,
     conferencia, score, faixa, decisao_sugerida, limite_sugerido,
     entrada_exigida, parcela_calc, comprometimento, politica_versao, observacao, status, visto
   ) values (
