@@ -449,37 +449,29 @@ var MSG = {
       "Para retirar, venha até a loja *com seu documento original*. A retirada é só pelo titular. " +
       "Qual o melhor dia e horário pra você?";
   },
-  contraproposta: function (f, c) {
-    return "Olá, " + C.primeiro(f.nome) + "! 😊\n\nAnalisamos sua ficha na *" + (CFG.loja || "loja") +
-      "*. Do jeito que veio não deu para aprovar, mas consegui uma condição pra você:\n\n" +
-      "📱 *" + (f.produto || "Aparelho") + "*\n" +
-      "✅ Entrada de *" + C.brl(c.entrada) + "* e o restante em *" + c.prazo + "x de " + C.brl(c.parcela) + "*\n\n" +
-      "Na primeira compra o limite é menor mesmo. Pagando esse, o seu limite sobe para a próxima. " +
-      "Posso separar o aparelho pra você?";
-  },
   recusado: function (f) {
     return "Olá, " + C.primeiro(f.nome) + "!\n\nObrigado pelo interesse na *" + (CFG.loja || "loja") +
-      "*. Analisamos sua ficha e, neste momento, não conseguimos aprovar a compra no boleto.\n\n" +
-      "Você pode comprar à vista com desconto, no cartão, ou voltar a falar com a gente com uma entrada maior. " +
-      "Quer que eu te mande as condições?";
+      "*. Analisamos sua ficha e, neste momento, *não conseguimos aprovar* a compra no boleto.\n\n" +
+      "Mas ainda dá pra você levar seu aparelho:\n\n" +
+      "💳 À vista ou no cartão\n" +
+      "💰 Com uma entrada maior\n" +
+      "👥 Ou a ficha pode ser feita *no nome de outra pessoa* — ela precisa vir até a loja " +
+      "com o documento original dela\n\n" +
+      "Me chama aqui que a gente vê a melhor forma pra você. 😉";
   }
 };
 function decidir(tipo) {
   if (!atual || !ultimo) return;
   decisaoEscolhida = tipo;
-  var r = ultimo, cp = r.contraproposta;
+  var r = ultimo;
   $("condicoes").hidden = tipo === "recusado";
   if (tipo === "aprovado") {
     C.porDinheiro("d_valor", atual.valor);
     C.porDinheiro("d_entrada", Math.max(atual.entrada, r.entrada_minima));
     $("d_prazo").value = Math.min(atual.parcelas, r.prazo_max);
-  } else if (tipo === "contraproposta") {
-    C.porDinheiro("d_valor", cp ? cp.valor : atual.valor);
-    C.porDinheiro("d_entrada", cp ? cp.entrada : r.entrada_minima);
-    $("d_prazo").value = cp ? cp.prazo : r.prazo_max;
   }
   var c = pintarParcela();
-  $("replyLab").textContent = "Mensagem para o cliente · " + rotulo(tipo);
+  $("replyLab").textContent = tipo === "aprovado" ? "Mensagem de aprovação" : "Mensagem de recusa";
   $("replyTxt").value = MSG[tipo](atual, c);
   $("reply").hidden = false;
   $("replyNota").textContent = AUTO_WA
@@ -608,7 +600,6 @@ function salvarIntegracoes() {
 $("d_prazo").addEventListener("input", refazerMensagem);
 $("replyTxt").addEventListener("input", atualizarWa);
 $("dAprova").addEventListener("click", function () { decidir("aprovado"); });
-$("dContra").addEventListener("click", function () { decidir("contraproposta"); });
 $("dRecusa").addEventListener("click", function () { decidir("recusado"); });
 $("btnConfirmar").addEventListener("click", confirmar);
 $("btnCancelar").addEventListener("click", function () { $("reply").hidden = true; decisaoEscolhida = null; });

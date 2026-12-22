@@ -168,6 +168,7 @@ input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--bad);b
 .score-num small{font-size:13px;color:var(--ink-3);letter-spacing:0;margin-left:2px}
 .reason{font-size:13.5px;color:var(--ink-2);margin:10px 0 0}
 .decide{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.decide.decide-2{grid-template-columns:1fr 1fr}
 .decide button{border-radius:11px;padding:13px 6px;font:700 14px var(--f-display);cursor:pointer;border:1px solid}
 .d-ok{background:var(--ok);color:#FFF;border-color:var(--ok)}
 .d-warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn-line)}
