@@ -12,8 +12,8 @@ window.CREDIARIO = {
   cidade:      "Luz, MG",
   whatsLoja:   "5537991486624",
 
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://aqdgkqeevnjteateszic.supabase.co",
+  supabaseKey: "sb_publishable_2aEBIHHzer8lN5jZuyR3qg_oOJRsiCf",
 
   /* logins da equipe (a senha de cada um fica no Supabase, nunca aqui) */
   dominioLogin: "tecnocell.app",
