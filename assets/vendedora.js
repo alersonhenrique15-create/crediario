@@ -23,13 +23,7 @@ encher("f_tempo", "tempo_emprego", "Escolha");
 
 
 /* ---------- seletores de aparelho ---------- */
-var apar = window.APARELHO.montar($("f_aparelho"), {
-  comPreco: false, rotulo: "Marca",
-  aoMudar: function (a) {
-    if (a.preco && a.completo && !(C.valorDe("f_valor") > 0)) C.porDinheiro("f_valor", a.preco);
-    avaliar();
-  }
-});
+var apar = window.APARELHO.montar($("f_aparelho"), { rotulo: "Marca", aoMudar: function () { avaliar(); } });
 var aparTroca = null;
 
 /* ---------- conferencia (bloco compartilhado com o painel) ---------- */
@@ -39,7 +33,7 @@ var conf = window.CONFERENCIA.montar($("conf"), {}, function () { avaliar(); });
 ["f_fone"].forEach(function (id) { $(id).addEventListener("input", function () { this.value = C.mascFone(this.value); }); });
 $("f_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.value); });
 $("f_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
-["f_renda", "f_outras", "f_valor", "f_entrada", "f_trocaValor", "f_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
+["f_renda", "f_outras", "f_entrada", "f_trocaValor", "f_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
 $("f_troca").addEventListener("change", function () {
   var sim = this.value === "sim";
   $("f_trocaBox").hidden = !sim;
@@ -88,7 +82,7 @@ function paraMotor() {
   var cf = conferencia();
   return Object.assign({
     renda: C.valorDe("f_renda"), outras_parcelas: C.valorDe("f_outras"),
-    valor: C.valorDe("f_valor"), entrada: C.valorDe("f_entrada"), parcelas: parcSel,
+    valor: 0, entrada: C.valorDe("f_entrada"), parcelas: parcSel,
     aparelho_entrada: trocaTexto(),
     aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
     parcela_desejada: C.valorDe("f_cabe"),
@@ -100,8 +94,7 @@ function paraMotor() {
 function avaliar() {
   var r = P.avaliar(paraMotor(), CFG_POL);
   ultimo = r;
-  var temCompra = C.valorDe("f_renda") > 0 &&
-                  (C.valorDe("f_valor") > 0 || C.valorDe("f_cabe") > 0);
+  var temCompra = C.valorDe("f_renda") > 0 && C.valorDe("f_cabe") > 0;
   $("veredito").hidden = (passo === 5);
   $("vScore").innerHTML = (temCompra ? r.score : "—") + "<small>/1000</small>";
   $("vFaixa").className = "pill sm " + (temCompra ? ("p-" + r.cor) : "p-idle");
@@ -120,14 +113,7 @@ function avaliar() {
       : "Ele diz que cabe <b>" + C.brl(pc.quer) + "</b>, mas pela renda o teto é <b>" +
         C.brl(r.parcela_max) + "</b>. Confirme se sobra isso mesmo todo mês.";
   }
-  if (temCompra && passo === 3 && C.valorDe("f_valor") > 0) {
-    $("achadoCompra").hidden = false;
-    $("achadoCompra").className = "achado" + (r.decisao === "aprovar" ? " bom" : r.decisao === "recusar" ? " ruim" : "");
-    $("achadoCompra").innerHTML = "<b>" + C.brl(r.parcela) + "</b> por mês em " + parcSel + "x · " +
-      "compromete <b>" + (r.comprometimento || 0) + "%</b> da renda. " +
-      (r.financiado > r.limite ? "A política libera <b>" + C.brl(r.limite) + "</b> de crediário para esse perfil."
-                               : "Dentro do limite deste cliente.");
-  }
+  $("achadoCompra").hidden = true;
   if (passo === 5) desenharResultado(r);
   return r;
 }
@@ -165,12 +151,8 @@ function validar(n) {
   }
   if (n === 3) {
     $("e3").hidden = true;
-    if (!(C.valorDe("f_cabe") > 0) && !(C.valorDe("f_valor") > 0)) {
-      erro("e3", "Preencha pelo menos quanto cabe por mês, ou o valor do aparelho.");
-      return false;
-    }
-    if (C.valorDe("f_valor") > 0 && C.valorDe("f_entrada") > C.valorDe("f_valor")) {
-      erro("e3", "A entrada não pode ser maior que o valor do aparelho."); return false;
+    if (!(C.valorDe("f_cabe") > 0)) {
+      erro("e3", "Pergunte quanto cabe por mês — é por aí que a análise começa."); return false;
     }
     return true;
   }
@@ -196,9 +178,8 @@ function desenharResultado(r) {
   $("rFaixa").textContent = "Faixa " + r.faixa + " · " + r.faixa_rotulo;
 
   var linhas = [
-    ["Aparelho", C.valorDe("f_valor") > 0
-        ? ((apar.ler().texto || "não informado") + " · " + C.brl(C.valorDe("f_valor")))
-        : "ainda não escolheu"],
+    ["Aparelho que ele quer", apar.ler().texto || "ainda não escolheu"],
+    ["Pode levar até", r.poder_compra ? C.brl(r.poder_compra.leva_ate) + " em " + r.poder_compra.prazo + "x" : ""],
     ["Entrada", C.brl(r.entrada_total) +
        (r.entrada_aparelho > 0 ? " (" + C.brl(r.entrada_dinheiro) + " + aparelho " +
         C.brl(r.entrada_aparelho) + ")" : "")],
@@ -215,13 +196,20 @@ function desenharResultado(r) {
     dt.textContent = x[0]; dd.textContent = x[1]; d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
   });
 
-  var cp = r.contraproposta;
-  $("rProposta").hidden = !cp;
+  var cp = r.contraproposta, pc = r.poder_compra;
+  $("rProposta").hidden = !(cp || pc);
   if (cp) {
     $("rPropostaTxt").innerHTML = "Entrada de <b>" + C.brl(cp.entrada) + "</b> e o resto em <b>" +
       cp.prazo + "x de " + C.brl(cp.parcela) + "</b>.";
     $("rPropostaOu").textContent = "Ou levar um aparelho de até " + C.brl(cp.alternativa_valor) +
       " sem entrada, em " + cp.prazo + "x de " + C.brl(cp.alternativa_parcela) + ".";
+  } else if (pc) {
+    $("rPropostaTxt").innerHTML = "Pagando <b>" + C.brl(pc.quer) + " por mês</b> em " + pc.prazo +
+      "x, ele leva um aparelho de até <b>" + C.brl(pc.leva_ate) + "</b>.";
+    var maisUm = Math.round(r.parcela_max - pc.quer);
+    $("rPropostaOu").textContent = maisUm > 20
+      ? "Pela renda dele ainda cabe até " + C.brl(r.parcela_max) + " por mês — dá para subir um pouco se ele quiser um aparelho melhor."
+      : "Já está no limite do que cabe na renda dele. Para subir, só com mais entrada.";
   }
 
   [["cBloqueios", "rBloqueios", r.bloqueios], ["cAlertas", "rAlertas", r.alertas],
@@ -314,7 +302,7 @@ $("btnEnviar").addEventListener("click", function () {
     empresa: $("f_emp").value.trim(), cargo: $("f_cargo").value.trim(),
     tempo_emprego: $("f_tempo").value,
     renda: C.valorDe("f_renda"), outras_parcelas: C.valorDe("f_outras"),
-    produto: apar.ler().texto || null, valor: C.valorDe("f_valor"),
+    produto: apar.ler().texto || null, valor: 0,
     entrada: C.valorDe("f_entrada"), parcelas: parcSel,
     aparelho_entrada: trocaTexto(),
     aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,

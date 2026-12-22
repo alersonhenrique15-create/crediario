@@ -24,7 +24,7 @@ encher("c_tempo", "tempo_emprego", "Escolha");
 });
 $("c_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.value); });
 $("c_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
-["c_renda", "c_outras", "c_valor", "c_entrada", "c_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
+["c_renda", "c_outras", "c_entrada", "c_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
 document.addEventListener("input", function (e) {
   if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
 });
@@ -62,13 +62,7 @@ $("c_cabe").addEventListener("input", function () {
 });
 
 /* ---------- aparelhos ---------- */
-apar = window.APARELHO.montar($("c_aparelho"), {
-  comPreco: true, rotulo: "Marca",
-  aoMudar: function (a) {
-    $("boxValor").hidden = !a.texto;
-    if (a.preco && a.completo && !(C.valorDe("c_valor") > 0)) C.porDinheiro("c_valor", a.preco);
-  }
-});
+apar = window.APARELHO.montar($("c_aparelho"), { rotulo: "Marca" });
 
 [["sim", "SIM, tenho"], ["nao", "Não tenho"]].forEach(function (par) {
   var b = document.createElement("button");
@@ -106,12 +100,9 @@ function erro(n, msg, foco) {
 function valida(n) {
   $("err" + n).hidden = true;
   if (n === 1) {
-    if (!(C.valorDe("c_cabe") > 0) && !(C.valorDe("c_valor") > 0)) {
+    if (!(C.valorDe("c_cabe") > 0)) {
       erro(1, "Diga quanto cabe no seu bolso por mês — é só uma ideia, dá para ajustar depois.", "c_cabe");
       return false;
-    }
-    if (C.valorDe("c_valor") > 0 && C.valorDe("c_entrada") > C.valorDe("c_valor")) {
-      erro(1, "A entrada não pode ser maior que o valor do aparelho.", "c_entrada"); return false;
     }
     return true;
   }
@@ -169,7 +160,7 @@ function dados() {
     moradia: $("c_moradia").value, vinculo: $("c_vinc").value,
     empresa: $("c_emp").value.trim(), tempo_emprego: $("c_tempo").value,
     renda: C.valorDe("c_renda"), outras_parcelas: C.valorDe("c_outras"),
-    produto: apar.ler().texto || null, valor: C.valorDe("c_valor"),
+    produto: apar.ler().texto || null, valor: 0,
     entrada: C.valorDe("c_entrada"), parcelas: parcSel,
     parcela_desejada: C.valorDe("c_cabe"),
     aparelho_entrada: trocaTexto(),
@@ -192,7 +183,6 @@ function textoFicha(d, proto) {
     "*Já paga de parcelas:* " + C.brl(d.outras_parcelas), "",
     "📱 *COMPRA*", "*Cabe por mês:* " + C.brl(d.parcela_desejada),
     "*Aparelho:* " + (d.produto || "ainda não escolheu"),
-    "*Valor:* " + (d.valor > 0 ? C.brl(d.valor) : "a definir"),
     "*Entrada:* " + C.brl(d.entrada),
     "*Dá na entrada:* " + (d.aparelho_entrada || "não"),
     "*Parcelas:* " + d.parcelas + "x", "*Já comprou aqui:* " + rotulo("c_hist"), "",

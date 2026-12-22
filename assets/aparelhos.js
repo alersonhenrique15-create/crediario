@@ -1,75 +1,48 @@
 /* =====================================================================
-   APARELHOS - gerado do estoque real da Tecno Cell (Mercado Phone).
-   n = nome do modelo | gb = armazenamentos | p = preco de venda tipico.
-   Para atualizar, e so me pedir: eu leio o estoque de novo e regero.
+   APARELHOS - lista de modelos para escolher.
+   Nao depende do estoque: o cliente escolhe o que ele quer, mesmo que
+   a loja va buscar depois. Para incluir um modelo novo, e so me pedir.
    ===================================================================== */
 window.APARELHOS = {
   "iPhone": [
-    { n: "iPhone 18 Pro", gb: ["256GB"], p:13000 },
-    { n: "iPhone 18 Pro Max", gb: ["256GB"], p:13000 },
-    { n: "iPhone 17", gb: ["256GB"], p:12200 },
-    { n: "iPhone 17 Pro Max", gb: ["256GB", "512GB"], p:12200 },
-    { n: "iPhone 16", gb: ["128GB"], p:4100 },
-    { n: "iPhone 16 Plus", gb: ["128GB"] },
-    { n: "iPhone 16 Pro", gb: ["128GB"] },
-    { n: "iPhone 16 Pro Max", gb: ["256GB", "512GB"], p:5800 },
-    { n: "iPhone 15", gb: ["128GB"], p:5000 },
-    { n: "iPhone 15 Plus", gb: ["128GB"], p:6200 },
-    { n: "iPhone 15 Pro", gb: ["128GB"], p:7200 },
-    { n: "iPhone 15 Pro Max", gb: ["256GB"], p:4450 },
-    { n: "iPhone 14", gb: ["128GB", "256GB"], p:5250 },
-    { n: "iPhone 14 Plus", gb: ["128GB"], p:4300 },
-    { n: "iPhone 14 Pro", gb: ["128GB", "256GB"], p:6299 },
-    { n: "iPhone 14 Pro Max", gb: ["128GB", "256GB", "512GB"], p:5900 },
-    { n: "iPhone 13", gb: ["128GB", "256GB"], p:4800 },
-    { n: "iPhone 13 Pro", gb: ["128GB", "256GB"], p:4700 },
-    { n: "iPhone 13 Pro Max", gb: ["128GB", "256GB", "512GB"], p:5799 },
-    { n: "iPhone 12", gb: ["64GB", "128GB"], p:3450 },
-    { n: "iPhone 12 Pro", gb: ["128GB", "256GB"], p:4100 },
-    { n: "iPhone 12 Pro Max", gb: ["128GB", "256GB", "512GB"], p:5099 },
-    { n: "iPhone 11", gb: ["64GB", "128GB"], p:2599 },
-    { n: "iPhone 11 Pro", gb: ["64GB"], p:1800 },
-    { n: "iPhone 11 Pro Max", gb: ["64GB", "256GB"], p:4500 },
-    { n: "iPhone 8 Plus", gb: ["64GB"], p:1450 }
+    "iPhone 18 Pro Max", "iPhone 18 Pro", "iPhone 18",
+    "iPhone 17 Pro Max", "iPhone 17 Pro", "iPhone 17 Air", "iPhone 17",
+    "iPhone 16 Pro Max", "iPhone 16 Pro", "iPhone 16 Plus", "iPhone 16", "iPhone 16e",
+    "iPhone 15 Pro Max", "iPhone 15 Pro", "iPhone 15 Plus", "iPhone 15",
+    "iPhone 14 Pro Max", "iPhone 14 Pro", "iPhone 14 Plus", "iPhone 14",
+    "iPhone 13 Pro Max", "iPhone 13 Pro", "iPhone 13", "iPhone 13 mini",
+    "iPhone 12 Pro Max", "iPhone 12 Pro", "iPhone 12", "iPhone 12 mini",
+    "iPhone 11 Pro Max", "iPhone 11 Pro", "iPhone 11",
+    "iPhone XR", "iPhone XS Max", "iPhone XS",
+    "iPhone SE (2022)", "iPhone SE (2020)"
   ],
   "Samsung": [
-    { n: "Samsung Galaxy S22", gb: ["64GB", "128GB", "256GB", "512GB"] },
-    { n: "Samsung Galaxy A17", gb: ["128GB"], p:1300 }
+    "Galaxy S25 Ultra", "Galaxy S25+", "Galaxy S25",
+    "Galaxy S24 Ultra", "Galaxy S24+", "Galaxy S24", "Galaxy S24 FE",
+    "Galaxy S23 Ultra", "Galaxy S23", "Galaxy S22",
+    "Galaxy Z Flip 6", "Galaxy Z Fold 6",
+    "Galaxy A56", "Galaxy A55", "Galaxy A36", "Galaxy A35",
+    "Galaxy A26", "Galaxy A25", "Galaxy A17", "Galaxy A16", "Galaxy A15",
+    "Galaxy A06", "Galaxy A05", "Galaxy A05s",
+    "Galaxy M55", "Galaxy M35", "Galaxy M15"
   ],
   "Xiaomi": [
-    { n: "POCO C95 Pro", gb: ["128GB"], p:2400 },
-    { n: "POCO C85", gb: ["256GB"], p:2400 },
-    { n: "Redmi 17", gb: ["256GB"] },
-    { n: "Redmi Note 17", gb: ["128GB", "256GB"] },
-    { n: "Redmi Note 17 Pro Max", gb: ["256GB"] },
-    { n: "Redmi Note 15 PRO+", gb: ["256GB"] },
-    { n: "Redmi Note 15 Pro", gb: ["256GB"] },
-    { n: "Redmi 14C", gb: ["256GB"], p:1550 },
-    { n: "Redmi 13C", gb: ["128GB"], p:1249 },
-    { n: "Redmi 13X", gb: ["256GB"] },
-    { n: "Redmi 12", gb: ["64GB", "128GB", "256GB", "512GB"] },
-    { n: "Redmi Note 12", gb: ["64GB", "128GB", "256GB", "512GB"], p:1589 },
-    { n: "Redmi Note 11", gb: ["128GB"], p:1100 },
-    { n: "Redmi Note 11S", gb: ["128GB"], p:1199 },
-    { n: "Xiaomi 11 Lite 5G Ne", gb: ["64GB", "128GB", "256GB", "512GB"] },
-    { n: "Mi 10T", gb: ["64GB", "128GB", "256GB", "512GB"] },
-    { n: "Redmi Note 10", gb: ["128GB"], p:749 },
-    { n: "Redmi Note 10 Pro Max", gb: ["64GB", "128GB", "256GB", "512GB"], p:1750 },
-    { n: "Redmi Note 10S", gb: ["64GB"], p:1100 },
-    { n: "Redmi 9A", gb: ["32GB"], p:730 },
-    { n: "POCO X8 Pro", gb: ["256GB", "512GB"], p:1800 },
-    { n: "POCO X8 Pro Max", gb: ["256GB", "512GB"], p:3800 },
-    { n: "POCO X7 Pro", gb: ["256GB"], p:1800 },
-    { n: "POCO X5 Pro", gb: ["256GB"], p:1900 },
-    { n: "Redmi A5", gb: ["128GB"], p:1290 },
-    { n: "POCO F4 GT", gb: ["256GB"], p:4299 },
-    { n: "POCO X4 Pro", gb: ["256GB"], p:2000 },
-    { n: "POCO F3", gb: ["128GB"], p:1900 },
-    { n: "POCO M3", gb: ["64GB"], p:750 }
+    "Redmi Note 15 Pro+", "Redmi Note 15 Pro", "Redmi Note 15",
+    "Redmi Note 14 Pro+", "Redmi Note 14 Pro", "Redmi Note 14",
+    "Redmi Note 13 Pro+", "Redmi Note 13 Pro", "Redmi Note 13",
+    "Redmi Note 12 Pro", "Redmi Note 12",
+    "Redmi 15", "Redmi 14C", "Redmi 13C", "Redmi A3", "Redmi A5",
+    "POCO X7 Pro", "POCO X7", "POCO X6 Pro", "POCO X6",
+    "POCO M6 Pro", "POCO M6", "POCO C75", "POCO C65",
+    "Xiaomi 15", "Xiaomi 14", "Xiaomi 14T Pro"
   ],
-  "Outras": [
-    { n: "Realme C85", gb: ["256GB"], p:1500 },
-    { n: "Realme 14", gb: ["256GB"] }
-  ]
+  "Motorola": [
+    "Edge 60 Pro", "Edge 60", "Edge 50 Ultra", "Edge 50 Pro", "Edge 50 Fusion",
+    "Moto G85", "Moto G75", "Moto G55", "Moto G54", "Moto G35", "Moto G34",
+    "Moto G24", "Moto G15", "Moto G05", "Moto E15", "Moto E14"
+  ],
+  "Realme": ["Realme 14 Pro+", "Realme 14 Pro", "Realme 13 Pro", "Realme C85", "Realme C75", "Realme C61"],
+  "Infinix": ["Infinix Note 50", "Infinix Note 40", "Infinix Hot 50", "Infinix Smart 9"]
 };
-window.APARELHOS_MARCAS = ["iPhone", "Samsung", "Xiaomi", "Outras", "Outra marca"];
+window.APARELHOS_MARCAS = ["iPhone", "Samsung", "Xiaomi", "Motorola", "Realme", "Infinix", "Outra marca"];
+window.APARELHOS_GB = ["32GB", "64GB", "128GB", "256GB", "512GB", "1TB"];

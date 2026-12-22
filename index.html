@@ -48,21 +48,20 @@
 
     <!-- 1. O QUE QUER -->
     <section class="card" id="e1">
-      <h2>Quanto cabe no seu bolso?<small>É por aqui que tudo começa</small></h2>
-      <div class="fields">
-        <label class="f destaque-campo"><span>Parcela por mês</span>
-          <div class="money-wrap"><span class="cur">R$</span>
-            <input id="c_cabe" type="text" class="money grande" inputmode="numeric" placeholder="0,00"></div></label>
+      <div class="pergunta-grande">
+        <b>Qual a parcela que cabe no seu bolso?</b>
+        <small>Pense no valor que você paga tranquilo todo mês, sem apertar.</small>
+        <div class="money-wrap"><span class="cur">R$</span>
+          <input id="c_cabe" type="text" class="money grande" inputmode="numeric" placeholder="0,00"></div>
+      </div>
+      <div class="fields" style="margin-top:14px">
         <div class="atalhos" id="atalhoParcela"></div>
         <label class="f"><span>Em quantas vezes você prefere pagar</span><div class="chips" id="c_parc"></div></label>
+        <label class="f"><span>Tem entrada? <em>(se não tiver, deixe zerado)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
 
-        <div class="divisor">E o aparelho?</div>
-        <p class="note">Se já sabe qual quer, escolha abaixo. Se ainda não decidiu, é só pular — você escolhe na loja.</p>
+        <div class="divisor">Já sabe qual aparelho quer?</div>
+        <p class="note">Se ainda não decidiu, pule esta parte — você escolhe na loja.</p>
         <div id="c_aparelho"></div>
-        <div class="row2" id="boxValor" hidden>
-          <label class="f"><span>Valor <em>(se souber)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
-          <label class="f"><span>Entrada <em>(se tiver)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
-        </div>
 
         <div class="divisor">Tem um aparelho usado para dar de entrada?</div>
         <div class="sn" id="c_troca"></div>

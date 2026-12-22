@@ -186,7 +186,8 @@ function avaliar(d, cfg) {
   var valor = Number(d.valor) || 0;
   var entradaDinheiro = Math.max(0, Number(d.entrada) || 0);
   var entradaAparelho = Math.max(0, Number(d.aparelho_entrada_valor) || 0);
-  var entrada = Math.min(entradaDinheiro + entradaAparelho, valor);
+  var entrada = entradaDinheiro + entradaAparelho;
+  if (valor > 0) entrada = Math.min(entrada, valor);
   var prazo = Math.max(1, Math.min(Number(d.parcelas) || 12, cfg.prazo_max));
   var financiado = Math.max(0, valor - entrada);
   var pctEntrada = valor > 0 ? entrada / valor * 100 : 0;
@@ -261,6 +262,8 @@ function avaliar(d, cfg) {
   if (cfg.bloqueia_sem_documento && d.doc_conferido === false) {
     bloqueios.push("Documento com foto não foi conferido pessoalmente.");
   }
+  var faltaConferir = d.doc_conferido === undefined || d.titular_ok === undefined;
+  if (faltaConferir) alertas.push("Falta fazer a conferência: documento, titular e SPC.");
   if (d.cpf_irregular) {
     bloqueios.push("CPF irregular na Receita Federal.");
   }
@@ -300,6 +303,8 @@ function avaliar(d, cfg) {
   var decisao, rotulo, cor;
   if (bloqueios.length) {
     decisao = "recusar"; rotulo = "Recusar"; cor = "bad";
+  } else if (faltaConferir) {
+    decisao = "conferir"; rotulo = "Falta conferir"; cor = "idle";
   } else if (semCompra) {
     if (faixa.letra === "A" || faixa.letra === "B") { decisao = "aprovar"; rotulo = "Pré-aprovar"; cor = "ok"; }
     else if (faixa.letra === "C") { decisao = "mesa"; rotulo = "Decisão do Alerson"; cor = "warn"; }
@@ -323,7 +328,8 @@ function avaliar(d, cfg) {
     poder = {
       quer: parcelaQuer,
       cabe_no_teto: parcelaQuer <= parcelaMax + 0.5,
-      leva_ate: arredondaBaixo(Math.min(valorQueCabe(usavel, prazoMax, cfg.juros_mes), limite), 50),
+      leva_ate: arredondaBaixo(
+        Math.min(valorQueCabe(usavel, prazoMax, cfg.juros_mes), limite) + entrada, 50),
       prazo: prazoMax
     };
     if (!poder.cabe_no_teto) {
@@ -373,7 +379,7 @@ function avaliar(d, cfg) {
     score: Math.round(score),
     faixa: faixa.letra,
     faixa_rotulo: faixa.rotulo,
-    decisao: decisao, rotulo: rotulo, cor: cor,
+    decisao: decisao, rotulo: rotulo, cor: cor, falta_conferir: faltaConferir,
     blocos: blocos,
     bloqueios: bloqueios, alertas: alertas, recomendacoes: recomendacoes,
     limite: limite, limite_motivo: quemMandou,

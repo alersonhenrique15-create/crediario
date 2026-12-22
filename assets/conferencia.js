@@ -7,13 +7,13 @@
 var P = global.POLITICA;
 
 var PERGUNTAS = [
-  { k: "doc_conferido", t: "A pessoa da foto do documento é quem está na frente?",
-    s: "RG ou CNH original na mão, não foto no celular" },
-  { k: "titular_ok", t: "A compra é para ela mesma?",
-    s: "Se for para outra pessoa, o crediário é da outra pessoa" },
-  { k: "selfie_ok", t: "Tirou a selfie dela segurando o documento?",
+  { k: "doc_conferido", t: "O documento confere com o cliente que está na sua frente?",
+    s: "RG ou CNH original na mão — foto no celular não vale" },
+  { k: "titular_ok", t: "A compra é para o próprio cliente?",
+    s: "Se for para outra pessoa, a ficha tem que ser no nome dela" },
+  { k: "selfie_ok", t: "Você tirou a selfie do cliente segurando o documento?",
     s: "Guarde junto da ficha. Resolve quase toda discussão depois" },
-  { k: "comprovante_residencia", t: "Trouxe comprovante de endereço?",
+  { k: "comprovante_residencia", t: "O cliente trouxe comprovante de endereço?",
     s: "Conta de luz, água ou internet dos últimos 60 dias" }
 ];
 
@@ -86,7 +86,7 @@ function montar(alvo, valores, aoMudar) {
 
   /* SPC / Serasa */
   var pb = cria("div", "pergunta");
-  pb.appendChild(cria("b", null, "Consultou o CPF no SPC/Serasa?"));
+  pb.appendChild(cria("b", null, "Você consultou o CPF do cliente no SPC/Serasa?"));
   pb.appendChild(cria("small", null, "Sem isso a análise fica no escuro"));
   var snb = cria("div", "sn");
   resp.bureau_consultado = valores.bureau_consultado === true ? "sim"
@@ -149,10 +149,11 @@ function montar(alvo, valores, aoMudar) {
     var consultou = resp.bureau_consultado === "sim";
     var score = consultou && el("cf_score") && el("cf_score").value
       ? parseInt(String(el("cf_score").value).replace(/\D/g, ""), 10) : null;
+    function simNaoOuNada(v) { return v ? v === "sim" : undefined; }
     return {
-      doc_conferido: resp.doc_conferido === "sim",
+      doc_conferido: simNaoOuNada(resp.doc_conferido),
       doc_respondido: !!resp.doc_conferido,
-      titular_ok: resp.titular_ok === "sim",
+      titular_ok: simNaoOuNada(resp.titular_ok),
       terceiro: resp.titular_ok === "nao",
       titular_respondido: !!resp.titular_ok,
       selfie_ok: resp.selfie_ok === "sim",

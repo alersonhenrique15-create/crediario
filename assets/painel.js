@@ -339,8 +339,13 @@ function desenharVeredito(r) {
     "Parcela máxima dentro do teto de " + CFG_POL.teto_renda_pct + "%: " + C.brl(r.parcela_max) +
     (atual.outras_parcelas ? " (já descontando as outras parcelas dele)." : ".");
 
-  var cp = r.contraproposta;
-  $("aProposta").hidden = !cp;
+  var cp = r.contraproposta, pc = r.poder_compra;
+  $("aProposta").hidden = !(cp || pc);
+  if (!cp && pc) {
+    $("aPropostaTxt").innerHTML = "Pagando <b>" + C.brl(pc.quer) + " por mês</b> em " + pc.prazo +
+      "x, ele leva até <b>" + C.brl(pc.leva_ate) + "</b>.";
+    $("aPropostaOu").textContent = "A vendedora fecha o aparelho e as condições com ele na loja.";
+  }
   if (cp) {
     $("aPropostaTxt").innerHTML = "Entrada de <b>" + C.brl(cp.entrada) + "</b> e o resto em <b>" +
       cp.prazo + "x de " + C.brl(cp.parcela) + "</b>.";
