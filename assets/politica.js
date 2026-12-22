@@ -191,13 +191,21 @@ function avaliar(d, cfg) {
   var financiado = Math.max(0, valor - entrada);
   var pctEntrada = valor > 0 ? entrada / valor * 100 : 0;
 
-  var parcela = parcelaPrice(financiado, prazo, cfg.juros_mes);
+  var parcelaQuer = Math.max(0, Number(d.parcela_desejada) || 0);
+  /* sem aparelho escolhido, a conta roda em cima da parcela que ele diz que cabe */
+  var semCompra = valor <= 0;
+  var tetoParcelaRenda = Math.max(0, renda * cfg.teto_renda_pct / 100 - outras);
+  /* o que ele gostaria de pagar nao reprova ninguem: a conta usa o que cabe de verdade */
+  var parcela = semCompra ? Math.min(parcelaQuer || tetoParcelaRenda, tetoParcelaRenda)
+                          : parcelaPrice(financiado, prazo, cfg.juros_mes);
   var comprometimento = renda > 0 ? (parcela + outras) / renda * 100 : null;
 
   /* ---- pontuacao ---- */
   var b = pontosBureau(d), c = pontosCapacidade(comprometimento, cfg),
       e = pontosEstabilidade(d), r = pontosRelacionamento(d),
-      v = pontosVerificacao(d), en = pontosEntrada(pctEntrada);
+      v = pontosVerificacao(d),
+      en = (valor <= 0) ? { p: 18, txt: "Entrada ainda não definida (nota neutra)" }
+                        : pontosEntrada(pctEntrada);
   if (entradaAparelho > 0) {
     en.txt += entradaDinheiro > 0
       ? " (dinheiro + aparelho usado avaliado)"
@@ -277,13 +285,13 @@ function avaliar(d, cfg) {
                  "preço que você realmente revende.");
   }
   if (d.bureau_restricao === "leve") alertas.push("Tem restrição pequena: peça o comprovante de quitação.");
-  if (novo && valor > cfg.primeira_compra_teto) {
+  if (novo && !semCompra && valor > cfg.primeira_compra_teto) {
     alertas.push("Cliente novo levando aparelho caro: é o perfil que mais dá prejuízo.");
   }
   if (!d.comprovante_renda || d.comprovante_renda === "nenhum") {
     alertas.push("Renda apenas declarada, sem comprovante.");
   }
-  if (pctEntrada === 0 && novo) alertas.push("Cliente novo sem entrada: risco alto de perda total.");
+  if (pctEntrada === 0 && novo && !semCompra) alertas.push("Cliente novo sem entrada: risco alto de perda total.");
   if (d.tipo_renda === "informal" && (!d.comprovante_renda || d.comprovante_renda === "nenhum")) {
     alertas.push("Renda informal sem extrato: não dá para medir a capacidade real.");
   }
@@ -292,6 +300,10 @@ function avaliar(d, cfg) {
   var decisao, rotulo, cor;
   if (bloqueios.length) {
     decisao = "recusar"; rotulo = "Recusar"; cor = "bad";
+  } else if (semCompra) {
+    if (faixa.letra === "A" || faixa.letra === "B") { decisao = "aprovar"; rotulo = "Pré-aprovar"; cor = "ok"; }
+    else if (faixa.letra === "C") { decisao = "mesa"; rotulo = "Decisão do Alerson"; cor = "warn"; }
+    else { decisao = "mesa"; rotulo = "Só com condição forte"; cor = "bad"; }
   } else if (financiado > limite + 0.5) {
     decisao = "condicao"; rotulo = "Aprovar com condição"; cor = "warn";
   } else if (entrada + 0.5 < entradaFaixa) {
@@ -302,6 +314,25 @@ function avaliar(d, cfg) {
     decisao = "mesa"; rotulo = "Decisão do Alerson"; cor = "warn";
   } else {
     decisao = "mesa"; rotulo = "Só com condição forte"; cor = "bad";
+  }
+
+  /* ---- o que ele leva com a parcela que disse que cabe no bolso ---- */
+  var poder = null;
+  if (parcelaQuer > 0) {
+    var usavel = Math.min(parcelaQuer, parcelaMax);
+    poder = {
+      quer: parcelaQuer,
+      cabe_no_teto: parcelaQuer <= parcelaMax + 0.5,
+      leva_ate: arredondaBaixo(Math.min(valorQueCabe(usavel, prazoMax, cfg.juros_mes), limite), 50),
+      prazo: prazoMax
+    };
+    if (!poder.cabe_no_teto) {
+      alertas.push("Ele diz que cabe " + Math.round(parcelaQuer) + " reais por mês, mas pela renda o teto " +
+                   "dele é " + Math.floor(parcelaMax) + ". Vale conferir se sobra isso mesmo.");
+    } else if (!semCompra && parcela > parcelaQuer + 0.5) {
+      alertas.push("O aparelho escolhido fica em " + Math.round(parcela) + " por mês, acima dos " +
+                   Math.round(parcelaQuer) + " que ele disse que cabe.");
+    }
   }
 
   /* ---- contraproposta: o que da para fechar AGORA ---- */
@@ -349,8 +380,9 @@ function avaliar(d, cfg) {
     parcela_max: parcelaMax, prazo_max: prazoMax,
     entrada_minima: entradaMinima, entrada_pct_faixa: faixa.entrada_pct,
     parcela: parcela, comprometimento: comprometimento === null ? null : Math.round(comprometimento * 10) / 10,
-    financiado: financiado, cliente_novo: novo,
+    financiado: financiado, cliente_novo: novo, sem_compra: semCompra,
     entrada_total: entrada, entrada_dinheiro: entradaDinheiro, entrada_aparelho: entradaAparelho,
+    poder_compra: poder,
     contraproposta: contraproposta
   };
 }

@@ -88,11 +88,13 @@
       </section>
 
       <section class="card">
-        <h2>O que você quer comprar</h2>
+        <h2>A sua compra<small>Não precisa saber ainda qual aparelho: comece pelo que cabe no bolso</small></h2>
         <div class="fields">
-          <label class="f"><span>Aparelho</span><input id="c_prod" type="text" placeholder="Ex.: iPhone 15 128GB" required></label>
+          <label class="f"><span>Qual parcela cabe no seu bolso por mês?</span><div class="money-wrap"><span class="cur">R$</span><input id="c_cabe" type="text" class="money" inputmode="numeric" placeholder="0,00" required></div></label>
+          <label class="f"><span>Em quantas vezes você prefere</span><div class="chips" id="c_parc"></div></label>
+          <label class="f"><span>Já sabe qual aparelho quer? <em>(se não souber, deixe em branco)</em></span><input id="c_prod" type="text" placeholder="Ex.: iPhone 15 128GB"></label>
           <div class="row2">
-            <label class="f"><span>Valor aproximado</span><div class="money-wrap"><span class="cur">R$</span><input id="c_valor" type="text" class="money" inputmode="numeric" placeholder="0,00" required></div></label>
+            <label class="f"><span>Valor <em>(se souber)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
             <label class="f"><span>Entrada <em>(se tiver)</em></span><div class="money-wrap"><span class="cur">R$</span><input id="c_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
           </div>
           <label class="f"><span>Quer dar um aparelho usado na entrada?</span>
@@ -102,7 +104,6 @@
             </select></label>
           <label class="f" id="c_trocaBox" hidden><span>Qual aparelho? <em>(modelo e como está)</em></span>
             <input id="c_trocaDesc" type="text" placeholder="Ex.: iPhone 11 64GB, tela boa, bateria 85%"></label>
-          <label class="f"><span>Em quantas vezes</span><div class="chips" id="c_parc"></div></label>
           <label class="f"><span>Já comprou na Tecno Cell?</span>
             <select id="c_hist" required>
               <option value="">Escolha</option>
@@ -139,7 +140,7 @@
     <section class="card done" id="pronto" hidden>
       <div class="tick">✓</div>
       <h2>Ficha enviada!</h2>
-      <p id="prontoTxt">A loja já recebeu sua ficha e está analisando. A resposta chega no seu WhatsApp.</p>
+      <p id="prontoTxt">A loja já recebeu sua ficha e está analisando. A resposta chega no seu WhatsApp — e aí é só vir escolher seu aparelho.</p>
       <div class="proto" id="protoTxt">TC-0000</div>
       <div class="docs">
         <b>PARA AGILIZAR, MANDE NO WHATSAPP DA LOJA:</b>
@@ -197,7 +198,7 @@ if (vend) {
 });
 $("c_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.value); });
 $("c_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
-["c_renda", "c_outras", "c_valor", "c_entrada"].forEach(function (id) { C.ligarDinheiro($(id)); });
+["c_renda", "c_outras", "c_valor", "c_entrada", "c_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
 document.addEventListener("input", function (e) {
   if (e.target && e.target.removeAttribute) e.target.removeAttribute("aria-invalid");
 });
@@ -233,6 +234,7 @@ function dados() {
     renda: C.valorDe("c_renda"), outras_parcelas: C.valorDe("c_outras"),
     produto: $("c_prod").value.trim(), valor: C.valorDe("c_valor"), entrada: C.valorDe("c_entrada"),
     aparelho_entrada: $("c_troca").value === "sim" ? ($("c_trocaDesc").value.trim() || "sim, mas não descreveu") : null,
+    parcela_desejada: C.valorDe("c_cabe"),
     parcelas: parcSel, historico_loja: $("c_hist").value,
     ref1_nome: $("c_r1n").value.trim(), ref1_fone: $("c_r1f").value,
     ref2_nome: $("c_r2n").value.trim(), ref2_fone: $("c_r2f").value,
@@ -252,9 +254,11 @@ function textoFicha(d, proto) {
   L.push("*Tempo no emprego:* " + texto("c_tempo"), "*Moradia:* " + texto("c_moradia"),
     "*Renda mensal:* " + C.brl(d.renda),
     "*Outras parcelas:* " + C.brl(d.outras_parcelas), "",
-    "📱 *COMPRA*", "*Aparelho:* " + d.produto, "*Valor aproximado:* " + C.brl(d.valor),
+    "📱 *COMPRA*", "*Aparelho:* " + (d.produto || "ainda não escolheu"),
+    "*Valor aproximado:* " + (d.valor > 0 ? C.brl(d.valor) : "a definir"),
     "*Entrada:* " + C.brl(d.entrada),
     "*Aparelho na entrada:* " + (d.aparelho_entrada || "não"),
+    "*Cabe por mês:* " + (d.parcela_desejada > 0 ? C.brl(d.parcela_desejada) : "não disse"),
     "*Parcelas:* " + d.parcelas + "x",
     "*Já comprou na loja:* " + texto("c_hist"), "",
     "👥 *REFERÊNCIAS*", "*Referência 1:* " + d.ref1_nome + " – " + d.ref1_fone);
@@ -275,7 +279,7 @@ $("form").addEventListener("submit", function (e) {
   e.preventDefault();
   if (enviando) return;
   var req = ["c_nome", "c_cpf", "c_nasc", "c_fone", "c_end", "c_mae", "c_vinc", "c_emp",
-             "c_tempo", "c_moradia", "c_renda", "c_prod", "c_valor", "c_hist", "c_r1n", "c_r1f"];
+             "c_tempo", "c_moradia", "c_renda", "c_cabe", "c_hist", "c_r1n", "c_r1f"];
   var ruim = [], err = $("formErr");
   req.forEach(function (id) {
     var el = $(id);
@@ -285,6 +289,10 @@ $("form").addEventListener("submit", function (e) {
   if (ruim.length) {
     err.textContent = "Faltou preencher " + ruim.length + (ruim.length > 1 ? " campos (marcados em vermelho)." : " campo (marcado em vermelho).");
     err.hidden = false; ruim[0].focus(); return;
+  }
+  if (C.valorDe("c_valor") > 0 && C.valorDe("c_valor") < C.valorDe("c_entrada")) {
+    $("c_entrada").setAttribute("aria-invalid", "true"); $("c_entrada").focus();
+    err.textContent = "A entrada não pode ser maior que o valor do aparelho."; err.hidden = false; return;
   }
   if (!C.cpfValido($("c_cpf").value)) {
     $("c_cpf").setAttribute("aria-invalid", "true"); $("c_cpf").focus();

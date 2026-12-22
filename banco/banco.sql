@@ -303,8 +303,11 @@ begin
   if coalesce((p->>'autorizou_consulta')::boolean, false) is not true then
     raise exception 'É preciso autorizar a consulta do CPF.' using errcode = 'P0001';
   end if;
-  if v_renda <= 0 or v_valor <= 0 then
-    raise exception 'Informe a renda e o valor da compra.' using errcode = 'P0001';
+  if v_renda <= 0 then
+    raise exception 'Informe a sua renda mensal.' using errcode = 'P0001';
+  end if;
+  if v_valor <= 0 and coalesce((p->>'parcela_desejada')::numeric, 0) <= 0 then
+    raise exception 'Diga quanto cabe por mês, ou o valor do aparelho.' using errcode = 'P0001';
   end if;
   if v_parc < 1 or v_parc > 36 then v_parc := 12; end if;
 
@@ -335,7 +338,7 @@ begin
     protocolo, nome, cpf, nascimento, telefone, endereco, mae,
     vinculo, empresa, cargo, tempo_emprego, renda, outras_parcelas,
     produto, valor, entrada, parcelas, historico_loja,
-    aparelho_entrada, aparelho_entrada_valor,
+    aparelho_entrada, aparelho_entrada_valor, parcela_desejada,
     ref1_nome, ref1_fone, ref2_nome, ref2_fone,
     autorizou_consulta, origem, vendedor, ip_hash
   ) values (
@@ -348,6 +351,7 @@ begin
     v_parc, nullif(btrim(p->>'historico_loja'),''),
     nullif(btrim(p->>'aparelho_entrada'),''),
     case when v_equipe then (p->>'aparelho_entrada_valor')::numeric end,
+    nullif((p->>'parcela_desejada')::numeric, 0),
     nullif(btrim(p->>'ref1_nome'),''), nullif(btrim(p->>'ref1_fone'),''),
     nullif(btrim(p->>'ref2_nome'),''), nullif(btrim(p->>'ref2_fone'),''),
     true,
@@ -372,13 +376,17 @@ begin
          'Protocolo: ' || new.protocolo || E'\n\n' ||
          '<b>' || new.nome || '</b>' || E'\n' ||
          'WhatsApp: ' || new.telefone || E'\n' ||
-         'Quer: ' || coalesce(new.produto,'(não informou)') || ' - ' ||
-            public.brl(new.valor) || ' em ' || new.parcelas || 'x' || E'\n' ||
+         case when coalesce(new.valor,0) > 0
+              then 'Quer: ' || coalesce(new.produto,'(não escolheu)') || ' · ' ||
+                   public.brl(new.valor) || ' em ' || new.parcelas || 'x' || E'\n'
+              else 'Ainda não escolheu o aparelho' || E'\n' end ||
          'Renda: ' || public.brl(new.renda) ||
             case when new.outras_parcelas > 0
                  then ' (já paga ' || public.brl(new.outras_parcelas) || ')' else '' end ||
          case when coalesce(new.aparelho_entrada,'') <> ''
               then E'\n' || 'Dá na entrada: ' || new.aparelho_entrada else '' end ||
+         case when coalesce(new.parcela_desejada,0) > 0
+              then E'\n' || 'Diz que cabe: ' || public.brl(new.parcela_desejada) || '/mês' else '' end ||
          case when new.origem = 'vendedor' and new.vendedor is not null
               then E'\n' || 'Preenchida por: ' || new.vendedor else '' end ||
          case when link <> '' then E'\n\n' || 'Abrir painel: ' || link else '' end;
@@ -597,6 +605,7 @@ alter table public.fichas add column if not exists prazo_aprovado    int;
 alter table public.fichas add column if not exists politica_versao   text;
 alter table public.fichas add column if not exists aparelho_entrada       text;
 alter table public.fichas add column if not exists aparelho_entrada_valor numeric(12,2);
+alter table public.fichas add column if not exists parcela_desejada       numeric(12,2);
 
 -- parametros da politica que o dono ajusta no painel
 alter table public.regras add column if not exists politica jsonb not null default '{}'::jsonb;
@@ -629,8 +638,11 @@ begin
   if coalesce((p->>'autorizou_consulta')::boolean, false) is not true then
     raise exception 'É preciso autorizar a consulta do CPF.' using errcode = 'P0001';
   end if;
-  if v_renda <= 0 or v_valor <= 0 then
-    raise exception 'Informe a renda e o valor da compra.' using errcode = 'P0001';
+  if v_renda <= 0 then
+    raise exception 'Informe a sua renda mensal.' using errcode = 'P0001';
+  end if;
+  if v_valor <= 0 and coalesce((p->>'parcela_desejada')::numeric, 0) <= 0 then
+    raise exception 'Diga quanto cabe por mês, ou o valor do aparelho.' using errcode = 'P0001';
   end if;
   if v_parc < 1 or v_parc > 36 then v_parc := 12; end if;
 
@@ -663,7 +675,7 @@ begin
     protocolo, nome, cpf, nascimento, telefone, endereco, mae, moradia,
     vinculo, empresa, cargo, tempo_emprego, renda, outras_parcelas,
     produto, valor, entrada, parcelas, historico_loja,
-    aparelho_entrada, aparelho_entrada_valor,
+    aparelho_entrada, aparelho_entrada_valor, parcela_desejada,
     ref1_nome, ref1_fone, ref2_nome, ref2_fone,
     autorizou_consulta, origem, vendedor, ip_hash,
     conferencia, score, faixa, decisao_sugerida, limite_sugerido,
@@ -678,6 +690,7 @@ begin
     v_parc, nullif(btrim(p->>'historico_loja'),''),
     nullif(btrim(p->>'aparelho_entrada'),''),
     case when v_equipe then (p->>'aparelho_entrada_valor')::numeric end,
+    nullif((p->>'parcela_desejada')::numeric, 0),
     nullif(btrim(p->>'ref1_nome'),''), nullif(btrim(p->>'ref1_fone'),''),
     nullif(btrim(p->>'ref2_nome'),''), nullif(btrim(p->>'ref2_fone'),''),
     true,

@@ -29,7 +29,7 @@ var conf = window.CONFERENCIA.montar($("conf"), {}, function () { avaliar(); });
 ["f_fone"].forEach(function (id) { $(id).addEventListener("input", function () { this.value = C.mascFone(this.value); }); });
 $("f_cpf").addEventListener("input", function () { this.value = C.mascCpf(this.value); });
 $("f_nasc").addEventListener("input", function () { this.value = C.mascData(this.value); });
-["f_renda", "f_outras", "f_valor", "f_entrada", "f_trocaValor"].forEach(function (id) { C.ligarDinheiro($(id)); });
+["f_renda", "f_outras", "f_valor", "f_entrada", "f_trocaValor", "f_cabe"].forEach(function (id) { C.ligarDinheiro($(id)); });
 $("f_troca").addEventListener("change", function () {
   $("f_trocaBox").hidden = this.value !== "sim";
   if (this.value !== "sim") { $("f_trocaDesc").value = ""; C.porDinheiro("f_trocaValor", 0); }
@@ -71,6 +71,7 @@ function paraMotor() {
     valor: C.valorDe("f_valor"), entrada: C.valorDe("f_entrada"), parcelas: parcSel,
     aparelho_entrada: $("f_troca").value === "sim" ? $("f_trocaDesc").value.trim() : null,
     aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
+    parcela_desejada: C.valorDe("f_cabe"),
     tipo_renda: $("f_vinc").value, tempo_emprego: $("f_tempo").value, moradia: $("f_moradia").value
   }, cf);
 }
@@ -79,7 +80,8 @@ function paraMotor() {
 function avaliar() {
   var r = P.avaliar(paraMotor(), CFG_POL);
   ultimo = r;
-  var temCompra = C.valorDe("f_valor") > 0 && C.valorDe("f_renda") > 0;
+  var temCompra = C.valorDe("f_renda") > 0 &&
+                  (C.valorDe("f_valor") > 0 || C.valorDe("f_cabe") > 0);
   $("veredito").hidden = (passo === 5);
   $("vScore").innerHTML = (temCompra ? r.score : "—") + "<small>/1000</small>";
   $("vFaixa").className = "pill sm " + (temCompra ? ("p-" + r.cor) : "p-idle");
@@ -88,7 +90,17 @@ function avaliar() {
   $("vSub").textContent = temCompra
     ? ("Parcela " + C.brl(r.parcela) + " · " + (r.comprometimento || 0) + "% da renda · limite " + C.brl(r.limite))
     : "a análise aparece conforme você preenche";
-  if (temCompra && passo === 3) {
+  var pc = r.poder_compra;
+  $("achadoCabe").hidden = !(pc && passo === 3);
+  if (pc && passo === 3) {
+    $("achadoCabe").className = "achado" + (pc.cabe_no_teto ? " bom" : " ruim");
+    $("achadoCabe").innerHTML = pc.cabe_no_teto
+      ? "Com <b>" + C.brl(pc.quer) + " por mês</b> ele leva um aparelho de até <b>" +
+        C.brl(pc.leva_ate) + "</b> em " + pc.prazo + "x."
+      : "Ele diz que cabe <b>" + C.brl(pc.quer) + "</b>, mas pela renda o teto é <b>" +
+        C.brl(r.parcela_max) + "</b>. Confirme se sobra isso mesmo todo mês.";
+  }
+  if (temCompra && passo === 3 && C.valorDe("f_valor") > 0) {
     $("achadoCompra").hidden = false;
     $("achadoCompra").className = "achado" + (r.decisao === "aprovar" ? " bom" : r.decisao === "recusar" ? " ruim" : "");
     $("achadoCompra").innerHTML = "<b>" + C.brl(r.parcela) + "</b> por mês em " + parcSel + "x · " +
@@ -133,8 +145,13 @@ function validar(n) {
   }
   if (n === 3) {
     $("e3").hidden = true;
-    if (!$("f_prod").value.trim()) { erro("e3", "Diga qual é o aparelho."); return false; }
-    if (!(C.valorDe("f_valor") > 0)) { erro("e3", "Preencha o valor da venda."); return false; }
+    if (!(C.valorDe("f_cabe") > 0) && !(C.valorDe("f_valor") > 0)) {
+      erro("e3", "Preencha pelo menos quanto cabe por mês, ou o valor do aparelho.");
+      return false;
+    }
+    if (C.valorDe("f_valor") > 0 && C.valorDe("f_entrada") > C.valorDe("f_valor")) {
+      erro("e3", "A entrada não pode ser maior que o valor do aparelho."); return false;
+    }
     return true;
   }
   if (n === 4) {
@@ -159,11 +176,14 @@ function desenharResultado(r) {
   $("rFaixa").textContent = "Faixa " + r.faixa + " · " + r.faixa_rotulo;
 
   var linhas = [
-    ["Aparelho", $("f_prod").value + " · " + C.brl(C.valorDe("f_valor"))],
+    ["Aparelho", C.valorDe("f_valor") > 0
+        ? ($("f_prod").value || "não informado") + " · " + C.brl(C.valorDe("f_valor"))
+        : "ainda não escolheu"],
     ["Entrada", C.brl(r.entrada_total) +
        (r.entrada_aparelho > 0 ? " (" + C.brl(r.entrada_dinheiro) + " + aparelho " +
         C.brl(r.entrada_aparelho) + ")" : "")],
     ["Fica em", parcSel + "x de " + C.brl(r.parcela)],
+    ["Disse que cabe", r.poder_compra ? C.brl(r.poder_compra.quer) + " por mês" : ""],
     ["Da renda", (r.comprometimento == null ? "—" : r.comprometimento + "%") +
                  " (seu teto é " + CFG_POL.teto_renda_pct + "%)"],
     ["Crediário que a política libera", C.brl(r.limite) + " — mandou " + r.limite_motivo],
@@ -278,6 +298,7 @@ $("btnEnviar").addEventListener("click", function () {
     entrada: C.valorDe("f_entrada"), parcelas: parcSel,
     aparelho_entrada: $("f_troca").value === "sim" ? ($("f_trocaDesc").value.trim() || "sim") : null,
     aparelho_entrada_valor: $("f_troca").value === "sim" ? C.valorDe("f_trocaValor") : 0,
+    parcela_desejada: C.valorDe("f_cabe"),
     historico_loja: conferencia().historico_loja,
     autorizou_consulta: true, origem: "vendedor", vendedor: EU ? EU.nome : "",
     observacao: $("f_obs").value.trim() || null,

@@ -269,6 +269,7 @@ function dadosDoMotor() {
     valor: atual.valor, entrada: atual.entrada, parcelas: atual.parcelas,
     tipo_renda: atual.vinculo, tempo_emprego: atual.tempo_emprego,
     moradia: atual.moradia, aparelho_entrada: atual.aparelho_entrada,
+    parcela_desejada: atual.parcela_desejada,
     historico_loja: (c.historico_loja || atual.historico_loja || "novo")
   }, c);
 }
@@ -305,16 +306,22 @@ function desenharVeredito(r) {
     (r.cliente_novo ? " · primeira compra" : "");
 
   resumoEm($("aNumeros"), [
-    ["Quer levar", (atual.produto || "—") + " · " + C.brl(atual.valor)],
+    ["Quer levar", atual.valor > 0
+      ? (atual.produto || "não informado") + " · " + C.brl(atual.valor)
+      : "ainda não escolheu o aparelho"],
     ["Entrada", r.entrada_total > 0
       ? C.brl(r.entrada_total) + (r.entrada_aparelho > 0
           ? " (" + C.brl(r.entrada_dinheiro) + " em dinheiro + aparelho " + C.brl(r.entrada_aparelho) + ")"
           : " em dinheiro")
       : "sem entrada"],
-    ["Fica em", atual.parcelas + "x de " + C.brl(r.parcela)],
+    ["Fica em", atual.valor > 0 ? atual.parcelas + "x de " + C.brl(r.parcela) : ""],
     ["Crediário liberado", C.brl(r.limite) + " — mandou " + r.limite_motivo],
     ["Entrada mínima", r.entrada_minima > 0 ? C.brl(r.entrada_minima) : "não precisa"],
-    ["Prazo máximo", r.prazo_max + "x"]
+    ["Prazo máximo", r.prazo_max + "x"],
+    ["Disse que cabe", r.poder_compra
+      ? C.brl(r.poder_compra.quer) + " por mês — com isso leva até " +
+        C.brl(r.poder_compra.leva_ate) + " em " + r.poder_compra.prazo + "x"
+      : ""]
   ]);
 
   var pct = r.comprometimento;

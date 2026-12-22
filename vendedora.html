@@ -63,9 +63,11 @@
 
   <!-- 3. COMPRA -->
   <section class="card" id="p3" hidden>
-    <h2>O que ele quer levar</h2>
+    <h2>A compra<small>Comece perguntando quanto cabe por mês. O aparelho pode ficar para depois</small></h2>
     <div class="fields">
-      <label class="f"><span>Aparelho</span><input id="f_prod" type="text" placeholder="Ex.: iPhone 15 128GB"></label>
+      <label class="f"><span>Quanto ele diz que cabe por mês <em>("qual parcela fica boa pra você?")</em></span><div class="money-wrap"><span class="cur">R$</span><input id="f_cabe" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
+      <div class="achado" id="achadoCabe" hidden></div>
+      <label class="f"><span>Aparelho <em>(se já escolheu)</em></span><input id="f_prod" type="text" placeholder="Ex.: iPhone 15 128GB"></label>
       <div class="row2">
         <label class="f"><span>Valor da venda</span><div class="money-wrap"><span class="cur">R$</span><input id="f_valor" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
         <label class="f"><span>Entrada</span><div class="money-wrap"><span class="cur">R$</span><input id="f_entrada" type="text" class="money" inputmode="numeric" placeholder="0,00"></div></label>
