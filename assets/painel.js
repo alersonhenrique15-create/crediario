@@ -441,23 +441,27 @@ function pintarParcela() {
   return c;
 }
 var MSG = {
-  aprovado: function (f, c) {
-    return "Olá, " + C.primeiro(f.nome) + "! 😊\n\nSua ficha de crediário na *" + (CFG.loja || "loja") +
-      "* foi *APROVADA* ✅\n\n📱 *" + (f.produto || "Aparelho") + "*\n" +
-      (c.entrada > 0 ? "Entrada: " + C.brl(c.entrada) + "\n" : "") +
-      c.prazo + "x de *" + C.brl(c.parcela) + "* no boleto\n\n" +
-      "Para retirar, venha até a loja *com seu documento original*. A retirada é só pelo titular. " +
-      "Qual o melhor dia e horário pra você?";
+  aprovado: function () {
+    return "Olá, tudo bem? 😊 Temos uma ótima notícia!\n\n" +
+      "Sua ficha de crediário na *Tecno Cell foi APROVADA!* 🎉\n\n" +
+      "Você está a um passo de conquistar seu novo aparelho! 📱\n\n" +
+      "Para finalizar a compra, basta comparecer à loja com seu documento original. " +
+      "A retirada deverá ser realizada pelo titular da ficha.\n\n" +
+      "Qual o melhor dia e horário para você vir? Estamos te esperando! 💚";
   },
-  recusado: function (f) {
-    return "Olá, " + C.primeiro(f.nome) + "!\n\nObrigado pelo interesse na *" + (CFG.loja || "loja") +
-      "*. Analisamos sua ficha e, neste momento, *não conseguimos aprovar* a compra no boleto.\n\n" +
-      "Mas ainda dá pra você levar seu aparelho:\n\n" +
-      "💳 À vista ou no cartão\n" +
-      "💰 Com uma entrada maior\n" +
-      "👥 Ou a ficha pode ser feita *no nome de outra pessoa* — ela precisa vir até a loja " +
-      "com o documento original dela\n\n" +
-      "Me chama aqui que a gente vê a melhor forma pra você. 😉";
+  recusado: function () {
+    return "Olá, tudo bem? 😊\n\n" +
+      "Finalizamos a análise da sua ficha e, neste momento, não conseguimos liberar o crediário " +
+      "nas condições solicitadas.\n\n" +
+      "Mas não queremos que você desista de conquistar seu novo aparelho! 📱\n\n" +
+      "Temos outras possibilidades:\n\n" +
+      "💰 Uma entrada maior, sujeita a nova análise.\n" +
+      "💳 Condições especiais no cartão.\n" +
+      "👥 Compra por outro titular, mediante análise e presença dele na loja.\n\n" +
+      "Também podemos manter seu cadastro e, com sua autorização, avisar você sobre novas " +
+      "oportunidades e condições especiais.\n\n" +
+      "Queremos muito ter você como cliente da Tecno Cell. " +
+      "Vamos juntos encontrar a melhor condição para você! 💚";
   }
 };
 function decidir(tipo) {
