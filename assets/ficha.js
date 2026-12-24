@@ -225,6 +225,10 @@ $("btnEnviar").addEventListener("click", function () {
     var msg = (e && e.message) || "";
     if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) {
       msg = "Sem internet agora. Confira a conexão e toque em enviar de novo.";
+    } else if (/valor da compra|column|function|relation|schema/i.test(msg)) {
+      /* erro do sistema, nao do cliente: nao mostra tecniques, manda pro WhatsApp */
+      msg = "Tivemos um probleminha aqui no sistema. Sua ficha está pronta — " +
+            "toque no botão verde abaixo para mandar direto no WhatsApp da loja.";
     }
     erro(4, msg || "Não consegui enviar agora. Tente de novo em instantes.");
     fichaTxt = textoFicha(d, protocoloLocal());
