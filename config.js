@@ -20,6 +20,7 @@ window.CREDIARIO = {
   equipe: [
     { usuario: "alerson", nome: "Alerson" },
     { usuario: "camila",  nome: "Camila"  },
-    { usuario: "andreia", nome: "Andreia" }
+    { usuario: "andreia", nome: "Andreia" },
+    { usuario: "gislene", nome: "Gislene" }
   ]
 };

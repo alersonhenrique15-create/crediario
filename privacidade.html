@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0E10">
+<title>Privacidade · Crediário Tecno Cell</title>
+<link rel="icon" href="assets/icone-192.png">
+<link rel="stylesheet" href="assets/estilo.css">
+<style>
+.man h2{font-size:17px;margin:22px 0 8px}
+.man p,.man li{color:var(--ink-2);font-size:15px;line-height:1.6}
+.man p{margin:0 0 10px}
+.man ul{margin:0 0 10px;padding-left:20px}
+.man li{margin-bottom:5px}
+.man strong{color:var(--ink)}
+</style>
+</head>
+<body class="man">
+<div class="wrap">
+  <header class="brand">
+    <div class="logo"><img alt="Tecno Cell" src="assets/logo.png"></div>
+    <div><b>TECNO CELL</b><small>Privacidade</small></div>
+  </header>
+
+  <section class="hero hero--metal">
+    <div class="eyebrow">Lei Geral de Proteção de Dados</div>
+    <h1>O que a gente faz com os seus dados</h1>
+    <p>Em português claro, sem letra miúda.</p>
+  </section>
+
+  <section class="card">
+    <h2>Quem está pedindo</h2>
+    <p>A <strong>Tecno Cell</strong>, loja de celulares em Luz, Minas Gerais. Somos nós que guardamos
+      e usamos as informações da sua ficha. Nosso WhatsApp está no fim desta página.</p>
+
+    <h2>Para que serve</h2>
+    <p>Só para uma coisa: <strong>analisar se podemos vender para você no crediário</strong> e, se
+      aprovado, montar a sua compra. Mais nada.</p>
+
+    <h2>O que a gente pede, e por quê</h2>
+    <ul>
+      <li><strong>Nome, CPF, nascimento e nome da mãe</strong> — para ter certeza de que você é você,
+        e para consultar o SPC/Serasa.</li>
+      <li><strong>WhatsApp e endereço</strong> — para te responder e saber onde você mora.</li>
+      <li><strong>Renda, trabalho e parcelas que já paga</strong> — para ver se a prestação cabe no
+        seu bolso sem te apertar.</li>
+      <li><strong>Duas referências</strong> — só ligamos se precisarmos confirmar alguma coisa.</li>
+    </ul>
+
+    <h2>A consulta no SPC/Serasa</h2>
+    <p>Quando você marca a autorização na ficha, você está nos permitindo consultar o seu CPF nos
+      órgãos de proteção ao crédito. <strong>Sem essa autorização a gente não consulta.</strong>
+      A consulta serve para a análise desta compra, e não muda a sua pontuação em lugar nenhum.</p>
+
+    <h2>Quem vê</h2>
+    <p>Só a equipe da loja, cada uma com login e senha próprios: o dono e as vendedoras. O sistema
+      <strong>registra quem abriu e quem decidiu cada ficha</strong>. Não vendemos, não trocamos e
+      não repassamos seus dados para ninguém — nem para parceiro, nem para publicidade.</p>
+
+    <h2>Onde fica guardado</h2>
+    <p>Num banco de dados com senha, fora da loja, em servidor no Brasil (São Paulo). O link que
+      você preenche <strong>não consegue ler ficha nenhuma</strong>: ele só sabe enviar a sua.</p>
+
+    <h2>Por quanto tempo</h2>
+    <ul>
+      <li><strong>Ficha recusada:</strong> apagada depois de 12 meses.</li>
+      <li><strong>Compra aprovada:</strong> guardamos enquanto durar o crediário e pelo prazo que a
+        lei exige para nota fiscal e cobrança.</li>
+      <li>Você pode pedir para apagar antes, e a gente apaga.</li>
+    </ul>
+
+    <h2>Seus direitos</h2>
+    <p>A lei te garante, e aqui a gente cumpre, é só pedir no WhatsApp da loja:</p>
+    <ul>
+      <li>Saber quais dados seus a gente tem;</li>
+      <li>Corrigir o que estiver errado;</li>
+      <li><strong>Apagar tudo</strong> (se não houver compra em aberto nem obrigação da lei);</li>
+      <li>Retirar a autorização que você deu — aí a análise para por aí.</li>
+    </ul>
+
+    <h2>O que a Tecno Cell nunca faz</h2>
+    <p>Nunca pedimos <strong>senha de banco, cartão, PIX ou pagamento</strong> para analisar
+      crediário. A análise é de graça. Se alguém pedir isso em nome da loja, <strong>é golpe</strong> —
+      desligue e fale com a gente.</p>
+  </section>
+
+  <section class="card">
+    <div class="btn-row">
+      <a class="btn btn-wa" id="btnFalar" href="#" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a>
+      <a class="btn btn-ghost" href="index.html">Voltar para a ficha</a>
+    </div>
+  </section>
+
+  <footer><b style="letter-spacing:.06em">TECNO CELL</b> · <span id="cidade">Luz, MG</span></footer>
+</div>
+<script src="config.js"></script>
+<script src="assets/comum.js"></script>
+<script>
+(function () {
+  var C = window.CRED;
+  document.getElementById("cidade").textContent = C.CFG.cidade || "";
+  document.getElementById("btnFalar").href = C.waHref(C.CFG.whatsLoja,
+    "Olá! É sobre os meus dados no crediário da Tecno Cell.");
+})();
+</script>
+</body>
+</html>

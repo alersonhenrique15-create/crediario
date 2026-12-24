@@ -698,6 +698,8 @@ begin
     true,
     case when v_equipe and coalesce(p->>'origem','link') = 'vendedor' then 'vendedor' else 'link' end,
     case when v_equipe then nullif(btrim(p->>'vendedor'),'') else null end,
+    case when v_equipe then nullif(btrim(p->>'vendedor'),'') else null end,
+    case when v_equipe then now() else null end,
     md5(coalesce(p->>'agente','') || v_cpf),
     -- so a equipe grava conferencia e analise; o link publico nunca
     case when v_equipe then coalesce(p->'conferencia', '{}'::jsonb) else '{}'::jsonb end,
@@ -811,6 +813,95 @@ revoke execute on function public.historico_cliente(text) from public, anon;
 grant  execute on function public.historico_cliente(text) to authenticated;
 
 -- ===========================================================================
+-- 12b. PROTECAO DE DADOS (LGPD)
+-- ===========================================================================
+
+-- Registro de quem olhou e quem mexeu em cada ficha.
+create table if not exists public.registro_acesso (
+  id         bigserial primary key,
+  ficha_id   uuid references public.fichas(id) on delete cascade,
+  cpf        text,
+  quem       text,
+  o_que      text,
+  criado_em  timestamptz not null default now()
+);
+create index if not exists registro_ficha_idx on public.registro_acesso (ficha_id, criado_em desc);
+alter table public.registro_acesso enable row level security;
+drop policy if exists registro_admin on public.registro_acesso;
+create policy registro_admin on public.registro_acesso for select to authenticated
+  using (public.sou_admin());
+revoke all on table public.registro_acesso from anon;
+grant select on table public.registro_acesso to authenticated;
+
+-- grava sozinho toda decisao e toda troca de atendente
+create or replace function public.trg_registrar() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare v_quem text;
+begin
+  select nome into v_quem from public.perfis where id = auth.uid();
+  if new.status is distinct from old.status then
+    insert into public.registro_acesso (ficha_id, cpf, quem, o_que)
+    values (new.id, new.cpf, coalesce(v_quem, 'sistema'),
+            'mudou de ' || old.status || ' para ' || new.status);
+  end if;
+  if coalesce(new.atendente,'') is distinct from coalesce(old.atendente,'') then
+    insert into public.registro_acesso (ficha_id, cpf, quem, o_que)
+    values (new.id, new.cpf, coalesce(v_quem, 'sistema'),
+            'assumiu o atendimento');
+  end if;
+  return null;
+end $$;
+drop trigger if exists ficha_registro on public.fichas;
+create trigger ficha_registro after update on public.fichas
+  for each row execute function public.trg_registrar();
+
+-- DIREITO DO CLIENTE: apagar tudo o que a loja guarda sobre um CPF.
+-- Use quando o cliente pedir. Nao da para desfazer.
+create or replace function public.apagar_dados_do_cliente(p_cpf text)
+returns text
+language plpgsql security definer set search_path = public as $$
+declare v_cpf text; n_fichas int; n_base int;
+begin
+  if not public.sou_admin() then
+    raise exception 'Somente o administrador pode apagar dados de cliente.' using errcode = 'P0001';
+  end if;
+  v_cpf := public.so_digitos(p_cpf);
+  if not public.cpf_valido(v_cpf) then
+    raise exception 'CPF invalido.' using errcode = 'P0001';
+  end if;
+  delete from public.fichas where cpf = v_cpf;
+  get diagnostics n_fichas = row_count;
+  delete from public.clientes_loja where cpf = v_cpf;
+  get diagnostics n_base = row_count;
+  insert into public.registro_acesso (cpf, quem, o_que)
+  values (v_cpf, (select nome from public.perfis where id = auth.uid()),
+          'APAGOU os dados a pedido do cliente');
+  return 'Apagado: ' || n_fichas || ' ficha(s) e ' || n_base || ' cadastro(s). O registro de que
+foi apagado fica guardado, sem os dados.';
+end $$;
+revoke execute on function public.apagar_dados_do_cliente(text) from public, anon;
+grant  execute on function public.apagar_dados_do_cliente(text) to authenticated;
+
+-- EXPURGO: ficha recusada nao precisa ficar guardada para sempre.
+-- Chame de vez em quando, ou deixe agendado.
+create or replace function public.limpar_fichas_antigas(p_meses int default 12)
+returns text
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  if not public.sou_admin() then
+    raise exception 'Somente o administrador.' using errcode = 'P0001';
+  end if;
+  delete from public.fichas
+   where status = 'recusado'
+     and criado_em < now() - (p_meses || ' months')::interval;
+  get diagnostics n = row_count;
+  return n || ' ficha(s) recusada(s) com mais de ' || p_meses || ' meses foram apagadas.';
+end $$;
+revoke execute on function public.limpar_fichas_antigas(int) from public, anon;
+grant  execute on function public.limpar_fichas_antigas(int) to authenticated;
+
+-- ===========================================================================
 -- 13. CRIAR OS ACESSOS DA EQUIPE (sem precisar mexer no painel do Supabase)
 -- ===========================================================================
 -- Cria o login, a senha e o perfil de uma pessoa de uma vez so.
@@ -913,11 +1004,13 @@ end $$;
 
 revoke execute on function public.criar_acesso(text,text,text,text,text) from public, anon, authenticated;
 
--- >>> OS TRES ACESSOS DA LOJA (as tres senhas aparecem juntas no resultado) <<<
-select acesso as "ANOTE ESTAS TRES SENHAS" from (
-  select 1 as ordem, public.criar_acesso('alerson@tecnocell.app', 'Alerson', 'alerson', 'admin')    as acesso
+-- >>> OS ACESSOS DA LOJA (as senhas aparecem juntas no resultado) <<<
+select acesso as "ANOTE ESTAS SENHAS" from (
+  select 1 as ordem, public.criar_acesso('alerson@tecnocell.app', 'Alerson', 'alerson', 'admin')   as acesso
   union all
   select 2, public.criar_acesso('camila@tecnocell.app',  'Camila',  'camila',  'vendedor')
   union all
   select 3, public.criar_acesso('andreia@tecnocell.app', 'Andreia', 'andreia', 'vendedor')
+  union all
+  select 4, public.criar_acesso('gislene@tecnocell.app', 'Gislene', 'gislene', 'vendedor')
 ) t order by ordem;
